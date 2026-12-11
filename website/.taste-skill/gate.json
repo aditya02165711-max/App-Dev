@@ -1,0 +1,403 @@
+{
+ "start": "2026-12-11T12:11:44.532Z",
+ "round": 1,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-11T12:29:31.105Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 4,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-11T12:31:30.195Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "AI coach that teaches engineering and AI literacy to product managers and marketers",
+  "primary": "Request early access",
+  "rounds": 3,
+  "start": "2026-12-11T12:11:44.532Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "1134fed2631ed5fb:44ff3cb3",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "74b1bc4e0b10bec8",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "row-lines",
+    "where": "section#tracks > div.wrap > div.mo-mq > div.mo-mq__rail \"IdempotentCanary rolloutError budgetWebh\"",
+    "msg": "a clipped carousel: 1 item cut at rest (SR-7)",
+    "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section#tracks > div.wrap > div.mo-mq > div.mo-mq__rail \"IdempotentCanary rolloutError budgetWebh\""
+    ]
+   },
+   {
+    "check": "bleed-one-side",
+    "where": "#tracks ul.mo-mq__track \"IdempotentCanary rolloutError bu\"",
+    "msg": "runs from x 80 out to the right viewport edge; the left side stays at 80",
+    "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "bleed-one-side"
+    ],
+    "wheres": [
+     "#tracks ul.mo-mq__track \"IdempotentCanary rolloutError bu\""
+    ]
+   },
+   {
+    "check": "bleed-one-side",
+    "where": "#tracks ul.mo-mq__track.mo-mq__clone \"IdempotentCanary rolloutError bu\"",
+    "msg": "runs from x 2183 out to the right viewport edge; the left side stays at 80",
+    "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "bleed-one-side"
+    ],
+    "wheres": [
+     "#tracks ul.mo-mq__track.mo-mq__clone \"IdempotentCanary rolloutError bu\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "cut-text",
+    "where": "div.mo-mq > div.mo-mq__rail > ul.mo-mq__track:nth-of-type(1) > li:nth-of-type(1) \"Idempotent\"",
+    "msg": "cut 39px at the left by the overflow of section#tracks > div.wrap > div.mo-mq > div.mo-mq__rail (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.grid > div.faq.span-6 > div.faq__item:nth-of-type(3) > h3 \"What should I leave out of an update?\"",
+    "msg": "\"What should I leave out of an update?\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(1) > span.ui-win__st \"Decoded\"",
+    "msg": "8 lines of text in drawn mocks read under 4.5:1 (1 colour pair), the worst \"Decoded\" in #7a807a on #f7f6f0 at 3.73:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#lab / section#tracks",
+    "msg": "189px between these sections, -27% against the median 258px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"Relay\"",
+    "msg": "\"Relay\" opens a section headed \"Tech literacy coach for PMs and marketers\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Workbench\"",
+    "msg": "\"Workbench\" opens a section headed \"Every team update, decoded in one place\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Roleplay\"",
+    "msg": "\"Roleplay\" opens a section headed \"Rehearse the conversation with Claude\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-4:nth-of-type(1) > a:nth-of-type(1) \"Release plansRead a rollout before it sh\"",
+    "msg": "\"Release plansRead a rollout before it sh\" opens a section headed \"Two tracks for two jobs\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-4:nth-of-type(1) > a:nth-of-type(2) \"APIs and webhooksWhat connects to what\"",
+    "msg": "\"APIs and webhooksWhat connects to what\" opens a section headed \"Two tracks for two jobs\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-4:nth-of-type(1) > a:nth-of-type(3) \"IncidentsFollow a postmortem line by lin\"",
+    "msg": "\"IncidentsFollow a postmortem line by lin\" opens a section headed \"Two tracks for two jobs\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-4:nth-of-type(2) > a:nth-of-type(1) \"Grounded answersWhere an AI reply comes \"",
+    "msg": "\"Grounded answersWhere an AI reply comes \" opens a section headed \"Two tracks for two jobs\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-4:nth-of-type(2) > a:nth-of-type(2) \"EvaluationsWhat a pass rate measures\"",
+    "msg": "\"EvaluationsWhat a pass rate measures\" opens a section headed \"Two tracks for two jobs\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-4:nth-of-type(2) > a:nth-of-type(3) \"Privacy and dataWhat a model sees\"",
+    "msg": "\"Privacy and dataWhat a model sees\" opens a section headed \"Two tracks for two jobs\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-4:nth-of-type(1) > a:nth-of-type(1) \"Release plansRead a rollout be\"",
+    "msg": "6 entries of one menu go to the same place (#tracks): \"Release plansRead a rollout be\", \"APIs and webhooksWhat connects\", \"IncidentsFollow a postmortem l\", \"Grounded answersWhere an AI re\"",
+    "fix": "give each menu entry its own target (its section, its tab, its page), or show fewer entries",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.d-main > div.d-rows > div.d-row:nth-of-type(5) > span.d-num \"05\"",
+    "msg": "a line of div.ly-piece.ly-piece--main fades out under its edge (\"05\"): drawn at a fraction of #20483d on #fffef9, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#faq \"Questions before you paste an update\"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions before you pas\" 141); 66 words a screen across the page (332 words in 5 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--centre",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div.hero-text.grid > div.hero__text.span-5 > div.btn-row > a.btn.btn--secondary \"See the workbench\"",
+    "msg": "the button \"See the workbench\" (#e3e3dd) stands only 1.19:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "loop-cycle",
+    "where": "div.grid.fill > div.frame.frame--split > div.stage.stage--fade-b > div.at-rise.to-edge",
+    "msg": "a fragment loop of 0.9 s: under the 2.5-4 s cycle, it reads as blinking",
+    "fix": "set the loop's cycle to 2.5-4 s (--m-cycle) with every keyframe on it, repeating",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"request early access\"",
+    "msg": "\"request early access\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.mo-mq > div.mo-mq__rail > ul.mo-mq__track:nth-of-type(1) > li:nth-of-type(1) \"Idempotent\"",
+    "msg": "1 text block starts on a left line at x 71, -9px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "overlap-text",
+    "where": "div.ui.app > div.app__pane.app__pane--open > div.ui.ui-doc > aside.ui-doc__note.ui-panel \"Term Idempotent: if the same webhook arr\"",
+    "msg": "inside div.ui.ui-doc, a box sits on the mock's own text and hides it mid-line (\"The webhook consumer is idempo\") (and 2 more like it: \"Idempotent: if the same \", \"Engineering literacy, AP\")",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#tracks \"Two tracks for two jobs\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#tracks / section#faq",
+    "msg": "256px between these sections, +59% against the median 161px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 106,
+   "layout": 5
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "row-lines",
+   "where": "section#tracks > div.wrap > div.mo-mq > div.mo-mq__rail \"IdempotentCanary rolloutError budgetWebh\"",
+   "msg": "a clipped carousel: 1 item cut at rest (SR-7)",
+   "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section#tracks > div.wrap > div.mo-mq > div.mo-mq__rail \"IdempotentCanary rolloutError budgetWebh\""
+   ],
+   "reason": "the dealt marquee-row moment: a slowly moving row of terms that fades at both edges by design, with a pause button; under reduced motion and on a phone it wraps whole"
+  },
+  {
+   "check": "bleed-one-side",
+   "where": "#tracks ul.mo-mq__track \"IdempotentCanary rolloutError bu\"",
+   "msg": "runs from x 80 out to the right viewport edge; the left side stays at 80",
+   "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "bleed-one-side"
+   ],
+   "wheres": [
+    "#tracks ul.mo-mq__track \"IdempotentCanary rolloutError bu\""
+   ],
+   "reason": "the marquee-row moment's track is clipped by its own rail (overflow hidden, faded edges) inside the wrap; nothing shows past the right line"
+  },
+  {
+   "check": "bleed-one-side",
+   "where": "#tracks ul.mo-mq__track.mo-mq__clone \"IdempotentCanary rolloutError bu\"",
+   "msg": "runs from x 2183 out to the right viewport edge; the left side stays at 80",
+   "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "bleed-one-side"
+   ],
+   "wheres": [
+    "#tracks ul.mo-mq__track.mo-mq__clone \"IdempotentCanary rolloutError bu\""
+   ],
+   "reason": "the marquee-row moment's looping copy of its track, clipped by the same rail inside the wrap"
+  }
+ ],
+ "warnCount": 24,
+ "at": "2026-12-11T12:31:30.195Z"
+}
