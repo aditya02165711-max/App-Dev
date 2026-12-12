@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "AI coach that teaches engineering and AI literacy to product managers and marketers",
+ "primary": "Request early access",
+ "rounds": 3,
+ "start": "2026-12-11T12:11:44.532Z",
+ "by": "gate.mjs --start"
+}

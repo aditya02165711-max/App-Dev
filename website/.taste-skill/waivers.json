@@ -1,0 +1,5 @@
+[
+ { "check": "bleed-one-side", "target": "#tracks ul.mo-mq__track \"IdempotentCanary", "reason": "the marquee-row moment's track is clipped by its own rail (overflow hidden, faded edges) inside the wrap; nothing shows past the right line" },
+ { "check": "bleed-one-side", "target": "ul.mo-mq__track.mo-mq__clone", "reason": "the marquee-row moment's looping copy of its track, clipped by the same rail inside the wrap" },
+ { "check": "row-lines", "target": "div.mo-mq__rail", "reason": "the dealt marquee-row moment: a slowly moving row of terms that fades at both edges by design, with a pause button; under reduced motion and on a phone it wraps whole" }
+]
