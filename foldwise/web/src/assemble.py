@@ -18,7 +18,7 @@ head='''<!DOCTYPE html>
 <meta name="claude:search" content="A learning site that explains tech, data and AI ideas in plain words for people without a tech background. Each of 111 ideas has three plain steps and a 3D picture that changes with each step, using one example app, QuickCart, a grocery delivery app. Two guided paths (working professionals and students), an Ask box for work topics and documents, a builder puzzle, a role fit and fluency check, and daily insights. Warm paper background with orange, teal and blue accents.">
 <link href="vendor/fonts/fonts.css" rel="stylesheet">
 <style>
-'''+r('style.css')+r('foldwise.css')+'''
+'''+r('style.css')+r('foldwise.css')+r('motion.css')+'''
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}
 </style>
 </head>'''
@@ -26,7 +26,7 @@ merge='''
 C.push(...NEWC);
 '''+r('feed-check.js')+r('weekly.js')+L[438]+'''
 C.forEach(c=>{if(EX19[c.id])c.ex={any:EX19[c.id]};if(c.ex.any)FIXEX.forEach(([a,b])=>{c.ex.any=c.ex.any.replace(a,b)});if(VOVR[c.id])c.v=VOVR[c.id];c.s=STEPS[c.id]});'''
-script=lines(339,438)+'\n'+r('extra.js')+'\n'+r('steps.js')+merge+'\n'+lines(440,535)+'\n'+r('mid.js')+'\n'+r('paper-kit.js')+'\n'+''.join(r(f) for f in sorted(__import__('os').listdir('src')) if f.startswith('scenes-'))+r('specscene.js')+'''
+script=lines(339,438)+'\n'+r('extra.js')+'\n'+r('steps.js')+merge+'\n'+lines(440,535)+'\n'+r('mid.js')+'\n'+r('paper-kit.js')+'\n'+''.join(r(f) for f in sorted(__import__('os').listdir('src')) if f.startswith('scenes-'))+r('specscene.js')+r('unfold.js')+r('practice.js')+r('motion.js')+'''
 $("#fitRoleSel").innerHTML=Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join("");
 function syncSetup(){$("#fitRoleSel").value=S.role}
 $("#askCtx").addEventListener("input",e=>{S.ctx=e.target.value;save()});

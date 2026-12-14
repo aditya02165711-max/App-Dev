@@ -345,6 +345,208 @@ a.dcard:hover{transform:translateY(-2px)}
 .pal[hidden],.toast[hidden]{display:none}
 .bar #aiPill{display:none}
 #tourBtn{font-size:0;gap:0;padding-inline:12px}
+/* ---------- design tokens: primitive -> semantic -> component ---------- */
+:root{
+/* primitive */
+--p-ink-900:#172033;--p-paper-50:#fbf8f3;--p-paper-100:#f5f1ea;--p-orange-600:#e2552b;--p-orange-100:#fde6dc;--p-teal-700:#0e7c6b;--p-teal-100:#dcf1ec;--p-red-600:#c2410c;--p-red-50:#fff1ec;
+--p-dur-xs:120ms;--p-dur-s:200ms;--p-dur-m:320ms;--p-dur-l:520ms;
+--p-ease-out:cubic-bezier(.2,.8,.2,1);--p-ease-spring:cubic-bezier(.34,1.56,.64,1);--p-ease-fold:cubic-bezier(.65,0,.35,1);
+/* semantic */
+--motion-quick:var(--p-dur-xs);--motion-base:var(--p-dur-s);--motion-calm:var(--p-dur-m);--motion-unfold:var(--p-dur-l);
+--ease-enter:var(--p-ease-out);--ease-pop:var(--p-ease-spring);--ease-fold:var(--p-ease-fold);
+--lift:translateY(-3px);--press:translateY(1px) scale(.985);
+--state-good:var(--p-teal-700);--state-good-bg:var(--p-teal-100);--state-bad:var(--p-red-600);--state-bad-bg:var(--p-red-50);
+--focus-ring:0 0 0 3px #2563eb55;
+/* component */
+--tile-bg:var(--card);--tile-shadow:var(--clay);--tile-shadow-hover:var(--clayHi);--tile-radius:var(--r);
+--toggle-on-bg:var(--ink);--toggle-on-fg:#fff;--toggle-ink:var(--acc);
+--step-open-bar:var(--acc);--unfold-bg:var(--p-paper-50)}
+
+/* ---------- views and tiles enter ---------- */
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes fillbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes inkdraw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+[data-view].show{animation:viewIn var(--motion-calm) var(--ease-enter)}
+.stagger>*{animation:rise var(--p-dur-l) var(--ease-enter) both;animation-delay:calc(var(--i,0) * 45ms)}
+
+/* ---------- every tile: lift on hover, press on tap ---------- */
+.dcard,.how a,.path,.pick,.blk,.part,.pxtile,.tcard,.goal,.today,.stat,.src>*,.q{transition:transform var(--motion-base) var(--ease-pop),box-shadow var(--motion-base) var(--ease-enter),background var(--motion-base)}
+a.dcard:hover,.how a:hover,.path:hover,.pick:hover,.pxtile:hover,.part:hover,.src>a:hover{transform:var(--lift);box-shadow:var(--tile-shadow-hover)}
+a.dcard:active,.how a:active,.path:active,.pick:active,.pxtile:active,.part:active,.btn:active,.chip:active,.sb:active,.popt:active,.uopt:active{transform:var(--press);transition-duration:var(--motion-quick)}
+.how a .n,.pxtile .pxn{transition:transform var(--motion-calm) var(--ease-pop)}
+.how a:hover .n,.pxtile:hover .pxn{transform:rotate(-8deg) scale(1.08)}
+.btn .ico,.dcard .go .ico,.path u .ico{transition:transform var(--motion-base) var(--ease-pop)}
+.btn:hover .ico:last-child,.dcard:hover .go .ico,.path:hover u .ico{transform:translateX(3px)}
+
+/* ---------- every toggle: a pop when it switches on ---------- */
+[aria-pressed=true],.rail button[aria-current=true],[role=tab][aria-selected=true]{animation:pop var(--motion-calm) var(--ease-pop)}
+.chip,.opts button,.seg button,.rail button,.sb,.pmtab,.pxs{transition:background var(--motion-base),color var(--motion-base),border-color var(--motion-base),transform var(--motion-base) var(--ease-pop),box-shadow var(--motion-base)}
+.opts button:hover,.seg button:hover{border-color:var(--ink)}
+.rail button:hover{transform:translateX(3px)}
+.rail .tick{transition:background var(--motion-calm),border-color var(--motion-calm),transform var(--motion-calm) var(--ease-pop)}
+.rail .done .tick{transform:scale(1.08)}
+details>summary~*{animation:rise var(--motion-calm) var(--ease-enter)}
+
+/* nav: an ink pill that slides to the current page */
+nav{position:relative}
+nav .navink{position:absolute;top:4px;left:0;height:calc(100% - 8px);border-radius:999px;background:var(--toggle-on-bg);box-shadow:var(--clay);transition:transform var(--motion-calm) var(--ease-pop),width var(--motion-calm) var(--ease-pop);z-index:0;pointer-events:none}
+nav.inked a{position:relative;z-index:1}
+nav.inked a[aria-current=page]{background:none;box-shadow:none;animation:none}
+
+/* ---------- lesson: stage, step control, autoplay ---------- */
+.sbadge span{animation:pop var(--motion-calm) var(--ease-pop)}
+.ctl .sb{position:relative;overflow:hidden}
+.ctl .sb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--toggle-ink);transform:scaleX(0);transform-origin:left}
+.ctl.auto .sb[aria-pressed=true]::after{animation:fillbar 3.4s linear forwards}
+.ctl .play{transition:transform var(--motion-base) var(--ease-pop)}.ctl .play:hover{transform:scale(1.06) rotate(-4deg)}
+.stage{transition:box-shadow var(--motion-calm)}
+.scrolly:has(.step.open) .stage{box-shadow:var(--clayHi),0 0 0 3px var(--accSoft)}
+
+/* ---------- steps that unfold like paper ---------- */
+.step{padding:0;opacity:.62;position:relative;overflow:hidden;transition:border-color var(--motion-calm),transform var(--motion-calm) var(--ease-pop),opacity var(--motion-calm),box-shadow var(--motion-calm)}
+.step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--step-open-bar);transform:scaleY(0);transform-origin:top;transition:transform var(--motion-unfold) var(--ease-fold)}
+.step.on::before,.step.open::before{transform:scaleY(1)}
+.step:hover{opacity:.9}
+.step.open{opacity:1;border-color:var(--acc);transform:none;box-shadow:var(--clayHi)}
+.shead{display:block;width:100%;text-align:left;border:0;background:none;padding:22px 52px 22px 22px;position:relative;cursor:pointer}
+.shead p{font-size:18px;line-height:1.5;margin:6px 0 0;font-weight:500}
+.shead .fold{position:absolute;right:16px;top:20px;width:28px;height:28px;border-radius:9px;background:var(--soft);transition:transform var(--motion-calm) var(--ease-pop),background var(--motion-base)}
+.shead .fold::before,.shead .fold::after{content:"";position:absolute;left:8px;top:13px;width:12px;height:2px;border-radius:2px;background:var(--ink);transition:transform var(--motion-calm) var(--ease-pop)}
+.shead .fold::after{transform:rotate(90deg)}
+.shead:hover .fold{background:var(--accSoft)}
+.step.open .shead .fold{background:var(--acc);transform:rotate(180deg)}.step.open .shead .fold::before,.step.open .shead .fold::after{background:#fff}.step.open .shead .fold::after{transform:rotate(0)}
+.unfw{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--motion-unfold) var(--ease-fold)}
+.step.open .unfw{grid-template-rows:1fr}
+.unf{overflow:hidden;perspective:900px}
+.uin{transform-origin:top;transform:rotateX(-70deg);opacity:0;transition:transform var(--motion-unfold) var(--ease-fold),opacity var(--motion-calm);background:var(--unfold-bg);border-top:1.5px dashed var(--line);padding:16px 20px 20px;display:grid;gap:14px}
+.step.open .uin{transform:none;opacity:1}
+.uin>*{opacity:0;transform:translateY(8px);transition:opacity var(--motion-calm),transform var(--motion-calm) var(--ease-enter)}
+.step.open .uin>*{opacity:1;transform:none}
+.step.open .uin>*:nth-child(2){transition-delay:80ms}.step.open .uin>*:nth-child(3){transition-delay:140ms}.step.open .uin>*:nth-child(4){transition-delay:200ms}.step.open .uin>*:nth-child(5){transition-delay:260ms}
+.urail{display:flex;align-items:center;gap:4px}
+.ud{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:2px;flex:0 1 auto;max-width:34%;font-size:11px;font-weight:700;color:var(--mut);line-height:1.2;text-align:center}
+.ud i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--card);border:2px solid var(--line);transition:all var(--motion-base) var(--ease-pop)}
+.ud.past i{border-color:var(--teal);color:var(--teal)}
+.ud.on i{background:var(--acc);border-color:var(--acc);color:#fff;transform:scale(1.12)}.ud.on{color:var(--ink)}
+.ud:hover i{transform:scale(1.12)}
+.uline{flex:1;height:2px;background:var(--line);border-radius:2px;margin-bottom:18px;min-width:10px}
+.usec h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:800 12px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.usec h4 .ico{width:16px;height:16px;color:var(--acc)}
+.usec p{margin:0 0 6px;font-size:15px;line-height:1.55}.usec p:last-child{margin:0}
+.usec .say{font-family:"Caveat",cursive;font-size:21px;line-height:1.25;color:var(--teal)}
+.usec .uask{background:var(--card);border-radius:12px;padding:10px 12px}
+.uwords{display:flex;flex-wrap:wrap;gap:6px}
+.chip.sm{min-height:34px;padding:5px 12px;font-size:13px}
+.uopts{display:grid;gap:8px}
+.uopt,.popt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;transition:border-color var(--motion-base),background var(--motion-base),opacity var(--motion-calm),transform var(--motion-base) var(--ease-pop)}
+.uopt:hover:not(:disabled),.popt:hover:not(:disabled){border-color:var(--ink);transform:translateX(3px)}
+.uopt.good,.popt.good{border-color:var(--state-good);background:var(--state-good-bg);animation:pop var(--motion-calm) var(--ease-pop)}
+.uopt.bad,.popt.bad{border-color:var(--state-bad);background:var(--state-bad-bg);animation:shake .4s}
+.uopt.dim{opacity:.5}.uopt.shake{animation:shake .4s;border-color:var(--state-bad)}
+.uopt[data-n]::before{content:attr(data-n);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--state-good);color:#fff;font-size:11px;margin-right:8px}
+.uwhy{margin:6px 0 0;font-size:14px;color:var(--mut);min-height:1em}
+.uwhy.show{animation:rise var(--motion-calm) var(--ease-enter)}.uwhy.good{color:var(--state-good)}.uwhy.bad{color:var(--state-bad)}
+.unav{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:12px}
+.lnk{border:0;background:none;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--mut);padding:6px 0}.lnk:hover{color:var(--ink)}
+.ico.flip{transform:rotate(180deg)}
+
+/* ---------- practice ---------- */
+.pmtabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;background:var(--soft);border-radius:20px;margin:26px 0 10px}
+.pmtab{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;background:none;border-radius:15px;padding:12px 16px;color:var(--mut)}
+.pmtab small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.pmtab b{font-family:var(--fd);font-size:18px;color:var(--ink);transition:color var(--motion-base)}
+.pmtab[aria-selected=true]{color:#ffffffb0;animation:none}.pmtab[aria-selected=true] b{color:#fff}
+.mini{display:block;width:100%;height:4px;border-radius:4px;background:#17203314;margin-top:6px;overflow:hidden}
+.mini i{display:block;height:100%;width:100%;background:var(--teal);transform:scaleX(var(--p,0));transform-origin:left;transition:transform var(--p-dur-l) var(--ease-pop)}
+.pmtab[aria-selected=true] .mini{background:#ffffff26}.pmtab[aria-selected=true] .mini i{background:#7ee0c8}
+.ink{position:absolute;z-index:0;left:0;top:0;border-radius:15px;background:var(--toggle-on-bg);box-shadow:var(--clay);transition:transform var(--motion-calm) var(--ease-pop),width var(--motion-calm) var(--ease-pop),height var(--motion-calm) var(--ease-pop);pointer-events:none}
+.pxgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.pxtile{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:var(--tile-bg);border-radius:var(--tile-radius);box-shadow:var(--tile-shadow);padding:18px 20px;border:2px solid transparent}
+.pxtile b{font-family:var(--fd);font-size:19px;line-height:1.15}.pxtile span:last-child{font-size:14px;color:var(--mut)}
+.pxtile .pxn{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--accSoft);color:var(--acc);font-weight:800;margin-bottom:6px}
+.pxtile.done .pxn{background:var(--teal);color:#fff}.pxtile.done .pxn .ico{width:18px;height:18px;stroke-dasharray:24;animation:inkdraw .5s var(--ease-enter)}
+.pxtile.on{border-color:var(--acc)}
+.pxempty{display:flex;align-items:center;gap:10px;color:var(--mut);background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--r);padding:22px}
+.px{background:var(--card);border-radius:var(--r);box-shadow:var(--clay);padding:24px;scroll-margin-top:90px;animation:rise var(--p-dur-l) var(--ease-enter)}
+.pxhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.pxhead h3{font-size:28px;margin:0}.pxhead .kick{margin-bottom:6px}
+.pxsteps{position:relative;display:flex;gap:4px;padding:5px;background:var(--soft);border-radius:16px}
+.pxsteps .ink{border-radius:12px}
+.pxs{position:relative;z-index:1;display:flex;align-items:center;gap:7px;border:0;background:none;padding:8px 14px;border-radius:12px;font-weight:700;font-size:14px;color:var(--mut)}
+.pxs i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--card);color:var(--ink)}
+.pxs[aria-selected=true]{color:#fff;animation:none}.pxs[aria-selected=true] i{background:var(--acc);color:#fff}
+.pxp{display:none}.pxp.show{display:block;animation:viewIn var(--motion-calm) var(--ease-enter)}
+.teach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.tcard{background:var(--paper);border-radius:16px;padding:16px;position:relative;animation:rise var(--p-dur-l) var(--ease-enter) both}
+.tcard:nth-child(2){animation-delay:70ms}.tcard:nth-child(3){animation-delay:140ms}
+.tcard:hover{transform:var(--lift) rotate(-.4deg);box-shadow:var(--clay)}
+.tcard .tn{position:absolute;right:14px;top:10px;font:800 30px var(--fd);color:#17203314}
+.tcard b{display:block;font-family:var(--fd);font-size:17px;margin-bottom:4px}.tcard p{margin:0;font-size:14px;color:var(--mut)}
+.pxrel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+.scene{display:flex;gap:10px;align-items:flex-start;background:var(--accSoft);border-radius:14px;padding:14px 16px;font-weight:600;margin-bottom:14px}.scene .ico{color:var(--acc);margin-top:2px}
+.pq{font-size:18px;margin:0 0 10px}
+.popts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.popt{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:14px;font-size:15px}
+.popt .pl{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--soft);font-weight:800;font-size:13px;grid-row:1/3}
+.popt .pwhy{display:none;font-weight:500;font-size:14px;color:var(--mut)}
+.popt:disabled{cursor:default}
+.popt:disabled .pwhy{display:block;animation:rise var(--motion-calm) var(--ease-enter) both}
+.popt.good .pl{background:var(--state-good);color:#fff}.popt.bad .pl{background:var(--state-bad);color:#fff}
+.popt.dim{opacity:.82}
+.popts .popt:nth-child(2) .pwhy{animation-delay:60ms}.popts .popt:nth-child(3) .pwhy{animation-delay:120ms}.popts .popt:nth-child(4) .pwhy{animation-delay:180ms}
+.pnote{font-size:14px;color:var(--mut);margin:10px 0}
+.chat{display:grid;gap:8px;margin-bottom:14px}
+.chat p{margin:0;max-width:78%;padding:10px 14px;border-radius:16px;font-size:15px;animation:rise var(--motion-calm) var(--ease-enter) both}
+.chat .me{justify-self:end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+.chat .her{justify-self:start;background:var(--paper);border:1.5px solid var(--line);border-bottom-left-radius:4px;animation-delay:.25s}
+.chat .fbk{justify-self:center;max-width:92%;font-size:13px;padding:6px 12px;border-radius:999px;animation-delay:.5s}
+.fbk.q2{background:var(--state-good-bg);color:var(--state-good)}.fbk.q1{background:#fdf0d3;color:#8a5a00}.fbk.q0{background:var(--state-bad-bg);color:var(--state-bad)}
+.insight{background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;animation:rise var(--p-dur-l) var(--ease-enter)}.insight small{color:#ffb08f;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:12px}.insight p{margin:4px 0 0}
+.pxp label{display:block;font-weight:700;margin-bottom:8px}
+.pxp textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper);resize:vertical;transition:border-color var(--motion-base),box-shadow var(--motion-base)}
+.pxp textarea:focus{outline:none;border-color:var(--ink);box-shadow:var(--focus-ring)}
+.cmp{display:none;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.cmp.show{display:grid;animation:rise var(--p-dur-l) var(--ease-enter)}
+.cmp .model,.cmp .rub{border-radius:16px;padding:16px}
+.cmp .model{background:var(--tealSoft)}.cmp .model small,.cmp .rub small{font:800 12px var(--fb);text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}.cmp .model p{margin:6px 0 0}
+.cmp .rub{background:var(--paper)}.cmp .rub small{color:var(--mut)}
+.rubmsg{grid-column:1/-1;margin:10px 0 0;font-weight:700;color:var(--teal)}
+.rtick{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer;font-weight:600}
+.rtick input{position:absolute;opacity:0;pointer-events:none}
+.rtick .box{width:24px;height:24px;flex:none;border-radius:8px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;transition:background var(--motion-base),border-color var(--motion-base),transform var(--motion-base) var(--ease-pop)}
+.rtick .box .ico{width:16px;height:16px;color:#fff;stroke-width:3;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset var(--motion-calm) var(--ease-enter)}
+.rtick input:checked+.box{background:var(--teal);border-color:var(--teal);transform:scale(1.08)}
+.rtick input:checked+.box .ico{stroke-dashoffset:0}
+.rtick input:focus-visible+.box{box-shadow:var(--focus-ring)}
+@media (max-width:860px){.pmtabs{grid-template-columns:1fr}.pxgrid,.teach,.popts,.cmp{grid-template-columns:1fr}.pmtab b{font-size:16px}.pmtab{padding:10px 14px}}
+@media (max-width:760px){.shead{padding:18px 48px 18px 18px}.shead p{font-size:16px}.step{opacity:.8}.px{padding:18px}.pxhead h3{font-size:23px}.pxs{padding:8px 10px}}
+
+/* motion off when asked */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important;transition-delay:0s!important}}
+nav a{padding:9px 11px;font-size:14.5px}
+@media (max-width:1180px){nav a{padding:9px 10px}nav a .ico{display:none}}
+.uopt .uw{display:none;font-weight:500;font-size:13px;color:var(--mut);margin-top:4px}.uopt:disabled .uw{display:block;animation:rise var(--motion-calm) var(--ease-enter) both}.uopt.dim{opacity:.8}
+.pxp .rtick{display:flex;margin:0;font-weight:600}
+
+/* ---------- step tiles that expand over the picture ---------- */
+.sx{position:absolute;z-index:6;left:10px;right:10px;bottom:10px;top:30%;overflow:auto;overscroll-behavior:contain;background:var(--unfold-bg);border-radius:20px;box-shadow:0 -18px 40px -18px #17203366,0 0 0 2px var(--acc);
+ clip-path:inset(0 round 20px);transition:clip-path var(--motion-unfold) var(--ease-fold)}
+.sx>*{opacity:0;transform:translateY(10px);transition:opacity var(--motion-calm),transform var(--motion-calm) var(--ease-enter)}
+.sx.open>*{opacity:1;transform:none;transition-delay:160ms}
+.sx .uin{transform:none;opacity:1;border-top:0;background:none;padding:4px 18px 18px}
+.sx .uin>*{opacity:1;transform:none}
+.sxh{position:sticky;top:0;z-index:1;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:16px 18px 12px;background:linear-gradient(var(--unfold-bg) 82%,#fbf8f300)}
+.sxh small{font-size:12px;font-weight:800;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.sxh p{margin:4px 0 0;font:600 17px/1.45 var(--fb)}
+.sxx{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform var(--motion-base) var(--ease-pop)}.sxx:hover{transform:rotate(90deg)}
+.ctl .sb{transition:opacity var(--motion-calm),transform var(--motion-calm) var(--ease-pop),background var(--motion-base),border-color var(--motion-base),color var(--motion-base)}
+.ctl.focus .sb:not(.cur){opacity:.35;transform:scale(.96)}
+.stage:has(.sx.open) .gl canvas{filter:saturate(.85) brightness(.97);transition:filter var(--motion-calm)}
+.ctl .sb:hover:not([aria-pressed=true]){transform:var(--lift);border-color:var(--ink)}
+@media (max-width:820px){.sx{top:8px;left:6px;right:6px;bottom:6px}}
 
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}
 </style>
@@ -354,7 +556,7 @@ a.dcard:hover{transform:translateY(-2px)}
 <header class="bar"><div class="wrap">
  <a class="logo" href="#start"><i><svg aria-hidden="true" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#172033"/><path d="M19 30 41 21v52l-22 9z" fill="#f5f1ea"/><path d="M41 21l19 10v52l-19-10z" fill="#e2552b"/><path d="M60 31l21-10v52l-21 10z" fill="#0e7c6b"/><path d="M41 21v52M60 31v52" stroke="#172033" stroke-width="1.5" opacity=".35"/></svg></i>Foldwise</a>
  <nav aria-label="Main" id="mainNav">
-  <a href="#start" data-i="home">Home</a><a href="#learn" data-i="learn">Learn</a><a href="#ask" data-i="ask">Ask</a><a href="#play" data-i="play">Play</a><a href="#fit" data-i="fit">Fit check</a><a href="#insights" data-i="spark">Insights</a>
+  <a href="#start" data-i="home">Home</a><a href="#learn" data-i="learn">Learn</a><a href="#practice" data-i="pm">Practice</a><a href="#ask" data-i="ask">Ask</a><a href="#play" data-i="play">Play</a><a href="#fit" data-i="fit">Fit check</a><a href="#insights" data-i="spark">Insights</a>
  </nav>
  <span class="pill" id="aiPill">Built-in answers</span>
  <button class="tbtn" type="button" id="tourBtn" data-i="info" title="How this works">How this works</button>
@@ -375,10 +577,11 @@ a.dcard:hover{transform:translateY(-2px)}
   <div class="mapcard"><div id="heroGL" aria-label="A 3D map with one island per topic. Drag to turn it and click an island or a dot to open an idea."></div><p class="maptip">Drag to turn · <b>click an island</b> to open its first idea</p></div>
  </div></section>
  <section class="band white"><div class="wrap">
-  <span class="kick">Four ways to learn</span>
+  <span class="kick">Five ways to learn</span>
   <h2>Pick how you want to learn today</h2>
   <div class="how">
    <a href="#learn"><span class="n" data-i="learn"></span><h3>Learn</h3><p>The course. One idea at a time, three steps each, with a picture that moves as you read.</p></a>
+   <a href="#practice"><span class="n" data-i="pm"></span><h3>Practice</h3><p>PM exercises that teach first, let you make the call, then explain every answer.</p></a>
    <a href="#ask"><span class="n" data-i="ask"></span><h3>Ask</h3><p>Paste a word from a meeting or drop in a document. Get it back in plain words.</p></a>
    <a href="#play"><span class="n" data-i="play"></span><h3>Play</h3><p>A puzzle: build an AI feature from four parts and watch it run.</p></a>
    <a href="#fit"><span class="n" data-i="fit"></span><h3>Fit check</h3><p>See how you match a target role, or how fluent you are with tech words.</p></a>
@@ -423,6 +626,17 @@ a.dcard:hover{transform:translateY(-2px)}
   <h3 class="secT">Connected ideas</h3>
   <div class="rel" id="lRel"></div>
  </article>
+</div></div>
+
+<!-- PRACTICE -->
+<div data-view="practice" class="view"><div class="wrap">
+ <span class="kick">PM practice</span>
+ <h2>Practise like a product manager</h2>
+ <p class="lead">Three modules, the same ones a PM course covers. Every exercise teaches the idea first, lets you make a real call at QuickCart, then explains every answer, including the ones you didn't pick.</p>
+ <div class="pmtabs" id="pmTabs" role="tablist" aria-label="Modules"></div>
+ <p class="note" id="pmLead"></p>
+ <div class="pxgrid" id="pxGrid"></div>
+ <div id="pxBox"></div>
 </div></div>
 
 <!-- ASK -->
@@ -944,7 +1158,8 @@ const IC={
  arrow:'<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
  pl:'<path d="M8 5v14l11-7z"/>',pa:'<path d="M8 5v14M16 5v14"/>',
  up:'<path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/>',
- check:'<path d="m5 12 5 5 9-10"/>'
+ check:'<path d="m5 12 5 5 9-10"/>',
+ pm:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'
 };
 const ico=(k,cls)=>`<svg class="ico${cls?" "+cls:""}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 $$("[data-i]").forEach(el=>el.insertAdjacentHTML("afterbegin",ico(el.dataset.i)));
@@ -1137,7 +1352,7 @@ function buildHero(){
 function openGroup(g){const tr=S.path&&TRACKS[S.path];const first=C.find(c=>c.g===g&&!S.done[c.id])||C.find(c=>c.g===g);go("learn-"+first.id)}
 
 /* ---------- views ---------- */
-const VIEWS=["start","learn","ask","play","fit","insights"];
+const VIEWS=["start","learn","practice","ask","play","fit","insights"];
 let cur=0,lessonGL=null,vizP=null;
 function go(h){if(location.hash!=="#"+h)location.hash=h;else route()}
 function route(){
@@ -1146,7 +1361,7 @@ function route(){
  $$("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  endTour();renderHint(v);
  if(v==="learn"){const id=h.split("-").slice(1).join("-");if(id&&CI[id]!==undefined)cur=CI[id];else if(!id){const nx=nextUp();if(nx)cur=CI[nx.id]}renderLesson()}
- if(v==="start")renderPaths();
+ if(v==="start")renderPaths();if(v==="practice")renderPractice(h.split("-").slice(1).join("-"));
  if(v==="play")renderGame();if(v==="fit")renderFit();if(v==="insights")renderInsights();
  if(v==="ask")$("#askCtx").value=S.ctx;
  scrollTo(0,0);
@@ -1161,6 +1376,7 @@ const HINTS={
  learn:["<b>One idea at a time.</b> Read the three steps on the right, the picture changes with each. Then tick it off and go to the next.","Show me how"],
  ask:["<b>Stuck on a word from work?</b> Type it or drop in a document. Add a line about your work to get examples that fit you.","Show me how"],
  play:["<b>A puzzle, not a quiz.</b> Every AI feature has four parts. Pick a part, then the slot it fits.","Show me how"],
+ practice:["<b>Practise like a PM.</b> Pick a module, then an exercise: learn it, make a real call, then write your own answer and compare it with a strong one.","Show me how"],
  fit:["<b>See where you stand.</b> Pick the check that suits you. Nothing is sent anywhere.","Show me how"],
  insights:["<b>A fresh idea every day,</b> plus the best free places to keep learning.","Show me how"]
 };
@@ -1195,20 +1411,19 @@ let stepIO=null,auto=null,quietUntil=0;
 function setStage(s,from){if(!vizP)return;s=Math.max(0,Math.min(2,s));if(lessonGL){lessonGL.stage=s;lessonGL.dirty=true;if(reduce)lessonGL.draw()}
  $$("#stepCtl .sb").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.s===s));$$("#steps .step").forEach(b=>b.classList.toggle("on",+b.dataset.s===s));
  $("#sBadge").innerHTML=`<span>Step ${s+1} of 3</span><span>${esc(vizP.out[s])}</span>`;if(from!=="auto")stopAuto()}
-function stopAuto(){if(auto){clearInterval(auto);auto=null}const pb=$("#playBtn");if(pb){pb.innerHTML=ico("pl");pb.setAttribute("aria-label","Play the three steps")}}
-function startAuto(){stopAuto();let s=lessonGL?lessonGL.stage:0;if(s>=2){s=0;setStage(0,"auto")}auto=setInterval(()=>{s++;if(s>2){stopAuto();return}setStage(s,"auto")},3400);const pb=$("#playBtn");pb.innerHTML=ico("pa");pb.setAttribute("aria-label","Pause")}
+function stopAuto(){$("#stepCtl").classList.remove("auto");if(auto){clearInterval(auto);auto=null}const pb=$("#playBtn");if(pb){pb.innerHTML=ico("pl");pb.setAttribute("aria-label","Play the three steps")}}
+function startAuto(){stopAuto();let s=lessonGL?lessonGL.stage:0;if(s>=2){s=0;setStage(0,"auto")}const ctl=$("#stepCtl");ctl.classList.remove("auto");void ctl.offsetWidth;ctl.classList.add("auto");auto=setInterval(()=>{s++;if(s>2){stopAuto();return}setStage(s,"auto")},3400);const pb=$("#playBtn");pb.innerHTML=ico("pa");pb.setAttribute("aria-label","Pause")}
 function renderLesson(){const c=C[cur];renderRail();
  $("#lGroup").innerHTML=`<i></i>${esc(gname(c.g))}`;$("#lGroup").style.setProperty("--gc",GC[c.g]);
  $("#lTitle").textContent=c.n;$("#lOne").textContent=c.one;
  const [type,p0]=c.v,pp=PAPER[c.id],p=pp?{out:pp.out}:p0;vizP=p;
  const steps=c.s||[c.an,c.one,c.ask];
- $("#steps").innerHTML=`<p class="intro">Read each step. The picture follows along, or press play.</p>`+steps.map((t,i)=>`<div class="step" data-s="${i}" role="button" tabindex="0"><small>Step ${i+1} · ${esc(p.out[i])}</small><p>${esc(fill(t))}</p></div>`).join("");
+ $("#steps").innerHTML=stepsMarkup(c,steps,p.out);
  $("#stepCtl").innerHTML=p.out.map((t,i)=>`<button class="sb" type="button" data-s="${i}" aria-pressed="${i===0}"><small>Step ${i+1}</small><span>${esc(t)}</span></button>`).join("")+`<button class="play" type="button" id="playBtn" aria-label="Play the three steps">${ico("pl")}</button>`;
- $$("#stepCtl .sb,#steps .step").forEach(b=>{b.addEventListener("click",()=>setStage(+b.dataset.s));b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setStage(+b.dataset.s)}})});
+ bindSteps();
  $("#playBtn").addEventListener("click",()=>auto?stopAuto():startAuto());
  const learner=S.path==="learner";
- const bl=[["book","Picture it",esc(c.an)],["cart","In QuickCart",esc(fill(c.ex.any||Object.values(c.ex)[0]))],["chat","When engineers say",`<p class="say">"${esc(c.eng[0])}"</p><p>${esc(c.eng[1])}</p>`],learner?["deep","Go deeper",esc(c.deep)]:["q","Ask your team",esc(c.ask)],learner?["q","Ask your team",esc(c.ask)]:["deep","Go deeper",esc(c.deep)]];
- $("#lBlocks").innerHTML=bl.map(([i,h,b],k)=>`<div class="blk${k===4?" wide":""}"><h3>${ico(i)}${h}</h3>${b.startsWith("<p")?b:"<p>"+b+"</p>"}</div>`).join("");
+ $("#lBlocks").innerHTML=`<div class="blk wide"><h3>${ico("deep")}Go deeper</h3><p>${esc(c.deep)}</p></div>`;
  $("#lRel").innerHTML=c.rel.filter(r=>CI[r]!==undefined).map(r=>`<a class="chip" href="#learn-${r}">${esc(C[CI[r]].n)}</a>`).join("");
  $("#markDone").innerHTML=ico("check")+(S.done[c.id]?"Understood":"I get this one");
  const tr=track(),ti=tr?tr.indexOf(c.id):-1;$("#nextBtn").innerHTML=(tr&&ti>=0&&ti<tr.length-1?"Next on your path":"Next idea")+ico("arrow");
@@ -2390,6 +2605,209 @@ function specScene(sp){return {out:sp.out,b(K){
   links.forEach(({l,ar,nt,dot})=>{const k=inS(q,l.step);ar.p(k);if(nt)nt.show(k);const [x,z]=ar.pt((t*.45+l.from*.3)%1);dot.position.set(x,.1,z);dot.visible=k>.95&&Math.abs(q-l.step)<.6});
   chips.forEach(({c,el})=>el.show(inS(q,c.step)));notes.forEach(({t,el})=>el.show(inS(q,t.step)));
  }}}}
+/* ---------- step unfold: each explainer step opens into its own deeper view ---------- */
+const outOf=id=>{const c=C[CI[id]];if(!c)return null;return (PAPER[c.id]&&PAPER[c.id].out)||(c.v&&c.v[1]&&c.v[1].out)||null};
+let TERMS=null;
+function termIndex(){if(TERMS)return TERMS;TERMS=[];C.forEach(c=>{const ws=new Set([c.n.toLowerCase(),...(c.kw||[])]);ws.forEach(w=>{w=String(w).toLowerCase().trim();if(w.length>=4)TERMS.push([w,c.id])})});TERMS.sort((a,b)=>b[0].length-a[0].length);return TERMS}
+function stepWords(text,self){const t=" "+text.toLowerCase().replace(/[^a-z0-9 ]/g," ")+" ",seen=new Set([self]),out=[];
+ for(const [w,id] of termIndex()){if(out.length>=4)break;if(seen.has(id))continue;if(t.includes(" "+w+" ")||t.includes(" "+w+"s ")){seen.add(id);out.push(id)}}return out}
+const shuffle=(a,seed)=>a.map((x,i)=>[x,Math.sin(seed*99+i*7.3)]).sort((p,q)=>p[1]-q[1]).map(p=>p[0]);
+const LENS=[["book","Picture it"],["chat","When engineers talk about this part"],["cart","In QuickCart"]];
+function unfoldBody(c,steps,out,i){
+ const ex=fill(c.ex.any||Object.values(c.ex)[0]||"");
+ const lens=i===0?`<p>${esc(c.an)}</p>`:i===1?`<p class="say">"${esc(c.eng[0])}"</p><p>${esc(c.eng[1])}</p>`:`<p>${esc(ex)}</p><p class="uask"><b>Ask your team:</b> ${esc(c.ask)}</p>`;
+ const rail=out.map((t,k)=>`<button type="button" class="ud${k===i?" on":""}${k<i?" past":""}" data-go="${k}" aria-label="Open step ${k+1}: ${esc(t)}"><i>${k+1}</i><span>${esc(t)}</span></button>`).join(`<b class="uline" aria-hidden="true"></b>`);
+ const words=stepWords(steps[i],c.id).map(id=>`<a class="chip sm" href="#learn-${id}">${esc(C[CI[id]].n)}</a>`).join("");
+ let check;
+ if(i<2){const rel=(c.rel||[]).map(outOf).find(o=>o&&o.length===3),relId=(c.rel||[]).find(r=>outOf(r));
+  const opts=[{t:out[i+1],ok:1,why:`Right. Step ${i+2}: ${fill(steps[i+1])}`},{t:out[i===0?2:0],why:i===0?`Close, but that's step 3. It can only happen once step 2 has: ${fill(steps[1])}`:`That was step 1, it already happened. What comes next builds on this step.`}];
+  if(rel)opts.push({t:rel[1],why:`That's from a related idea, ${C[CI[relId]].n}. Same family, different story.`});
+  check={q:"What happens next?",opts:shuffle(opts,i+c.n.length)}}
+ else check={q:"Put the three steps in order",order:shuffle(out.map((t,k)=>({t,k})),c.n.length)};
+ const ck=check.opts?`<div class="uopts" data-kind="next">${check.opts.map((o,k)=>`<button type="button" class="uopt" data-ok="${o.ok?1:0}" data-why="${esc(o.why)}">${esc(o.t)}<span class="uw">${esc(o.why)}</span></button>`).join("")}</div><p class="uwhy" aria-live="polite"></p>`
+  :`<div class="uopts" data-kind="order">${check.order.map(o=>`<button type="button" class="uopt" data-k="${o.k}">${esc(o.t)}</button>`).join("")}</div><p class="uwhy" aria-live="polite">Tap them from first to last.</p>`;
+ return `<div class="unf"><div class="uin">
+  <div class="urail">${rail}</div>
+  <section class="usec"><h4>${ico(LENS[i][0])}${LENS[i][1]}</h4>${lens}</section>
+  ${words?`<section class="usec"><h4>${ico("learn")}Words in this step</h4><div class="uwords">${words}</div></section>`:""}
+  <section class="usec ucheck"><h4>${ico("q")}${check.q}</h4>${ck}</section>
+  <div class="unav">${i>0?`<button type="button" class="lnk" data-go="${i-1}">${ico("arrow","flip")}Step ${i}</button>`:"<span></span>"}${i<2?`<button type="button" class="btn sm" data-go="${i+1}">Step ${i+2}${ico("arrow")}</button>`:`<button type="button" class="btn sm hot" data-done>${ico("check")}I get this one</button>`}</div>
+ </div></div>`}
+function stepsMarkup(c,steps,out){return `<p class="intro">Read each step. The picture follows along. <b>Tap a step to unfold it.</b></p>`+steps.map((t,i)=>`<div class="step" data-s="${i}"><button type="button" class="shead" aria-expanded="false" aria-controls="unf${i}"><small>Step ${i+1} · ${esc(out[i])}</small><p>${esc(fill(t))}</p><span class="fold" aria-hidden="true"></span></button><div id="unf${i}" class="unfw">${unfoldBody(c,steps,out,i)}</div></div>`).join("")}
+function openStep(s,scroll){const el=$(`#steps .step[data-s="${s}"]`);if(!el)return;quietUntil=performance.now()+900;
+ $$("#steps .step.open").forEach(x=>{if(x!==el){x.classList.remove("open");x.querySelector(".shead").setAttribute("aria-expanded","false")}});
+ el.classList.add("open");el.querySelector(".shead").setAttribute("aria-expanded","true");setStage(s);
+ if(scroll)setTimeout(()=>el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"}),reduce?0:240)}
+function bindChecks(root){
+ root.querySelectorAll('.uopts[data-kind="next"]').forEach(box=>box.querySelectorAll(".uopt").forEach(b=>b.addEventListener("click",()=>{
+  box.querySelectorAll(".uopt").forEach(o=>{o.disabled=true;o.classList.add(o.dataset.ok==="1"?"good":o===b?"bad":"dim")});
+  const w=box.nextElementSibling;w.textContent=b.dataset.ok==="1"?"Right. Every answer is explained above.":"Not quite. Every answer is explained above.";w.className="uwhy show "+(b.dataset.ok==="1"?"good":"bad")})));
+ root.querySelectorAll('.uopts[data-kind="order"]').forEach(box=>{let n=0;const w=box.nextElementSibling;box.querySelectorAll(".uopt").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.n)return;
+  if(+b.dataset.k===n){b.dataset.n=++n;b.classList.add("good");if(n===3){w.textContent="All three in order. That's the whole idea, start to finish.";w.className="uwhy show good"}}
+  else{b.classList.toggle("shake",false);void b.offsetWidth;b.classList.add("shake");w.textContent=`Not yet. Step ${n+1} is the one where: ${fill(C[cur].s?C[cur].s[n]:"")}`.replace(/: $/,".");w.className="uwhy show bad"}}))});
+ root.querySelectorAll("[data-done]").forEach(b=>b.addEventListener("click",()=>$("#markDone").click()));
+}
+function bindSteps(){
+ $$("#steps .shead").forEach(h=>h.addEventListener("click",()=>{const st=h.parentElement,s=+st.dataset.s;if(st.classList.contains("open")){st.classList.toggle("open",false);h.setAttribute("aria-expanded","false");setStage(s)}else openStep(s)}));
+ $$("#steps [data-go]").forEach(b=>b.addEventListener("click",()=>openStep(+b.dataset.go,true)));
+ bindChecks($("#steps"));
+ $$("#stepCtl .sb").forEach(b=>{b.setAttribute("aria-haspopup","dialog");b.addEventListener("click",e=>{e.stopPropagation();openTile(+b.dataset.s)})});
+}
+
+/* step tiles under the picture: the tapped one grows into an expanded view over the picture; a click outside folds it back */
+let tileOpen=-1;
+function tileRect(s){const t=$(`#stepCtl .sb[data-s="${s}"]`),P=$("#sx");if(!t||!P)return "inset(0)";const a=t.getBoundingClientRect(),b=P.getBoundingClientRect();
+ return `inset(${Math.max(0,a.top-b.top)}px ${Math.max(0,b.right-a.right)}px ${Math.max(0,b.bottom-a.bottom)}px ${Math.max(0,a.left-b.left)}px round 14px)`}
+function openTile(s){const c=C[cur],steps=c.s||[c.an,c.one,c.ask],out=vizP.out;let P=$("#sx");
+ if(!P){$(".stage").insertAdjacentHTML("beforeend",'<div class="sx" id="sx" role="dialog" aria-modal="false" hidden></div>');P=$("#sx")}
+ if(tileOpen===s)return closeTile();
+ const was=tileOpen;tileOpen=s;stopAuto();setStage(s);
+ P.setAttribute("aria-label",`Step ${s+1}: ${out[s]}`);
+ P.innerHTML=`<div class="sxh"><div><small>Step ${s+1} of 3 · ${esc(out[s])}</small><p>${esc(fill(steps[s]))}</p></div><button type="button" class="sxx" aria-label="Close and go back to the picture">${ico("x")}</button></div>${unfoldBody(c,steps,out,s)}`;
+ P.querySelector(".sxx").addEventListener("click",closeTile);
+ P.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();openTile(+b.dataset.go)}));
+ bindChecks(P);
+ $("#stepCtl").classList.add("focus");$$("#stepCtl .sb").forEach(b=>b.classList.toggle("cur",+b.dataset.s===s));
+ P.hidden=false;
+ if(was<0&&!reduce){P.style.transition="none";P.style.clipPath=tileRect(s);P.classList.toggle("open",false);void P.offsetWidth;P.style.transition=""}
+ P.style.clipPath="inset(0 round 20px)";P.classList.add("open");P.scrollTop=0;
+ setTimeout(()=>P.querySelector(".sxx").focus({preventScroll:true}),reduce?0:200)}
+function closeTile(){const P=$("#sx");if(tileOpen<0||!P)return;const s=tileOpen;tileOpen=-1;
+ P.style.clipPath=tileRect(s);P.classList.toggle("open",false);$("#stepCtl").classList.toggle("focus",false);$$("#stepCtl .sb").forEach(b=>b.classList.toggle("cur",false));
+ const t=$(`#stepCtl .sb[data-s="${s}"]`);
+ setTimeout(()=>{if(tileOpen<0){P.hidden=true;P.innerHTML=""}if(t&&document.activeElement===document.body)t.focus({preventScroll:true})},reduce?0:420)}
+document.addEventListener("pointerdown",e=>{if(tileOpen>=0&&!e.target.closest("#sx,#stepCtl .sb"))closeTile()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&tileOpen>=0){const s=tileOpen;closeTile();const t=$(`#stepCtl .sb[data-s="${s}"]`);if(t)t.focus()}});
+addEventListener("hashchange",()=>{tileOpen=-1;const P=$("#sx");if(P){P.hidden=true;P.classList.toggle("open",false)}});
+/* ---------- PM practice: the course's three modules, each exercise in three steps (learn, try, write) ---------- */
+const PMODS=[["role","The PM role","What a product manager owns, and what they leave to others."],["mind","The PM mindset","Problems before solutions, the right number, and calls with imperfect data."],["users","Understanding users","Questions that get honest answers, and turning them into insight."]];
+const PX=[
+{id:"owns",m:"role",t:"What a PM owns",rel:["pm","metrics","mleng"],
+ teach:[["The why and the what","A PM decides which problem is worth solving and what “solved” looks like. That's the job, not a side task."],["Engineers own the how","How it gets built (languages, models, architecture) is engineering's call. A PM who picks the tech loses the team's trust."],["A finish line everyone can see","Good PMs turn a fuzzy goal into a number, so the team knows when to stop."]],
+ scene:"QuickCart's delivery times are often wrong. The engineering lead asks you: “Should we rewrite the ETA model in a new language?”",q:"What's your job in this moment?",
+ opts:[["Pick the language after reading up on it",0,"The how belongs to engineering. Picking it yourself swaps your judgement for theirs on the one thing they know best."],["Explain what wrong ETAs cost users and what “good” looks like, then let engineering choose the how",1,"Yes. You bring the problem and the finish line, they bring the solution. That split is the core of the PM role."],["Say yes, the engineers know best",0,"Half right: trusting them on the how is good, but you skipped your part. Nobody has said why this matters or how you'll know it worked."],["Escalate to leadership for a decision",0,"Nothing here needs leadership. Escalating a routine call tells the team you can't make one."]],
+ write:"In two sentences, tell the team what problem the ETA fix solves and how you'll know it worked.",model:"Wrong ETAs make about 1 in 8 people cancel after paying, mostly in the evening rush. We'll call it fixed when 9 in 10 orders arrive within 2 minutes of the promised time; how we get there is your call, and I'll protect the time for it.",
+ rub:["Names the user problem, not a feature","Gives a finish line with a number","Leaves the how to engineering"]},
+{id:"which",m:"role",t:"Product, project or product owner?",rel:["pm","agile","em"],
+ teach:[["Product manager","Decides what to build and why, using users, data and the business. Owns outcomes."],["Project manager","Makes sure agreed work lands on time and on budget. Owns the plan, not the choice of what's in it."],["Product owner","A Scrum role that manages the backlog for one team. Often held by a product manager, sometimes not."]],
+ scene:"A job ad reads: “Own the roadmap for QuickCart's checkout, define success metrics, and run discovery with design and engineering.”",q:"Which role is this ad for?",
+ opts:[["Product manager",1,"Yes. Roadmap, success metrics and discovery are all about deciding what to build and why."],["Project manager",0,"A project manager would be asked to track milestones, risks and dates. Nothing here is about delivery plans."],["Product owner",0,"Close, but a product owner's ad talks about the backlog and sprint ceremonies. Discovery and metrics point to the wider PM role."],["Engineering manager",0,"An engineering manager hires and grows engineers and owns how the team works, not the roadmap."]],
+ write:"Rewrite this line from a project manager's ad so it describes a product manager: “Track sprint progress and report delays to stakeholders.”",model:"Decide which checkout problems are worth solving this quarter, and show the team why using what customers do and say.",
+ rub:["About deciding what or why, not tracking","Mentions users or data as the evidence","No dates, status or reporting in it"]},
+{id:"no",m:"role",t:"Saying no to a feature",rel:["roadmap","tradeoffs","backlog"],
+ teach:[["Every yes is a no","Time is fixed. Saying yes to one thing quietly says no to whatever was next."],["Weigh it out loud","Impact, confidence and effort: how much it helps, how sure you are, how much it costs."],["No, with a reason and a door","A good no explains the trade-off and says what evidence would change your mind."]],
+ scene:"Sales wants a “schedule delivery for next week” option for one large corporate client, and asks for it this sprint.",q:"What's the best first reply?",
+ opts:[["Yes, we'll ship it this sprint",0,"That pushes out whatever was planned, for one client, with no evidence it helps anyone else."],["Ask how many customers want it and what it's worth, then compare it with what's next",1,"Yes. You take it seriously and turn the ask into evidence you can weigh against the roadmap."],["No, it's not on the roadmap",0,"The roadmap is a plan, not a wall. A flat no teaches Sales to go around you next time."],["Add it to the backlog and move on",0,"It looks polite but it's a silent no. Sales will chase it later, with less trust."]],
+ write:"Write the two-line reply you'd send Sales.",model:"Thanks, this could matter. Can you tell me how many accounts have asked and what it's worth? I'll weigh it against the slot-booking fix that's next and come back by Friday.",
+ rub:["Acknowledges the ask","Asks for evidence","Names the trade-off and a date"]},
+{id:"problem",m:"mind",t:"Problem before solution",rel:["prd","rag","metrics"],
+ teach:[["A request is a guess","“Build a chatbot” is someone's guess at fixing a problem they haven't named."],["Ask why until it hurts","Keep asking why until you reach something a customer feels. That's the problem."],["Write it with no solution in it","A good problem statement names who, what goes wrong, and how often, and never says “chatbot”."]],
+ scene:"QuickCart's CEO says in a meeting: “We need a chatbot in the app.”",q:"What's your first move?",
+ opts:[["Brief engineering on a chatbot",0,"You'd be building the CEO's guess before anyone knows what it should fix."],["Ask what it should fix, then check the support data",1,"Yes. The data tells you whether people wait for help, can't find answers, or something else, and a chatbot may not be the best fix."],["Study what other apps' chatbots do",0,"Useful later. Right now you'd be copying answers to a question you haven't asked."],["Survey users: would you use a chatbot?",0,"People are bad at predicting what they'd use, and the question names the solution for them."]],
+ write:"Turn “We need a chatbot” into a problem statement with no solution in it.",model:"People with a missing or damaged item wait 9 minutes on average for help, and 3 in 10 of them don't order again that month.",
+ rub:["Says who has the problem","Has a number","Names no solution"]},
+{id:"metric",m:"mind",t:"Pick the number that matters",rel:["metrics","funnel","abtest"],
+ teach:[["Outcome, not activity","Clicks show people noticed. Outcomes show their life changed: they came back, spent, stayed."],["Guardrails catch the harm","A guardrail is a number that must not get worse while you chase the main one."],["Beware vanity numbers","Downloads and page views go up easily and prove almost nothing."]],
+ scene:"You launched “reorder in one tap”, which repeats your last basket.",q:"Which number best shows it worked?",
+ opts:[["App downloads that month",0,"A vanity number. Downloads come from marketing and seasons, not from a button inside the app."],["Taps on the reorder button",0,"That's activity. Lots of taps could still end in abandoned carts."],["Repeat orders per customer within 30 days",1,"Yes. That's the outcome the button exists for: people ordering again, more easily."],["The app store rating",0,"Too slow and too broad. Ratings move for a hundred reasons."]],
+ write:"Name one guardrail number for this launch and say why.",model:"Wrong-item complaints on reorders, because one tap can repeat a basket the person no longer wants.",
+ rub:["A number that could get worse","Says what harm it catches","Something you can actually measure"]},
+{id:"decide",m:"mind",t:"Decide with imperfect data",rel:["abtest","stats","pricing"],
+ teach:[["Two-way doors","Most calls can be undone. Make those fast; save the slow care for the ones that can't."],["Agree the stop rule first","Before a test runs, write down how long it runs and what result means yes."],["Watch the week","Shopping changes by weekday. A test shorter than a full week or two can fool you."]],
+ scene:"A test of a ₹15 small-order fee has run 4 days: orders are down 3%, money per order is up 6%.",q:"What do you do?",
+ opts:[["Roll it out, revenue is up",0,"Four days miss the weekend, and the people who left may not come back. Too early."],["Stop it, orders fell",0,"Also too early, and fewer but bigger orders might be fine. You don't know yet."],["Run it two full weeks and check whether the fee group still orders again",1,"Yes. Two weeks cover the weekly pattern, and repeat orders show whether the fee drives people away."],["Ask the team to vote",0,"A vote replaces evidence with opinion. Agree the rule, then let the data decide."]],
+ write:"Write the stop rule you'd agree before the test restarts.",model:"We run 14 days. We keep the fee if money per customer rises at least 3% and 30-day repeat orders fall by no more than 1 point; otherwise we drop it.",
+ rub:["Says how long","Sets a success line","Includes a guardrail"]},
+{id:"past",m:"users",t:"Ask about the past, not the future",rel:["designer","pm","funnel"],
+ teach:[["People can't predict themselves","“Would you use it?” gets polite yeses that never turn into use."],["The last time is gold","Ask about one real recent moment. Memory of what happened beats guesses about what might."],["Don't lead","A question that hints at the answer gets that answer back."]],
+ scene:"You're planning interviews about booking groceries ahead of time.",q:"Which question gets the most honest answer?",
+ opts:[["Would you use a scheduled delivery feature?",0,"A future guess about a named feature. Most people say yes to be nice."],["Don't you hate waiting for groceries?",0,"Leading: it tells them how to feel before they answer."],["Tell me about the last time you bought groceries for later in the week",1,"Yes. A real moment shows what they actually do, including the workarounds you'd never think of."],["How much would you pay for it?",0,"People can't price something they've never used. You'll get a random number."]],
+ write:"Rewrite “Would you use a price alert?” as a question about the past.",model:"Tell me about the last time you waited for something to get cheaper before you bought it. What did you do?",
+ rub:["About a real past moment","Specific, not general","Names no feature"]},
+{id:"meera",m:"users",t:"Interview Meera",rel:["designer","funnel","metrics"],chat:1,
+ teach:[["Open, then follow","Start wide, then follow what they say, not your script."],["Dig into what happened","The details of a bad moment (when, how, what next) hold the insight."],["Don't sell, don't fix","In an interview you're there to learn. Defending the product shuts people down."]],
+ scene:"Meera, 34, ordered every week for three months, then stopped. You have ten minutes with her.",
+ rounds:[
+  {opts:[["Why did you stop using QuickCart?",1,"“Oh, I just got busy, I guess.”","Fair, but a direct why often gets a polite, vague answer. Asking about a moment works better."],["What happened the last time you ordered from us?",2,"“Honestly? The eggs came cracked. Second time that month. And the refund took ages.”","Great. A real moment, and she told you two things you didn't know."],["Was it the delivery fees?",0,"“Um, maybe, yes, they're a bit high.”","Leading. You handed her an answer and she took it. Now you can't trust it."]]},
+  {opts:[["How did you get the refund?",2,"“I had to chat with support twice and send photos. It took four days. I just gave up and went to the shop.”","Yes. You followed her thread, and the real problem came out: the fix took longer than the shop."],["We've made refunds faster now, actually",0,"“Oh, okay. Good.”","You started selling. She's polite, but she's stopped telling you things."],["So delivery was the main problem?",0,"“I suppose so.”","You put words in her mouth. Delivery wasn't what she said."]]},
+  {opts:[["What do you use now instead?",2,"“The corner shop. It's slower, but if something's wrong I just swap it on the spot.”","Yes. What people switch to tells you what they value. Here it's trust when things go wrong, not speed."],["Would you come back for a discount?",0,"“Maybe, if it was big enough.”","A future guess, and it teaches you nothing about the problem."],["From 1 to 10, how happy were you with us?",1,"“A six? I don't know.”","A survey question in an interview. You traded a story for a number."]]}],
+ insight:"Meera didn't leave because of speed or price. She left because when something went wrong, fixing it was harder than walking to the shop. The problem to solve is trust after a mistake.",
+ write:"In one sentence, what would you tell the team you learned from Meera?",model:"Our problem isn't speed, it's recovery: when an item arrives broken, a four-day refund makes the corner shop the safer choice.",
+ rub:["Based on what she said, not a guess","Names the real problem","Points away from a feature"]},
+{id:"jtbd",m:"users",t:"From quotes to a job to be done",rel:["designer","prd","recsys"],
+ teach:[["Look across people","One quote is a story. The same pain in three people is a pattern."],["Jobs, not features","People hire a product to get a job done: “When … I want … so I can …”."],["Keep the situation","The “when” is what makes it useful. It tells you the moment to design for."]],
+ scene:"Three QuickCart users said: “I order at 7pm when I realise there's nothing for dinner.” “I just need something quick I can cook in 20 minutes.” “I hate scrolling through 40 kinds of pasta at the end of a long day.”",q:"Which job to be done fits best?",
+ opts:[["When I'm hungry, I want cheap groceries, so I can save money",0,"Nobody mentioned price. This is a job you brought, not one they described."],["When I get home with nothing for dinner, I want a quick meal sorted in minutes, so I can eat without more effort",1,"Yes. It keeps their situation (evening, nothing at home), the want (quick, little choosing) and why it matters."],["When I use the app, I want better search, so I can find pasta",0,"That's a feature in disguise. Search is one fix; the job is about dinner with no effort."],["When I shop online, I want more choice, so I can browse",0,"The opposite of what they said. They want fewer choices at that moment."]],
+ write:"Write a job to be done for someone who orders the same basket every Sunday.",model:"When I plan the week on Sunday, I want my usual basket sorted in one go, so I can stop thinking about groceries until next weekend.",
+ rub:["Has a when, a want and a so-I-can","The when is a real situation","Names no feature"]}];
+const PXI=Object.fromEntries(PX.map((x,i)=>[x.id,i]));
+if(!S.pm)S.pm={};
+TOURS.practice=[[".pmtabs","Three modules","The same three modules as a PM course: the role, the mindset, understanding users."],[".pxgrid","Exercises","Each one has three steps: learn it, try a real call, then write your own answer."]];
+let pmMod="role";
+const pState=id=>S.pm[id]||(S.pm[id]={});
+const pDone=id=>!!pState(id).done;
+function renderPractice(id){
+ if(id&&PXI[id]!==undefined)pmMod=PX[PXI[id]].m;
+ const tabs=PMODS.map(([k,n],i)=>{const xs=PX.filter(x=>x.m===k),d=xs.filter(x=>pDone(x.id)).length;return `<button type="button" role="tab" class="pmtab" data-m="${k}" aria-selected="${k===pmMod}"><small>Module ${i+1}</small><b>${esc(n)}</b><span class="mini"><i style="--p:${d/xs.length}"></i></span></button>`}).join("");
+ const xs=PX.filter(x=>x.m===pmMod),mod=PMODS.find(m=>m[0]===pmMod);
+ const tiles=xs.map((x,i)=>`<a class="pxtile${pDone(x.id)?" done":""}${x.id===id?" on":""}" href="#practice-${x.id}"><span class="pxn">${pDone(x.id)?ico("check"):i+1}</span><b>${esc(x.t)}</b><span>${x.chat?"Role-play interview":"Learn · try · write"}</span></a>`).join("");
+ $("#pmTabs").innerHTML=tabs;$("#pmLead").textContent=mod[2];$("#pxGrid").innerHTML=tiles;
+ $$("#pmTabs .pmtab").forEach(b=>b.addEventListener("click",()=>{pmMod=b.dataset.m;go("practice")}));
+ moveInk($("#pmTabs"),".pmtab[aria-selected=true]");
+ const x=id&&PX[PXI[id]];$("#pxBox").innerHTML=x?exerciseHTML(x):`<p class="pxempty">${ico("pm")}Pick an exercise above. Each one teaches first, then lets you make the call, then explains every answer.</p>`;
+ if(x){bindExercise(x);setTimeout(()=>$("#pxBox").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}),60)}
+}
+function exerciseHTML(x){const st=pState(x.id),stage=st.stage||0,names=["Learn it","Try it","Write it"];
+ return `<div class="px" data-id="${x.id}"><div class="pxhead"><div><span class="kick">${esc(PMODS.find(m=>m[0]===x.m)[1])}</span><h3>${esc(x.t)}</h3></div>
+ <div class="pxsteps" role="tablist">${names.map((n,i)=>`<button type="button" role="tab" class="pxs" data-st="${i}" aria-selected="${i===stage}"><i>${i+1}</i>${n}</button>`).join("")}<span class="ink" aria-hidden="true"></span></div></div>
+ <div class="pxpanes">
+  <section class="pxp${stage===0?" show":""}" data-st="0"><div class="teach">${x.teach.map(([h,b],i)=>`<div class="tcard"><span class="tn">${i+1}</span><b>${esc(h)}</b><p>${esc(b)}</p></div>`).join("")}</div>
+   <p class="pxrel">Related ideas: ${x.rel.filter(r=>CI[r]!==undefined).map(r=>`<a class="chip sm" href="#learn-${r}">${esc(C[CI[r]].n)}</a>`).join("")}</p>
+   <button type="button" class="btn hot" data-next="1">Try it${ico("arrow")}</button></section>
+  <section class="pxp${stage===1?" show":""}" data-st="1"><p class="scene">${ico("cart")}<span>${esc(x.scene)}</span></p>${x.chat?chatHTML(x):tryHTML(x)}</section>
+  <section class="pxp${stage===2?" show":""}" data-st="2"><label for="pxW">${esc(x.write)}</label><textarea id="pxW" placeholder="Write it in your own words. It stays on this device.">${esc(st.w||"")}</textarea>
+   <div class="acts"><button type="button" class="btn hot" id="pxCmp">Compare with a strong answer</button></div>
+   <div class="cmp${st.cmp?" show":""}" id="pxCmpOut"><div class="model"><small>A strong answer</small><p>${esc(x.model)}</p></div>
+    <div class="rub"><small>Does yours…</small>${x.rub.map((r,i)=>`<label class="rtick"><input type="checkbox" data-r="${i}"${st.r&&st.r[i]?" checked":""}><span class="box" aria-hidden="true">${ico("check")}</span>${esc(r)}</label>`).join("")}</div>
+    <p class="rubmsg" aria-live="polite"></p></div></section>
+ </div></div>`}
+function tryHTML(x){const st=pState(x.id);return `<h4 class="pq">${esc(x.q)}</h4><div class="popts">${x.opts.map(([t,ok,why],i)=>`<button type="button" class="popt${st.pick!=null?(ok?" good":i===st.pick?" bad":" dim"):""}" data-i="${i}"${st.pick!=null?" disabled":""}><span class="pl">${String.fromCharCode(65+i)}</span><span class="pt">${esc(t)}</span><span class="pwhy">${esc(why)}</span></button>`).join("")}</div>
+ <p class="pnote" aria-live="polite">${st.pick!=null?"Every answer is explained. Read the ones you didn't pick too.":"Pick one. Then every option explains itself."}</p><button type="button" class="btn" data-next="2"${st.pick==null?" hidden":""}>Write it${ico("arrow")}</button>`}
+function chatHTML(x){const st=pState(x.id),h=st.h||[];let out=`<div class="chat">`;h.forEach((k,r)=>{const o=x.rounds[r].opts[k];out+=`<p class="me">${esc(o[0])}</p><p class="her">${esc(o[2])}</p><p class="fbk q${o[1]}">${esc(o[3])}</p>`});out+=`</div>`;
+ if(h.length<x.rounds.length)out+=`<h4 class="pq">Round ${h.length+1} of ${x.rounds.length}: what do you ask next?</h4><div class="popts">${x.rounds[h.length].opts.map((o,i)=>`<button type="button" class="popt" data-c="${i}"><span class="pl">${String.fromCharCode(65+i)}</span><span class="pt">${esc(o[0])}</span></button>`).join("")}</div>`;
+ else{const sc=h.reduce((a,k,r)=>a+x.rounds[r].opts[k][1],0);out+=`<div class="insight"><small>What you learned · ${sc} of ${x.rounds.length*2} points</small><p>${esc(x.insight)}</p></div><div class="acts"><button type="button" class="btn alt" id="pxAgain">Interview her again</button><button type="button" class="btn" data-next="2">Write it${ico("arrow")}</button></div>`}
+ return out}
+function setPx(x,s){const st=pState(x.id);st.stage=s;save();const box=$("#pxBox .px");
+ box.querySelectorAll(".pxs").forEach(b=>b.setAttribute("aria-selected",+b.dataset.st===s));box.querySelectorAll(".pxp").forEach(p=>p.classList.toggle("show",+p.dataset.st===s));moveInk(box.querySelector(".pxsteps"),".pxs[aria-selected=true]")}
+function bindExercise(x){const box=$("#pxBox .px"),st=pState(x.id);
+ moveInk(box.querySelector(".pxsteps"),".pxs[aria-selected=true]");
+ box.querySelectorAll(".pxs").forEach(b=>b.addEventListener("click",()=>setPx(x,+b.dataset.st)));
+ box.addEventListener("click",e=>{const n=e.target.closest("[data-next]");if(n)setPx(x,+n.dataset.next)});
+ const tryPane=box.querySelector('.pxp[data-st="1"]');
+ const rebindTry=()=>{
+  tryPane.querySelectorAll(".popt[data-i]").forEach(b=>b.addEventListener("click",()=>{st.pick=+b.dataset.i;save();tryPane.innerHTML=`<p class="scene">${ico("cart")}<span>${esc(x.scene)}</span></p>`+tryHTML(x);tryPane.classList.add("revealed");rebindTry()}));
+  tryPane.querySelectorAll(".popt[data-c]").forEach(b=>b.addEventListener("click",()=>{(st.h=st.h||[]).push(+b.dataset.c);save();tryPane.innerHTML=`<p class="scene">${ico("cart")}<span>${esc(x.scene)}</span></p>`+chatHTML(x);rebindTry()}));
+  const ag=tryPane.querySelector("#pxAgain");if(ag)ag.addEventListener("click",()=>{st.h=[];save();tryPane.innerHTML=`<p class="scene">${ico("cart")}<span>${esc(x.scene)}</span></p>`+chatHTML(x);rebindTry()})};
+ rebindTry();
+ const w=box.querySelector("#pxW");w.addEventListener("input",()=>{st.w=w.value;save()});
+ const rubMsg=()=>{const n=(st.r||[]).filter(Boolean).length;box.querySelector(".rubmsg").textContent=n===3?"All three. That's a strong answer, and this exercise is done.":n?`${n} of 3. Edit yours and tick again when it holds up.`:"";};
+ box.querySelector("#pxCmp").addEventListener("click",()=>{if(!w.value.trim()){w.focus();w.placeholder="Write your answer first, then compare.";return}st.cmp=1;save();box.querySelector("#pxCmpOut").classList.add("show")});
+ box.querySelectorAll(".rub input").forEach(cb=>cb.addEventListener("change",()=>{st.r=st.r||[];st.r[+cb.dataset.r]=cb.checked;const was=st.done;st.done=st.r.filter(Boolean).length===3;save();rubMsg();
+  if(st.done&&!was){const t=$(`#pxGrid a[href="#practice-${x.id}"]`);if(t){t.classList.add("done");t.querySelector(".pxn").innerHTML=ico("check")}const m=$(`#pmTabs .pmtab[data-m="${x.m}"] .mini i`),xs=PX.filter(y=>y.m===x.m);if(m)m.style.setProperty("--p",xs.filter(y=>pDone(y.id)).length/xs.length)}}));
+ rubMsg();
+}
+/* ---------- motion: sliding ink for toggle groups, staggered tiles ---------- */
+function moveInk(group,sel){if(!group)return;let ink=group.querySelector(":scope>.ink");if(!ink){ink=document.createElement("span");ink.className="ink";ink.setAttribute("aria-hidden","true");group.prepend(ink)}
+ const on=group.querySelector(sel);if(!on){ink.style.width="0";return}
+ requestAnimationFrame(()=>{ink.style.width=on.offsetWidth+"px";ink.style.height=on.offsetHeight+"px";ink.style.transform=`translate(${on.offsetLeft}px,${on.offsetTop}px)`})}
+const NAV=$("#mainNav");NAV.insertAdjacentHTML("afterbegin",'<span class="navink" aria-hidden="true"></span>');NAV.classList.add("inked");
+function moveNav(){const a=NAV.querySelector("a[aria-current=page]"),ink=NAV.querySelector(".navink");if(!a){ink.style.width="0";return}ink.style.width=a.offsetWidth+"px";ink.style.transform=`translateX(${a.offsetLeft}px)`}
+const STAG=".how,.dgrid,#paths,.stats,.src,.qs,.terms,.levels,.tray,.machine,#lRel,.pxgrid,#lBlocks,.split";
+function stagger(){$$(STAG).forEach(g=>{if(!g.offsetParent)return;[...g.children].forEach((c,i)=>c.style.setProperty("--i",Math.min(i,10)));g.classList.toggle("stagger",false);void g.offsetWidth;g.classList.add("stagger")})}
+addEventListener("hashchange",()=>requestAnimationFrame(()=>{moveNav();stagger()}));
+addEventListener("resize",()=>{moveNav();$$(".pmtabs,.pxsteps").forEach(g=>moveInk(g,"[aria-selected=true]"))});
+if(document.fonts)document.fonts.ready.then(moveNav);
+requestAnimationFrame(()=>{moveNav();stagger()});
 
 $("#fitRoleSel").innerHTML=Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join("");
 function syncSetup(){$("#fitRoleSel").value=S.role}

@@ -32,7 +32,8 @@ const IC={
  arrow:'<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
  pl:'<path d="M8 5v14l11-7z"/>',pa:'<path d="M8 5v14M16 5v14"/>',
  up:'<path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/>',
- check:'<path d="m5 12 5 5 9-10"/>'
+ check:'<path d="m5 12 5 5 9-10"/>',
+ pm:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'
 };
 const ico=(k,cls)=>`<svg class="ico${cls?" "+cls:""}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 $$("[data-i]").forEach(el=>el.insertAdjacentHTML("afterbegin",ico(el.dataset.i)));
@@ -225,7 +226,7 @@ function buildHero(){
 function openGroup(g){const tr=S.path&&TRACKS[S.path];const first=C.find(c=>c.g===g&&!S.done[c.id])||C.find(c=>c.g===g);go("learn-"+first.id)}
 
 /* ---------- views ---------- */
-const VIEWS=["start","learn","ask","play","fit","insights"];
+const VIEWS=["start","learn","practice","ask","play","fit","insights"];
 let cur=0,lessonGL=null,vizP=null;
 function go(h){if(location.hash!=="#"+h)location.hash=h;else route()}
 function route(){
@@ -234,7 +235,7 @@ function route(){
  $$("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  endTour();renderHint(v);
  if(v==="learn"){const id=h.split("-").slice(1).join("-");if(id&&CI[id]!==undefined)cur=CI[id];else if(!id){const nx=nextUp();if(nx)cur=CI[nx.id]}renderLesson()}
- if(v==="start")renderPaths();
+ if(v==="start")renderPaths();if(v==="practice")renderPractice(h.split("-").slice(1).join("-"));
  if(v==="play")renderGame();if(v==="fit")renderFit();if(v==="insights")renderInsights();
  if(v==="ask")$("#askCtx").value=S.ctx;
  scrollTo(0,0);
@@ -249,6 +250,7 @@ const HINTS={
  learn:["<b>One idea at a time.</b> Read the three steps on the right, the picture changes with each. Then tick it off and go to the next.","Show me how"],
  ask:["<b>Stuck on a word from work?</b> Type it or drop in a document. Add a line about your work to get examples that fit you.","Show me how"],
  play:["<b>A puzzle, not a quiz.</b> Every AI feature has four parts. Pick a part, then the slot it fits.","Show me how"],
+ practice:["<b>Practise like a PM.</b> Pick a module, then an exercise: learn it, make a real call, then write your own answer and compare it with a strong one.","Show me how"],
  fit:["<b>See where you stand.</b> Pick the check that suits you. Nothing is sent anywhere.","Show me how"],
  insights:["<b>A fresh idea every day,</b> plus the best free places to keep learning.","Show me how"]
 };
@@ -283,20 +285,19 @@ let stepIO=null,auto=null,quietUntil=0;
 function setStage(s,from){if(!vizP)return;s=Math.max(0,Math.min(2,s));if(lessonGL){lessonGL.stage=s;lessonGL.dirty=true;if(reduce)lessonGL.draw()}
  $$("#stepCtl .sb").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.s===s));$$("#steps .step").forEach(b=>b.classList.toggle("on",+b.dataset.s===s));
  $("#sBadge").innerHTML=`<span>Step ${s+1} of 3</span><span>${esc(vizP.out[s])}</span>`;if(from!=="auto")stopAuto()}
-function stopAuto(){if(auto){clearInterval(auto);auto=null}const pb=$("#playBtn");if(pb){pb.innerHTML=ico("pl");pb.setAttribute("aria-label","Play the three steps")}}
-function startAuto(){stopAuto();let s=lessonGL?lessonGL.stage:0;if(s>=2){s=0;setStage(0,"auto")}auto=setInterval(()=>{s++;if(s>2){stopAuto();return}setStage(s,"auto")},3400);const pb=$("#playBtn");pb.innerHTML=ico("pa");pb.setAttribute("aria-label","Pause")}
+function stopAuto(){$("#stepCtl").classList.remove("auto");if(auto){clearInterval(auto);auto=null}const pb=$("#playBtn");if(pb){pb.innerHTML=ico("pl");pb.setAttribute("aria-label","Play the three steps")}}
+function startAuto(){stopAuto();let s=lessonGL?lessonGL.stage:0;if(s>=2){s=0;setStage(0,"auto")}const ctl=$("#stepCtl");ctl.classList.remove("auto");void ctl.offsetWidth;ctl.classList.add("auto");auto=setInterval(()=>{s++;if(s>2){stopAuto();return}setStage(s,"auto")},3400);const pb=$("#playBtn");pb.innerHTML=ico("pa");pb.setAttribute("aria-label","Pause")}
 function renderLesson(){const c=C[cur];renderRail();
  $("#lGroup").innerHTML=`<i></i>${esc(gname(c.g))}`;$("#lGroup").style.setProperty("--gc",GC[c.g]);
  $("#lTitle").textContent=c.n;$("#lOne").textContent=c.one;
  const [type,p0]=c.v,pp=PAPER[c.id],p=pp?{out:pp.out}:p0;vizP=p;
  const steps=c.s||[c.an,c.one,c.ask];
- $("#steps").innerHTML=`<p class="intro">Read each step. The picture follows along, or press play.</p>`+steps.map((t,i)=>`<div class="step" data-s="${i}" role="button" tabindex="0"><small>Step ${i+1} · ${esc(p.out[i])}</small><p>${esc(fill(t))}</p></div>`).join("");
+ $("#steps").innerHTML=stepsMarkup(c,steps,p.out);
  $("#stepCtl").innerHTML=p.out.map((t,i)=>`<button class="sb" type="button" data-s="${i}" aria-pressed="${i===0}"><small>Step ${i+1}</small><span>${esc(t)}</span></button>`).join("")+`<button class="play" type="button" id="playBtn" aria-label="Play the three steps">${ico("pl")}</button>`;
- $$("#stepCtl .sb,#steps .step").forEach(b=>{b.addEventListener("click",()=>setStage(+b.dataset.s));b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setStage(+b.dataset.s)}})});
+ bindSteps();
  $("#playBtn").addEventListener("click",()=>auto?stopAuto():startAuto());
  const learner=S.path==="learner";
- const bl=[["book","Picture it",esc(c.an)],["cart","In QuickCart",esc(fill(c.ex.any||Object.values(c.ex)[0]))],["chat","When engineers say",`<p class="say">"${esc(c.eng[0])}"</p><p>${esc(c.eng[1])}</p>`],learner?["deep","Go deeper",esc(c.deep)]:["q","Ask your team",esc(c.ask)],learner?["q","Ask your team",esc(c.ask)]:["deep","Go deeper",esc(c.deep)]];
- $("#lBlocks").innerHTML=bl.map(([i,h,b],k)=>`<div class="blk${k===4?" wide":""}"><h3>${ico(i)}${h}</h3>${b.startsWith("<p")?b:"<p>"+b+"</p>"}</div>`).join("");
+ $("#lBlocks").innerHTML=`<div class="blk wide"><h3>${ico("deep")}Go deeper</h3><p>${esc(c.deep)}</p></div>`;
  $("#lRel").innerHTML=c.rel.filter(r=>CI[r]!==undefined).map(r=>`<a class="chip" href="#learn-${r}">${esc(C[CI[r]].n)}</a>`).join("");
  $("#markDone").innerHTML=ico("check")+(S.done[c.id]?"Understood":"I get this one");
  const tr=track(),ti=tr?tr.indexOf(c.id):-1;$("#nextBtn").innerHTML=(tr&&ti>=0&&ti<tr.length-1?"Next on your path":"Next idea")+ico("arrow");

@@ -2,6 +2,8 @@
 
 The Mac app wraps this page; see ../README.md. Extra pieces: `feed-check.js` (checks weekly ideas), `weekly.js` (adds them to the idea list), `specscene.js` (draws their pictures with the paper kit), `foldwise.js` + `foldwise.css` (home dashboard, streak, weekly goal, recall card, milestones, ⌘K jump, keyboard moves, feed refresh). Progress is still stored under the old `plainai.v1` key so nobody loses it.
 
+Added 2026-12-14: `unfold.js` (each of the 3 steps opens into its own view: a step rail, one lens per step (picture it / engineers say / QuickCart + ask your team), linked words, and a check that explains every answer), `practice.js` (PM practice: 3 modules, 9 exercises, each Learn, Try, Write; progress in `S.pm`), `motion.css` (design tokens primitive > semantic > component, plus motion for every tile and toggle) and `motion.js` (sliding ink for nav and toggle groups, staggered tiles). All motion is off under prefers-reduced-motion.
+
 A single-page website that teaches tech, data and AI ideas to people who don't code.
 Two user stories drive it:
 1. A SaaS project manager with no AI or data fluency: foundations first, then ideas tied to their work.

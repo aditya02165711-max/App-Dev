@@ -1,13 +1,12 @@
 // Weekly concept updater for Foldwise.
 // Runs every Monday (GitHub Actions): reads this week's tech news from a few public sites,
-// asks Claude to pick up to 3 ideas a non-coder will now hear about, and writes each one
+// asks a free GitHub Models model to pick up to 3 ideas a non-coder will now hear about, and writes each one
 // in the same shape as the app's built-in lessons (3 steps, QuickCart example, paper picture plan).
-// Usage: ANTHROPIC_API_KEY=... node update.mjs   (add --dry to print instead of writing)
+// No paid key: in GitHub Actions the built-in GITHUB_TOKEN (with `models: read`) pays for nothing.
+// Usage: GITHUB_TOKEN=<token with models:read> node update.mjs   (add --dry to print instead of writing)
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import Anthropic from "@anthropic-ai/sdk";
-import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import * as z from "zod/v4";
 
 const require = createRequire(import.meta.url);
@@ -50,7 +49,7 @@ function existingIdeas(feed) {
   return [...base, ...feed.items.map(i => ({ id: i.id, n: i.n }))];
 }
 
-/* ---- 3. ask Claude to interpret new concepts in the app's own format ---- */
+/* ---- 3. ask the model to interpret new concepts in the app's own format ---- */
 const step = z.number().int().describe("0, 1 or 2: the step at which this appears");
 const Idea = z.object({
   slug: z.string().describe("short lowercase slug with hyphens, like model-collapse"),
@@ -85,22 +84,27 @@ Every lesson follows the same pattern, and yours must match it exactly:
 - The picture is a paper cut-out sketch: 2 to 4 cards left to right, arrows that carry the story, small chips with concrete values, and maybe one handwritten note. Tie each element to the step where it should appear, so the picture builds up with the steps. Someone should be able to redraw the idea by hand from it.
 - Write in sentence case and avoid em dashes.`;
 
+const MODEL = process.env.FOLDWISE_MODEL || "openai/gpt-4.1";
 async function interpret(news, have) {
-  const client = new Anthropic();
-  const msg = await client.messages.parse({
-    model: "claude-opus-5-5",
-    max_tokens: 16000,
-    thinking: { type: "adaptive" },
-    output_config: { effort: "high", format: zodOutputFormat(Out) },
-    system: SYSTEM,
-    messages: [{
-      role: "user",
-      content: `This week's headlines:\n${news.map(h => `- [${h.site}] ${h.title} (${h.url})`).join("\n")}\n\nIdeas the app already teaches (do not repeat these or near-duplicates):\n${have.map(i => `${i.id}: ${i.n}`).join("\n")}\n\nTopic groups: ${Object.entries(GROUPS).map(([k, v]) => `${k} = ${v}`).join("; ")}.\n\nPick the 3 ideas (fewer if the week is thin) that a non-coder is most likely to hear about at work because of this week's news, and write each one as a full lesson.`,
-    }],
+  const r = await fetch("https://models.github.ai/inference/chat/completions", {
+    method: "POST",
+    headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, "content-type": "application/json" },
+    body: JSON.stringify({
+      model: MODEL,
+      max_tokens: 4000, // free-tier cap per request
+      response_format: { type: "json_schema", json_schema: { name: "lessons", schema: { ...z.toJSONSchema(Out), $schema: undefined } } },
+      messages: [
+        { role: "system", content: SYSTEM },
+        { role: "user", content: `This week's headlines:\n${news.map(h => `- [${h.site}] ${h.title} (${h.url})`).join("\n")}\n\nIdeas the app already teaches (do not repeat these or near-duplicates):\n${have.map(i => `${i.id}: ${i.n}`).join("\n")}\n\nTopic groups: ${Object.entries(GROUPS).map(([k, v]) => `${k} = ${v}`).join("; ")}.\n\nPick the 3 ideas (fewer if the week is thin) that a non-coder is most likely to hear about at work because of this week's news, and write each one as a full lesson. Answer with JSON only.` },
+      ],
+    }),
   });
-  if (msg.stop_reason === "refusal" || msg.stop_reason === "max_tokens") throw new Error(`Claude stopped early: ${msg.stop_reason}`);
-  if (!msg.parsed_output) throw new Error("Claude's answer did not match the lesson format");
-  return msg.parsed_output.ideas;
+  if (!r.ok) throw new Error(`GitHub Models answered ${r.status}: ${(await r.text()).slice(0, 400)}`);
+  const choice = (await r.json()).choices?.[0];
+  if (choice?.finish_reason === "length") throw new Error("the model stopped early (answer too long)");
+  const parsed = Out.safeParse(JSON.parse(choice?.message?.content || "{}"));
+  if (!parsed.success) throw new Error("the model's answer did not match the lesson format: " + parsed.error.message.slice(0, 400));
+  return parsed.data.ideas;
 }
 
 /* ---- 4. merge, check and save ---- */

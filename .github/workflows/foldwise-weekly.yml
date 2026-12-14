@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  models: read # free GitHub Models calls with the built-in token, no paid API key
 
 concurrency: foldwise-weekly
 
@@ -23,9 +24,8 @@ jobs:
       - name: Write this week's ideas
         working-directory: foldwise/updater
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "::error::Add an ANTHROPIC_API_KEY secret in Settings > Secrets and variables > Actions"; exit 1; fi
           npm install --no-audit --no-fund
           node update.mjs
       - name: Commit the new feed
