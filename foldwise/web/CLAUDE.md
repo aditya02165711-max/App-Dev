@@ -4,6 +4,8 @@ The Mac app wraps this page; see ../README.md. Extra pieces: `feed-check.js` (ch
 
 Added 2026-12-14: `unfold.js` (each of the 3 steps opens into its own view: a step rail, one lens per step (picture it / engineers say / QuickCart + ask your team), linked words, and a check that explains every answer), `practice.js` (PM practice: 3 modules, 9 exercises, each Learn, Try, Write; progress in `S.pm`), `motion.css` (design tokens primitive > semantic > component, plus motion for every tile and toggle) and `motion.js` (sliding ink for nav and toggle groups, staggered tiles). All motion is off under prefers-reduced-motion.
 
+Added 2026-12-14, Overdrive (third pathway, for Claude Pro owners): view `od` (`#od`, `#od-missions`, `#od-m-<slug>`, `#od-toolkit`, `#od-lab`, `#od-key`). `od-core.js` (pure logic: key format, cost, prompt gap audit and upgrade, content check), `overdrive-data.js` (14 missions, toolkit of connectors/repos/skills, 6 Prompt Lab examples, the key walkthrough), `od-scenes.js` (a small player that acts out each scene script), `overdrive.js` (views, mode toggle with the tri-fold transition, coach, Prompt Lab), `overdrive.css` (dark tokens under `body.od` only). Progress in `S.od`; missions also land in `S.doneAt` so they count toward the weekly goal. Tests: `node --test test/*.test.mjs` and `node test/od-shots.mjs [outdir]` (Playwright).
+
 A single-page website that teaches tech, data and AI ideas to people who don't code.
 Two user stories drive it:
 1. A SaaS project manager with no AI or data fluency: foundations first, then ideas tied to their work.

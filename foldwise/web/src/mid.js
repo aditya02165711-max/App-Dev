@@ -226,14 +226,15 @@ function buildHero(){
 function openGroup(g){const tr=S.path&&TRACKS[S.path];const first=C.find(c=>c.g===g&&!S.done[c.id])||C.find(c=>c.g===g);go("learn-"+first.id)}
 
 /* ---------- views ---------- */
-const VIEWS=["start","learn","practice","ask","play","fit","insights"];
+const VIEWS=["start","learn","practice","ask","play","fit","insights","od"];
 let cur=0,lessonGL=null,vizP=null;
 function go(h){if(location.hash!=="#"+h)location.hash=h;else route()}
 function route(){
  const h=location.hash.slice(1)||"start";let v=h.split("-")[0];if(!VIEWS.includes(v))v="start";
  $$("[data-view]").forEach(x=>x.classList.toggle("show",x.dataset.view===v));
  $$("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- endTour();renderHint(v);
+ endTour();renderHint(v);document.body.classList.toggle("od",v==="od");
+ if(v==="od")odRoute(h.split("-").slice(1).join("-"));
  if(v==="learn"){const id=h.split("-").slice(1).join("-");if(id&&CI[id]!==undefined)cur=CI[id];else if(!id){const nx=nextUp();if(nx)cur=CI[nx.id]}renderLesson()}
  if(v==="start")renderPaths();if(v==="practice")renderPractice(h.split("-").slice(1).join("-"));
  if(v==="play")renderGame();if(v==="fit")renderFit();if(v==="insights")renderInsights();

@@ -1,0 +1,17 @@
+import test from "node:test";import assert from "node:assert/strict";import {loadPage} from "./load.mjs";
+const g=loadPage("src/od-core.js");
+test("key check trims and validates",()=>{const k="sk-ant-"+"a".repeat(40);
+ assert.equal(JSON.stringify(g("odKeyCheck")("  "+k+"\n")),JSON.stringify({ok:true,key:k}));
+ assert.equal(g("odKeyCheck")("sk-proj-123").error,"That doesn't look like an API key. It should start with sk-ant-.");
+ assert.equal(g("odKeyCheck")("").ok,false);assert.equal(g("odKeyCheck")("sk-ant-abc").ok,false);assert.equal(g("odKeyCheck")("sk-ant-"+"a".repeat(30)+" x").ok,false)});
+test("cost",()=>{assert.equal(g("odCost")({input_tokens:1e6,output_tokens:0},{in:1,out:5}),1);
+ assert.ok(Math.abs(g("odCost")({input_tokens:200,output_tokens:800},{in:1,out:5})-0.0042)<1e-12)});
+test("audit finds gaps",()=>{const gaps=p=>g("odAudit")(p).map(x=>x.gap);
+ for(const k of ["role","audience","format","done"])assert.ok(gaps("write a blog post").includes(k),k);
+ assert.equal(gaps("").length,6);
+ assert.equal(gaps("You are a CFO. For my board, using the table below, write 5 bullets. Done when each has a number. Example: Revenue up 4%.").length,0)});
+test("upgrade keeps the ask and orders parts",()=>{const u=g("odUpgrade")("write a blog post",{role:"a senior editor",audience:"first-time founders"});
+ assert.match(u.text,/senior editor/);assert.match(u.text,/first-time founders/);assert.match(u.text,/write a blog post/);
+ assert.equal(u.parts.map(p=>p.gap).join(),"role,audience");assert.ok(u.text.indexOf("senior")<u.text.indexOf("blog"));
+ assert.ok(g("odUpgrade")("",{}).text.length>0)});
+test("data check names problems",()=>{const p=g("odCheckData")({missions:[{id:"x"}],toolkit:[],lab:[]});assert.ok(p.some(s=>s.includes("missing title")))});

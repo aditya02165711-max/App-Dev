@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Foldwise coach</title>
+<style>
+html,body{margin:0;height:100%;background:#12151b;color:#e8e6e1;font:14px/1.45 -apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+.c{box-sizing:border-box;height:100%;display:flex;flex-direction:column;padding:14px 16px;border:1px solid #e2552b;border-radius:12px;-webkit-app-region:drag}
+.k{font:600 11px ui-monospace,Menlo,monospace;color:#e2552b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+p{margin:8px 0 0;font-size:15px;flex:1}
+.row{display:flex;gap:8px;align-items:center;-webkit-app-region:no-drag}
+.row span{margin-left:auto;font:12px ui-monospace,Menlo,monospace;color:#9aa0ab}
+button{border:1px solid #2a2f3a;background:#1e222b;color:#e8e6e1;border-radius:8px;padding:6px 10px;font:600 13px system-ui;cursor:pointer}
+button.hot{background:#e2552b;border-color:#e2552b;color:#fff}button:disabled{opacity:.4}
+.x{position:absolute;top:10px;right:12px;border:0;background:none;color:#9aa0ab;-webkit-app-region:no-drag}
+</style></head>
+<body><div class="c"><button class="x" data-a="close" aria-label="Close">✕</button><span class="k" id="k">&gt; coach</span><p id="t">Waiting for a mission…</p>
+<div class="row"><button data-a="back" id="back">Back</button><button class="hot" data-a="next" id="next">Next</button><span id="n"></span></div></div>
+<script>
+const $=s=>document.querySelector(s);
+FOLD.coach.onStep(s=>{$("#k").textContent="> coach · "+s.title;$("#t").textContent=s.text;$("#n").textContent=(s.i+1)+"/"+s.n;$("#back").disabled=!s.i;
+ const last=s.i>=s.n-1;$("#next").dataset.a=last?"done":"next";$("#next").textContent=last?"Done, check me":"Next"});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)FOLD.coach.act(b.dataset.a)});
+</script></body></html>

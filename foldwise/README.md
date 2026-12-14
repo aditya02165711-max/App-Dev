@@ -11,6 +11,14 @@ New ideas arrive every Monday, written from that week's tech news.
 - `updater/` the Monday job: reads Hacker News, Lobsters and arXiv (cs.AI), asks a free GitHub Models model (GPT-4.1, via the Action's own token) to pick up to 3 new ideas and write each one in the app's format (3 steps, QuickCart example, picture plan), checks every field, and updates the feed.
 - `brand/` the mark (`mark.svg`) and the app icon (`icon.svg`, `icon-1024.png`).
 
+## Overdrive (the Claude track)
+Toggle **Foldwise | Overdrive** in the top bar (or ⌘O) for a dark, terminal-style track for people who pay for Claude Pro: 14 animated missions, a toolkit of connectors, repos and skills, an animated API-key walkthrough and a Prompt Lab.
+- Everything works without an API key. With a key (Mac app only), Prompt Lab runs both prompts live on Claude Haiku 5.5 and shows the cost.
+- The key is checked with one 1-token request, then encrypted with Electron `safeStorage` (Keychain) in the app's data folder. Only `mac/anthropic.js`, in the main process, ever reads it; the page only learns the last 4 characters.
+- "Try it" opens Claude, GitHub or the Chrome Web Store in the default browser, and a small always-on-top coach card (`mac/coach.html`) walks through the steps.
+- To refresh the toolkit, edit `web/src/overdrive-data.js`; `node --test web/test/*.test.mjs` checks every entry.
+- Mac tests: `npm test` in `mac/` (API module) and `xvfb-run -a node test/electron-smoke.mjs` (drives the real app).
+
 ## Turning on the Monday update
 The workflow `.github/workflows/foldwise-weekly.yml` runs every Monday at 06:00 UTC and can also be started by hand from the Actions tab.
 It needs no API key and costs nothing: the workflow asks for `models: read`, so the built-in `GITHUB_TOKEN` can call GitHub Models' free tier. Each run is one request.
