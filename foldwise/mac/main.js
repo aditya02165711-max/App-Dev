@@ -1,4 +1,4 @@
-// Engineerish for Mac: one window with the learning app, a Go menu for moving around,
+// Clicked for Mac: one window with the learning app, a Go menu for moving around,
 // and a weekly feed of new ideas downloaded from GitHub (written there every Monday).
 const { app, BrowserWindow, Menu, ipcMain, shell, net, safeStorage, screen } = require("electron");
 const od = require("./anthropic");
@@ -36,7 +36,7 @@ function coach() {
   const wa = screen.getPrimaryDisplay().workArea;
   coachWin = new BrowserWindow({
     width: 360, height: 220, x: wa.x + wa.width - 380, y: wa.y + wa.height - 240, frame: false, resizable: false, alwaysOnTop: true,
-    skipTaskbar: true, show: false, backgroundColor: "#12151b", title: "Engineerish coach",
+    skipTaskbar: true, show: false, backgroundColor: "#12151b", title: "Clicked coach",
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, sandbox: true, nodeIntegration: false },
   });
   coachWin.setAlwaysOnTop(true, "floating");
@@ -79,12 +79,12 @@ const go = cmd => () => { if (!win) return; win.show(); send("cmd", cmd); };
 function createWindow() {
   win = new BrowserWindow({
     width: 1320, height: 880, minWidth: 900, minHeight: 640,
-    title: "Engineerish", backgroundColor: "#f5f1ea", titleBarStyle: "default", show: false,
+    title: "Clicked", backgroundColor: "#f5f1ea", titleBarStyle: "default", show: false,
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: true },
   });
   win.loadFile(path.join(__dirname, "app", "index.html"), { hash: "start" });
   win.once("ready-to-show", () => win.show());
-  win.on("focus", hideCoach); // back in Engineerish: the coach steps aside
+  win.on("focus", hideCoach); // back in Clicked: the coach steps aside
   // keep the page alive when the window closes, so streak reminders and Monday checks still run
   win.on("close", e => { if (process.platform === "darwin" && !quitting) { e.preventDefault(); win.hide(); } });
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: "deny" }; });
@@ -130,7 +130,7 @@ function buildMenu() {
 
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
-  app.setAboutPanelOptions({ applicationName: "Engineerish", applicationVersion: app.getVersion(), copyright: "Learn to speak Engineerish." });
+  app.setAboutPanelOptions({ applicationName: "Clicked", applicationVersion: app.getVersion(), copyright: "Where tech and AI click." });
   ipcMain.on("feed:get", e => { e.returnValue = savedFeed(); });
   ipcMain.on("open", (_e, url) => { if (/^https:\/\/[^\s]+$/.test(url)) shell.openExternal(url); });
   ipcMain.on("focus", () => { if (win) { win.show(); win.focus(); } });

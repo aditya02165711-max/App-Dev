@@ -1,8 +1,8 @@
 {
   "name": "foldwise",
-  "productName": "Engineerish",
+  "productName": "Clicked",
   "version": "1.2.0",
-  "description": "Learn to speak Engineerish: 111+ ideas in three plain steps, with new ideas every Monday.",
+  "description": "Where tech and AI click: 111+ ideas in three plain steps, with new ideas every Monday.",
   "main": "main.js",
   "private": true,
   "scripts": {

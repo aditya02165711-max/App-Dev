@@ -1,4 +1,4 @@
-# Engineerish (formerly Foldwise, before that Plain AI)
+# Clicked (formerly Foldwise, before that Plain AI)
 
 The Mac app wraps this page; see ../README.md. Extra pieces: `feed-check.js` (checks weekly ideas), `weekly.js` (adds them to the idea list), `specscene.js` (draws their pictures with the paper kit), `foldwise.js` + `foldwise.css` (home dashboard, streak, weekly goal, recall card, milestones, ⌘K jump, keyboard moves, feed refresh). Progress is still stored under the old `plainai.v1` key so nobody loses it.
 

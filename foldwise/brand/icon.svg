@@ -7,9 +7,7 @@
  </defs>
  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)" filter="url(#sh)"/>
  <rect x="100" y="100" width="824" height="824" rx="185" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="4"/>
- <g filter="url(#ish)" transform="translate(100 100) scale(8.24)">
-  <path d="M28 20h44a12 12 0 0 1 12 12v26a12 12 0 0 1-12 12H40l-15 12 3-12a12 12 0 0 1-12-12V32a12 12 0 0 1 12-12z" fill="url(#p)"/>
-  <path d="M37 34 28 45l9 11" fill="none" stroke="#0e7c6b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M47 38h26M47 52h16" stroke="#e2552b" stroke-width="6" stroke-linecap="round"/>
- </g>
+ <g filter="url(#ish)" transform="translate(100 100) scale(8.24)"><g transform="translate(6 -1)">
+  <path d="M38 34 38 82 50 70 59 88 67 84 58 67 74 66z" fill="url(#p)" stroke="#fffaf2" stroke-width="4" stroke-linejoin="round"/><path d="M38 14v10M21 21l7 7M14 38h10" stroke="#e2552b" stroke-width="6" stroke-linecap="round"/><path d="M55 21l-6 7" stroke="#0e7c6b" stroke-width="6" stroke-linecap="round"/>
+ </g></g>
 </svg>
