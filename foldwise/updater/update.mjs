@@ -1,4 +1,4 @@
-// Weekly concept updater for Foldwise.
+// Weekly concept updater for Clicked.
 // Runs every Monday (GitHub Actions): reads this week's tech news from a few public sites,
 // asks a free GitHub Models model to pick up to 3 ideas a non-coder will now hear about, and writes each one
 // in the same shape as the app's built-in lessons (3 steps, QuickCart example, paper picture plan).
@@ -75,7 +75,7 @@ const Idea = z.object({
 });
 const Out = z.object({ ideas: z.array(Idea).describe("1 to 3 ideas") });
 
-const SYSTEM = `You write lessons for Foldwise, a learning app that explains tech, data and AI ideas to people who don't code: project managers with no AI background, and business or humanities students aiming at product and AI roles.
+const SYSTEM = `You write lessons for Clicked, a learning app that explains tech, data and AI ideas to people who don't code: project managers with no AI background, and business or humanities students aiming at product and AI roles.
 Every lesson follows the same pattern, and yours must match it exactly:
 - An idea is a lasting concept (like "RAG" or "Technical debt"), never a news event, product launch, company or person. The news is only why it matters this week.
 - Plain words, short sentences, no jargon without an explanation, no hype. Use "you" and everyday situations.
@@ -126,7 +126,7 @@ async function main() {
   const ok = checkFeed({ items: fresh });
   fresh.filter(f => !ok.some(o => o.id === f.id)).forEach(f => console.warn("dropped (did not pass checks):", f.id));
   if (!ok.length) throw new Error("no new idea passed the checks");
-  const next = { version: 1, week: today, generated: new Date().toISOString(), items: [...ok, ...feed.items].slice(0, 60) };
+  const next = { version: 1, week: today, generated: new Date().toISOString(), items: [...ok, ...feed.items].slice(0, 60), ...(feed.repos ? { repos: feed.repos } : {}) }; // keep the repo refresh (repos.mjs)
   if (DRY) return console.log(JSON.stringify(ok, null, 2));
   fs.writeFileSync(FEED, JSON.stringify(next, null, 2) + "\n");
   console.log("added:", ok.map(o => o.n).join(", "));

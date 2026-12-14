@@ -1,6 +1,6 @@
-# Foldwise
+# Clicked
 
-Tech and AI, unfolded. A Mac app that teaches the ideas engineers talk about to people who don't code:
+Where tech and AI click. A Mac app that teaches the ideas engineers talk about to people who don't code:
 114+ ideas, each in three plain steps with a paper cut-out picture that builds up step by step.
 New ideas arrive every Monday, written from that week's tech news.
 
@@ -10,6 +10,14 @@ New ideas arrive every Monday, written from that week's tech news.
 - `feed/concepts.json` the weekly ideas. The Mac app downloads this file from GitHub a few times a day and shows new ideas as soon as they land.
 - `updater/` the Monday job: reads Hacker News, Lobsters and arXiv (cs.AI), asks a free GitHub Models model (GPT-4.1, via the Action's own token) to pick up to 3 new ideas and write each one in the app's format (3 steps, QuickCart example, picture plan), checks every field, and updates the feed.
 - `brand/` the mark (`mark.svg`) and the app icon (`icon.svg`, `icon-1024.png`).
+
+## Overdrive (the Claude track)
+Toggle **Clicked | Overdrive** in the top bar (or ⌘O) for a dark, terminal-style track for people who pay for Claude Pro: 14 animated missions, a toolkit of connectors, repos and skills, an animated API-key walkthrough and a Prompt Lab.
+- Everything works without an API key. With a key (Mac app only), Prompt Lab runs both prompts live on Claude Haiku 5.5 and shows the cost.
+- The key is checked with one 1-token request, then encrypted with Electron `safeStorage` (Keychain) in the app's data folder. Only `mac/anthropic.js`, in the main process, ever reads it; the page only learns the last 4 characters.
+- "Try it" opens Claude, GitHub or the Chrome Web Store in the default browser, and a small always-on-top coach card (`mac/coach.html`) walks through the steps.
+- To refresh the toolkit, edit `web/src/overdrive-data.js`; `node --test web/test/*.test.mjs` checks every entry.
+- Mac tests: `npm test` in `mac/` (API module) and `xvfb-run -a node test/electron-smoke.mjs` (drives the real app).
 
 ## Turning on the Monday update
 The workflow `.github/workflows/foldwise-weekly.yml` runs every Monday at 06:00 UTC and can also be started by hand from the Actions tab.
@@ -22,5 +30,5 @@ Each feed item has the same fields as a built-in idea (`n`, `one`, `an`, `s` for
 `web/src/specscene.js` draws that plan with the same paper kit the built-in pictures use. `web/src/feed-check.js` checks every field (lengths, icons, https links) before the app shows it.
 
 ## Installing the downloaded app
-Unzip, drag Foldwise to Applications and open it. The app is signed ad hoc, not by an Apple developer account, so the first time macOS says it can't check it:
+Unzip, drag Clicked to Applications and open it. The app is signed ad hoc, not by an Apple developer account, so the first time macOS says it can't check it:
 open System Settings > Privacy & Security, scroll down and click **Open Anyway**. Pick the zip that matches your Mac: `apple-silicon` for M1 and later, `intel` for older Macs.

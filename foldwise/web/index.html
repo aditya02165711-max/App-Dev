@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Foldwise</title>
+<title>Clicked</title>
 <link rel="icon" href="vendor/mark.svg">
-<meta name="description" content="Foldwise: tech, data and AI explained in plain words for people who don't code: 111 ideas in three steps each, with 3D pictures, guided paths, a puzzle and a fit check.">
+<meta name="description" content="Clicked: tech, data and AI explained in plain words for people who don't code: 111 ideas in three steps each, with 3D pictures, guided paths, a puzzle and a fit check.">
 <meta name="claude:search" content="A learning site that explains tech, data and AI ideas in plain words for people without a tech background. Each of 111 ideas has three plain steps and a 3D picture that changes with each step, using one example app, QuickCart, a grocery delivery app. Two guided paths (working professionals and students), an Ask box for work topics and documents, a builder puzzle, a role fit and fluency check, and daily insights. Warm paper background with orange, teal and blue accents.">
 <link href="vendor/fonts/fonts.css" rel="stylesheet">
 <style>
@@ -292,7 +292,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 .coach .skipT{margin-right:auto;border:0;background:none;font-weight:700;color:var(--mut);text-decoration:underline;min-height:44px;padding:0 4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:1020px){.pbox ol{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.pbox ol>*{flex:none;scroll-snap-align:start;white-space:nowrap;width:auto}}
-/* ---------- Foldwise additions ---------- */
+/* ---------- Clicked additions ---------- */
 .logo i{background:none;box-shadow:none;width:32px;height:32px;border-radius:0}
 .logo i::after{display:none}
 .logo svg{width:32px;height:32px;display:block}
@@ -547,6 +547,185 @@ nav a{padding:9px 11px;font-size:14.5px}
 .stage:has(.sx.open) .gl canvas{filter:saturate(.85) brightness(.97);transition:filter var(--motion-calm)}
 .ctl .sb:hover:not([aria-pressed=true]){transform:var(--lift);border-color:var(--ink)}
 @media (max-width:820px){.sx{top:8px;left:6px;right:6px;bottom:6px}}
+/* ---------- Overdrive: dark "terminal paper" mode. Only applies while the od view is open (body.od) ---------- */
+body.od{color-scheme:dark;
+--od-bg:#0f1115;--od-surface:#171a21;--od-raise:#1e222b;--od-line:#2a2f3a;--od-text:#e8e6e1;--od-mut:#9aa0ab;--od-acc:#e2552b;--od-ok:#2bb39a;--od-warn:#f0b429;
+--od-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--bg:var(--od-bg);--paper:var(--od-surface);--card:var(--od-surface);--ink:var(--od-text);--mut:var(--od-mut);--line:var(--od-line);--soft:var(--od-raise);
+--clay:0 0 0 1px var(--od-line);--clayHi:0 0 0 1px #3a4150,0 12px 30px -12px #000;--accSoft:#2a1a14;--tealSoft:#10241f;
+background:var(--od-bg);color:var(--od-text)}
+body.od .bar{background:#0f1115e6;border-color:var(--od-line)}
+body.od .logo,body.od nav a{color:var(--od-text)}
+body.od nav a:hover,body.od nav a[aria-current]{background:var(--od-raise);color:#fff}
+body.od .hint{display:none}
+body.od .streak{background:var(--od-raise);color:var(--od-text)}
+body.od footer{color:var(--od-mut);border-color:var(--od-line)}
+#odNav{display:none}body.od #odNav{display:flex}body.od #mainNav{display:none}
+
+/* the mode toggle */
+.odtog{display:inline-flex;flex:none;background:var(--soft);border-radius:999px;padding:3px;gap:2px;box-shadow:inset 0 0 0 1px var(--line)}
+.odtog button{border:0;background:none;color:var(--mut);font:700 13px var(--fb);padding:6px 12px;border-radius:999px;cursor:pointer;transition:background var(--motion-base),color var(--motion-base)}
+.odtog button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+body.od .odtog button[aria-pressed="true"]{background:var(--od-acc);color:#fff}
+.odtog button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.odtog .gt{font-family:var(--od-mono,monospace);color:var(--acc)}
+
+/* the fold: three panels like the old Foldwise mark, unfolding across the screen */
+.od-fold{position:fixed;inset:0;z-index:120;display:grid;grid-template-columns:1fr 1fr 1fr;pointer-events:none}
+.od-fold i{display:block;background:#0f1115;box-shadow:inset -1px 0 0 #e2552b55;transform-origin:left center}
+.od-fold i:nth-child(2){transform-origin:right center;background:#12151b}
+.od-fold.light i{background:#f5f1ea;box-shadow:inset -1px 0 0 #17203322}.od-fold.light i:nth-child(2){background:#efe9df}
+
+/* layout inside the od view */
+.od-root{padding:28px 0 60px;min-height:70vh}
+.od-root .wrap{display:block}
+.od-k{font:600 13px var(--od-mono);color:var(--od-acc);letter-spacing:.02em}
+.od-k::before{content:"> "}
+.od-root h1{font-size:clamp(34px,5vw,56px);margin:.2em 0 .25em}
+.od-root h2{font-size:clamp(24px,3vw,32px);margin:.2em 0 .5em}
+.od-root p{color:var(--od-mut)}
+.od-lead{font-size:18px;max-width:62ch}
+.od-cursor{display:inline-block;width:.55em;height:1.05em;background:var(--od-acc);vertical-align:-.15em;margin-left:2px;animation:odBlink 1s steps(1) infinite}
+@keyframes odBlink{50%{opacity:0}}
+.od-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0}
+.od-box{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--od-surface);border:1px solid var(--od-line);border-radius:12px;padding:18px 20px;color:inherit;text-decoration:none;transition:transform var(--motion-base) var(--ease-pop),border-color var(--motion-base)}
+.od-box::before{content:"╭─";position:absolute;top:-1px;left:10px;font:12px/1 var(--od-mono);color:var(--od-acc);background:var(--od-bg);padding:0 4px;transform:translateY(-50%)}
+a.od-box:hover,button.od-box:hover{transform:var(--lift);border-color:#3a4150}
+.od-box h3{margin:0;font-size:19px;color:var(--od-text)}
+.od-box p{margin:0;font-size:15px;line-height:1.5}
+.od-box .go{margin-top:auto;padding-top:8px;font:700 13px var(--od-mono);color:var(--od-acc)}
+.od-box.hot{border-color:var(--od-acc);background:linear-gradient(160deg,#2a1a14,var(--od-surface) 60%)}
+.od-box.done h3::after{content:" ✓";color:var(--od-ok)}
+button.od-box{font:inherit;text-align:left;cursor:pointer}
+.od-status{position:sticky;bottom:0;z-index:5;margin-top:36px;display:flex;gap:18px;flex-wrap:wrap;background:#0b0d11;border-top:1px solid var(--od-line);font:12px/1 var(--od-mono);color:var(--od-mut);padding:10px 16px;border-radius:10px 10px 0 0}
+.od-status b{color:var(--od-text);font-weight:600}.od-status .on{color:var(--od-ok)}
+.od-note{font:12px var(--od-mono);color:var(--od-mut);margin-top:22px}
+.od-btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--od-line);background:var(--od-raise);color:var(--od-text);font:700 14px var(--fb);cursor:pointer;text-decoration:none;transition:transform var(--motion-quick),background var(--motion-base)}
+.od-btn:hover{background:#262b36}.od-btn:active{transform:var(--press)}
+.od-btn.hot{background:var(--od-acc);border-color:var(--od-acc);color:#fff}.od-btn.hot:hover{background:#c94a24}
+.od-btn:focus-visible,.od-box:focus-visible,.od-tab:focus-visible,.od-chip:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.od-btn[disabled]{opacity:.5;cursor:not-allowed}
+.od-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.od-lvl{margin:30px 0 6px;display:flex;align-items:baseline;gap:12px}
+.od-lvl b{font:700 13px var(--od-mono);color:var(--od-acc)}.od-lvl h2{margin:0;font-size:22px}
+.od-meter{height:6px;background:var(--od-raise);border-radius:9px;overflow:hidden;max-width:420px}.od-meter i{display:block;height:100%;background:var(--od-acc);transform-origin:left;animation:fillbar .8s var(--ease-enter)}
+
+/* mission */
+.od-mission{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
+@media (max-width:900px){.od-mission{grid-template-columns:1fr}}
+.od-tabs{display:flex;gap:6px;margin:14px 0}
+.od-tab{border:1px solid var(--od-line);background:none;color:var(--od-mut);font:600 13px var(--od-mono);padding:8px 12px;border-radius:8px;cursor:pointer}
+.od-tab[aria-selected="true"]{color:#fff;border-color:var(--od-acc);background:#2a1a14}
+.od-tab .n{color:var(--od-acc);margin-right:6px}
+.od-steptext h3{font-size:22px;margin:4px 0 6px}
+.od-steptext p{font-size:17px;line-height:1.6;color:var(--od-text)}
+.od-try{list-style:none;padding:0;margin:12px 0;counter-reset:t}
+.od-try li{counter-increment:t;display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--od-line);color:var(--od-text);opacity:0;animation:rise var(--p-dur-l) var(--ease-enter) forwards;animation-delay:calc(var(--i)*120ms)}
+.od-try li::before{content:counter(t);font:700 12px/22px var(--od-mono);width:22px;height:22px;border-radius:6px;text-align:center;background:var(--od-raise);color:var(--od-acc);flex:none}
+.od-check{margin-top:26px;border-top:1px solid var(--od-line);padding-top:18px}
+.od-check h3{font-size:18px;margin:0 0 10px}
+.od-opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:10px;border:1px solid var(--od-line);background:var(--od-surface);color:var(--od-text);font:15px var(--fb);cursor:pointer}
+.od-opt.right{border-color:var(--od-ok);background:#10241f}.od-opt.wrong{border-color:#7a3324;background:#25140f;animation:shake .4s}
+.od-opt small{display:block;color:var(--od-mut);margin-top:4px}
+
+/* the scene stage */
+.od-stage{background:#0b0d11;border:1px solid var(--od-line);border-radius:14px;min-height:320px;padding:0;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+.od-win{display:flex;flex-direction:column;min-height:320px}
+.od-wbar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--od-line);background:#12151b;font:12px var(--od-mono);color:var(--od-mut)}
+.od-wbar i{width:10px;height:10px;border-radius:50%;background:#3a4150}.od-wbar i:first-child{background:#e2552b}
+.od-wbar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.od-wbody{padding:16px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.55}
+.od-win.term .od-wbody,.od-win.console .od-wbody{font-family:var(--od-mono);font-size:13px}
+.od-l{opacity:0;animation:rise .35s var(--ease-enter) forwards;white-space:pre-wrap;word-break:break-word}
+.od-you{align-self:flex-end;max-width:88%;background:#2a1a14;border:1px solid #5a2a1a;border-radius:12px 12px 2px 12px;padding:9px 12px;color:#ffd9c9}
+.od-win.term .od-you{align-self:stretch;background:none;border:0;padding:0;color:var(--od-text);max-width:none}.od-win.term .od-you::before{content:"> ";color:var(--od-acc)}
+.od-say{color:var(--od-text);max-width:94%}
+.od-cmd{color:var(--od-text)}.od-cmd::before{content:"$ ";color:var(--od-ok)}
+.od-out{color:var(--od-mut)}
+.od-ok{color:var(--od-ok);font-weight:600}.od-ok::before{content:"✓ "}
+.od-warn{color:var(--od-warn)}.od-warn::before{content:"! "}
+.od-chips{display:flex;gap:6px;flex-wrap:wrap}
+.od-chip{display:inline-block;font:12px var(--od-mono);padding:4px 9px;border-radius:999px;border:1px solid var(--od-line);color:var(--od-text);background:var(--od-raise);opacity:0;animation:pop .35s var(--ease-pop) forwards,rise .35s forwards;animation-delay:calc(var(--i,0)*90ms)}
+.od-cite{align-self:flex-start;font:11px var(--od-mono);color:#8fd3c4;border:1px solid #1f4a40;border-radius:6px;padding:2px 7px}
+.od-cite::before{content:"↗ "}
+.od-card{border:1px solid var(--od-line);border-radius:10px;padding:10px 12px;background:var(--od-surface)}.od-card b{display:block;color:var(--od-text);margin-bottom:2px}.od-card span{color:var(--od-mut)}
+.od-table{border-collapse:collapse;font:12px var(--od-mono);color:var(--od-text)}.od-table td{border:1px solid var(--od-line);padding:5px 9px}.od-table tr:first-child td{color:var(--od-mut)}
+.od-bars{display:grid;gap:6px}.od-bars div{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;font-size:12px;color:var(--od-mut)}
+.od-bars i{display:block;height:10px;border-radius:4px;background:var(--od-acc);transform-origin:left;animation:fillbar .9s var(--ease-enter) both}
+.od-field{display:grid;gap:3px}.od-field small{color:var(--od-mut);font-size:11px}.od-field span{border:1px solid var(--od-line);border-radius:6px;padding:6px 9px;background:#0f1115;color:var(--od-text);min-height:30px}
+.od-click{align-self:flex-start;border:1px solid var(--od-acc);color:#fff;background:#2a1a14;border-radius:7px;padding:5px 11px;font-weight:600;position:relative}
+.od-click::after{content:"";position:absolute;right:-10px;bottom:-10px;width:14px;height:14px;border-radius:50%;background:#ffffffcc;box-shadow:0 0 0 0 #ffffff88;animation:odTap .6s ease-out forwards}
+@keyframes odTap{from{box-shadow:0 0 0 0 #ffffffaa;transform:scale(1.3)}to{box-shadow:0 0 0 14px #ffffff00;transform:scale(1)}}
+.od-replay{font:12px var(--od-mono);color:var(--od-mut);background:none;border:0;cursor:pointer;padding:8px 12px;align-self:flex-end;margin-top:auto}
+
+/* toolkit */
+.od-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.od-search{flex:1 1 260px;background:var(--od-surface);border:1px solid var(--od-line);border-radius:10px;color:var(--od-text);font:15px var(--od-mono);padding:11px 14px}
+.od-search:focus{outline:none;border-color:var(--od-acc)}
+.od-chipbtn{border:1px solid var(--od-line);background:none;color:var(--od-mut);font:600 12px var(--od-mono);padding:6px 10px;border-radius:999px;cursor:pointer}
+.od-chipbtn[aria-pressed="true"]{color:#fff;border-color:var(--od-acc);background:#2a1a14}
+.od-tool .pub{font:12px var(--od-mono);color:var(--od-mut)}
+.od-tool .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.od-tool .tags span{font:11px var(--od-mono);color:var(--od-mut);border:1px solid var(--od-line);border-radius:999px;padding:1px 7px}
+.od-tool.open{grid-column:1/-1}
+.od-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:12px}
+@media (max-width:800px){.od-detail{grid-template-columns:1fr}}
+.od-code{display:flex;align-items:center;gap:8px;background:#0b0d11;border:1px solid var(--od-line);border-radius:8px;padding:8px 10px;font:12px var(--od-mono);color:var(--od-text);overflow:auto}
+.od-code code{flex:1;white-space:nowrap}
+.od-safety{font-size:13px;color:var(--od-warn)}
+
+/* prompt lab */
+.od-lab textarea,.od-lab input,.od-keyin{width:100%;box-sizing:border-box;background:var(--od-surface);border:1px solid var(--od-line);border-radius:10px;color:var(--od-text);font:15px var(--od-mono);padding:12px 14px}
+.od-lab textarea{min-height:90px;resize:vertical}
+.od-lab textarea:focus,.od-lab input:focus,.od-keyin:focus{outline:none;border-color:var(--od-acc)}
+.od-gap{border:1px solid var(--od-line);border-radius:10px;padding:12px 14px;margin:8px 0;background:var(--od-surface)}
+.od-gap b{color:var(--od-text)}.od-gap p{margin:2px 0 8px;font-size:13px}
+.od-up{border:1px dashed var(--od-acc);border-radius:10px;padding:12px 14px;font:14px/1.6 var(--od-mono);color:var(--od-text)}
+.od-up mark{background:#2a1a14;color:#ffb08f;border-radius:4px;padding:0 3px}
+.od-panes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:800px){.od-panes{grid-template-columns:1fr}}
+.od-pane{background:#0b0d11;border:1px solid var(--od-line);border-radius:12px;min-height:200px;display:flex;flex-direction:column}
+.od-pane .od-wbody{font-family:var(--od-mono);font-size:13px;white-space:pre-wrap;color:var(--od-text)}
+.od-pane.b{border-color:var(--od-acc)}
+.od-cost{font:12px var(--od-mono);color:var(--od-mut);margin-top:8px}
+
+/* key */
+.od-keygrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:900px){.od-keygrid{grid-template-columns:1fr}}
+.od-steps{list-style:none;padding:0;margin:0;counter-reset:k}
+.od-steps li{counter-increment:k;padding:12px 0 12px 40px;border-bottom:1px solid var(--od-line);position:relative}
+.od-steps li::before{content:counter(k);position:absolute;left:0;top:12px;width:26px;height:26px;border-radius:8px;background:var(--od-raise);color:var(--od-acc);font:700 13px/26px var(--od-mono);text-align:center}
+.od-steps li.now::before{background:var(--od-acc);color:#fff}
+.od-steps b{color:var(--od-text)}.od-steps p{margin:2px 0 6px;font-size:14px}
+.od-keybox{margin-top:22px;border:1px solid var(--od-line);border-radius:12px;padding:16px;background:var(--od-surface)}
+.od-err{color:#ff8a6b;font-size:14px}
+
+/* in-page coach (web; the Mac app uses its own floating card) */
+.od-coachp{position:fixed;right:18px;bottom:18px;z-index:80;width:min(340px,calc(100vw - 36px));background:#12151b;border:1px solid var(--od-acc);border-radius:14px;padding:14px 16px;color:#e8e6e1;box-shadow:0 24px 50px -20px #000;font-size:14px;animation:rise .3s var(--ease-enter)}
+.od-coachp .k{font:600 11px ui-monospace,Menlo,monospace;color:#e2552b}
+.od-coachp p{margin:6px 0 10px;color:#e8e6e1;font-size:15px}
+.od-coachp .row{display:flex;gap:8px;align-items:center}.od-coachp .row span{margin-left:auto;font:12px ui-monospace,Menlo,monospace;color:#9aa0ab}
+.od-coachp button{border:1px solid #2a2f3a;background:#1e222b;color:#e8e6e1;border-radius:8px;padding:6px 10px;font:600 13px var(--fb);cursor:pointer}
+.od-coachp button.hot{background:#e2552b;border-color:#e2552b;color:#fff}
+.od-coachp .x{position:absolute;top:8px;right:8px;border:0;background:none;color:#9aa0ab;padding:4px 6px}
+
+/* the third path card on Home */
+.path.od-path{background:#0f1115;color:#e8e6e1;box-shadow:0 0 0 1px #2a2f3a}
+.path.od-path .tag{background:#2a1a14;color:#ffb08f}.path.od-path span{color:#9aa0ab}.path.od-path b{color:#fff}.path.od-path u{color:#e2552b}
+.path.od-path b::before{content:"> ";font-family:ui-monospace,Menlo,monospace;color:#e2552b}
+
+@media (prefers-reduced-motion:reduce){.od-l,.od-chip,.od-try li,.od-coachp{animation:none;opacity:1}.od-cursor{animation:none}.od-bars i,.od-meter i,.od-click::after{animation:none}}
+@media (max-width:1600px){#jumpBtn span,#jumpBtn kbd{display:none}.odtog button{padding:6px 9px}}
+/* repo cards: live stars and last update from the weekly refresh */
+.od-meta{display:block;margin:2px 0 6px;font:12px ui-monospace,Menlo,monospace;color:var(--od-mut)}
+.od-meta b{color:#2bb39a;font-weight:600}
+/* smooth swaps in the toolkit: the browser cross-fades old and new, the open card morphs */
+.od-tool.open{view-transition-name:odopen}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-group(odopen){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+/* first-run tours in dark mode */
+body.od #coach{background:#171a21;color:#e8e6e1;border:1px solid #2a2f3a}
+body.od #coach h3{color:#e8e6e1}body.od #coach p,body.od #coach small{color:#9aa0ab}
+body.od .tour-on{box-shadow:0 0 0 3px #e2552b,0 0 0 9999px #05070acc!important}
 
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}
 </style>
@@ -554,7 +733,7 @@ nav a{padding:9px 11px;font-size:14.5px}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap">
- <a class="logo" href="#start"><i><svg aria-hidden="true" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#172033"/><path d="M19 30 41 21v52l-22 9z" fill="#f5f1ea"/><path d="M41 21l19 10v52l-19-10z" fill="#e2552b"/><path d="M60 31l21-10v52l-21 10z" fill="#0e7c6b"/><path d="M41 21v52M60 31v52" stroke="#172033" stroke-width="1.5" opacity=".35"/></svg></i>Foldwise</a>
+ <a class="logo" href="#start"><i><svg aria-hidden="true" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#172033"/><path d="M70.8 72.9 A31.830399999999997 31.830399999999997 0 1 1 70.8 27.1 L61.5 36.7 A18.43968 18.43968 0 1 0 61.5 63.3 Z" fill="#f5f1ea" stroke="#f5f1ea" stroke-width="3.73184" stroke-linejoin="round"/><path d="M77.5 32.2 A31.830399999999997 31.830399999999997 0 0 1 77.5 67.8 L66.4 60.3 A18.43968 18.43968 0 0 0 66.4 39.7 Z" fill="#e2552b" stroke="#e2552b" stroke-width="3.73184" stroke-linejoin="round"/><circle cx="47.36576" cy="50" r="6.36608" fill="#19c2a0"/></svg></i>Clicked</a>
  <nav aria-label="Main" id="mainNav">
   <a href="#start" data-i="home">Home</a><a href="#learn" data-i="learn">Learn</a><a href="#practice" data-i="pm">Practice</a><a href="#ask" data-i="ask">Ask</a><a href="#play" data-i="play">Play</a><a href="#fit" data-i="fit">Fit check</a><a href="#insights" data-i="spark">Insights</a>
  </nav>
@@ -706,8 +885,10 @@ nav a{padding:9px 11px;font-size:14.5px}
  <p class="lead">The best free sources we know, picked for people without a tech background.</p>
  <div class="src" id="src"></div>
 </div></div>
+<!-- OVERDRIVE -->
+<div data-view="od" class="view od-root"><div class="wrap" id="odView"></div></div>
 </main>
-<footer><div class="wrap">Foldwise. Tech and AI, unfolded. Your progress stays on this device, and new ideas arrive every Monday. QuickCart is a made-up app used for examples. Answers in Ask come from Claude when it's connected, and from the built-in lessons otherwise.</div></footer>
+<footer><div class="wrap">Clicked. Where tech and AI click. Your progress stays on this device, and new ideas arrive every Monday. QuickCart is a made-up app used for examples. Answers in Ask come from Claude when it's connected, and from the built-in lessons otherwise.</div></footer>
 
 <script src="vendor/three.min.js"></script>
 <script>
@@ -1352,21 +1533,24 @@ function buildHero(){
 function openGroup(g){const tr=S.path&&TRACKS[S.path];const first=C.find(c=>c.g===g&&!S.done[c.id])||C.find(c=>c.g===g);go("learn-"+first.id)}
 
 /* ---------- views ---------- */
-const VIEWS=["start","learn","practice","ask","play","fit","insights"];
+const VIEWS=["start","learn","practice","ask","play","fit","insights","od"];
 let cur=0,lessonGL=null,vizP=null;
 function go(h){if(location.hash!=="#"+h)location.hash=h;else route()}
 function route(){
  const h=location.hash.slice(1)||"start";let v=h.split("-")[0];if(!VIEWS.includes(v))v="start";
  $$("[data-view]").forEach(x=>x.classList.toggle("show",x.dataset.view===v));
  $$("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- endTour();renderHint(v);
+ endTour();renderHint(v);document.body.classList.toggle("od",v==="od");
+ if(v==="od")odRoute(h.split("-").slice(1).join("-"));
  if(v==="learn"){const id=h.split("-").slice(1).join("-");if(id&&CI[id]!==undefined)cur=CI[id];else if(!id){const nx=nextUp();if(nx)cur=CI[nx.id]}renderLesson()}
  if(v==="start")renderPaths();if(v==="practice")renderPractice(h.split("-").slice(1).join("-"));
  if(v==="play")renderGame();if(v==="fit")renderFit();if(v==="insights")renderInsights();
  if(v==="ask")$("#askCtx").value=S.ctx;
  scrollTo(0,0);
- if(!S.tips[v])setTimeout(()=>{if(curView()===v&&!S.tips[v])startTour(v)},900);
+ const tk=tourKey();if(!S.tips[tk])setTimeout(()=>{if(tourKey()===tk&&!S.tips[tk])startTour(tk)},900);
 }
+// each Overdrive section has its own first-run tour: od, od-missions, od-m, od-toolkit, od-lab, od-key
+const tourKey=()=>{const v=curView();if(v!=="od")return v;const s=location.hash.slice(1).split("-")[1]||"";return s?"od-"+s:"od"};
 const curView=()=>{let v=(location.hash.slice(1)||"start").split("-")[0];return VIEWS.includes(v)?v:"start"};
 addEventListener("hashchange",route);
 
@@ -1381,9 +1565,9 @@ const HINTS={
  insights:["<b>A fresh idea every day,</b> plus the best free places to keep learning.","Show me how"]
 };
 function renderHint(v){const el=$("#hint");if(S.hints[v]){el.hidden=true;return}el.hidden=false;$("#hintText").innerHTML=HINTS[v][0];$("#hintGo").textContent=HINTS[v][1]}
-$("#hintGo").addEventListener("click",()=>startTour(curView()));
+$("#hintGo").addEventListener("click",()=>startTour(tourKey()));
 $("#hintX").addEventListener("click",()=>{S.hints[curView()]=1;save();$("#hint").hidden=true});
-$("#tourBtn").addEventListener("click",()=>{S.hints[curView()]=0;renderHint(curView());startTour(curView())});
+$("#tourBtn").addEventListener("click",()=>{S.hints[curView()]=0;renderHint(curView());startTour(tourKey())});
 
 /* start: paths */
 const PATHS={pro:{tag:"I already work",n:"Lead conversations with your tech team",d:"For managers with no AI or data background. Foundations first, then the ideas you'll hear in every meeting."},learner:{tag:"I'm studying or switching",n:"Go deep for PM and AI roles",d:"For students and career switchers. How products and AI really work, ready for interviews and case rounds."}};
@@ -2953,7 +3137,7 @@ Give one useful, plain-language insight about how AI is changing work at their c
 
 /* boot */
 syncSetup();buildHero();
-/* ---------- Foldwise: weekly ideas, a home dashboard, streaks and goals, milestones, quick jump and keyboard moves ---------- */
+/* ---------- Clicked: weekly ideas, a home dashboard, streaks and goals, milestones, quick jump and keyboard moves ---------- */
 IC.search='<circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/>';
 const FOLD=window.FOLD||null;
 WEEK.forEach(w=>{PAPER[w.id]=specScene(w.scene);w.s=w.steps});
@@ -2988,7 +3172,7 @@ function renderDash(){
  if(cont)html+=card("main",last&&cont===last?"Pick up where you left off":"Next for you",cont.n,cont.one,"#learn-"+cont.id,"Continue");
  html+=card("",`Idea of the day`,od.n,od.one,"#learn-"+od.id,"Open it");
  if(fresh.length)html+=`<div class="dcard new"><span class="kick">New this week · ${fresh.length} ${fresh.length===1?"idea":"ideas"}</span><h3>Fresh from the tech news</h3><ul>${fresh.map(w=>`<li><a href="#learn-${w.id}">${S.done[w.id]?"✓ ":""}${esc(w.n)}</a></li>`).join("")}</ul><p class="note">New ideas land every Monday.</p></div>`;
- else html+=`<div class="dcard new"><span class="kick">New every Monday</span><h3>Fresh ideas from the tech news</h3><p>Each Monday, Foldwise reads the week's tech news and adds the new ideas people are talking about, explained the same three-step way.</p></div>`;
+ else html+=`<div class="dcard new"><span class="kick">New every Monday</span><h3>Fresh ideas from the tech news</h3><p>Each Monday, Clicked reads the week's tech news and adds the new ideas people are talking about, explained the same three-step way.</p></div>`;
  if(rc)html+=`<div class="dcard recall"><span class="kick">Remember this?</span><h3>${esc(rc.n)}</h3><p class="ans" hidden>${esc(rc.one)}</p><div class="racts"><button class="btn alt" type="button" id="rcShow">Show the answer</button><span hidden id="rcRate"><button class="btn" type="button" data-r="ok">I remembered</button> <a class="btn alt" href="#learn-${rc.id}" data-r="again">Look again</a></span></div></div>`;
  $("#dash").innerHTML=html+"</div>";
  $("#goalBtn").addEventListener("click",()=>{S.goal=S.goal>=10?3:S.goal+1;save();renderDash()});
@@ -3063,11 +3247,544 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[target="_blank
 
 /* evening nudge, desktop only: one quiet reminder if nothing was learned today */
 if(FOLD&&"Notification"in window){const at=new Date();at.setHours(19,0,0,0);const ms=at-Date.now();
- if(ms>0)setTimeout(()=>{if(!S.ld.includes(today())){const st=streak();new Notification("Foldwise",{body:st?`Keep your ${st}-day streak: one idea takes 3 minutes.`:"One idea, three steps, three minutes. Ready?"}).onclick=()=>{FOLD.focus();command("continue")}}},ms)}
+ if(ms>0)setTimeout(()=>{if(!S.ld.includes(today())){const st=streak();new Notification("Clicked",{body:st?`Keep your ${st}-day streak: one idea takes 3 minutes.`:"One idea, three steps, three minutes. Ready?"}).onclick=()=>{FOLD.focus();command("continue")}}},ms)}
 if(FOLD&&newIdeas().length&&S.seenWeek!==latestWeek()){S.seenWeek=latestWeek();save();setTimeout(()=>toast(`<b>${newIdeas().length} new ideas this week.</b> <a href="#start">See them</a>`),1600)}
 
 renderStreak();if(curView()==="start")renderDash();
 $("#allCount").textContent=C.length;
+/* ---------- Overdrive: pure logic (no DOM), also loaded by test/od-core.test.mjs ---------- */
+// price per million tokens, from the Claude models table, 2026-12-14
+const OD_PRICE={model:"claude-haiku-5-5",in:0.10,out:0.50};
+function odKeyCheck(raw){const key=String(raw||"").trim();
+ if(!/^sk-ant-/.test(key))return {ok:false,error:"That doesn't look like an API key. It should start with sk-ant-."};
+ if(!/^sk-ant-[A-Za-z0-9_\-]{20,200}$/.test(key))return {ok:false,error:"That key looks cut off or has extra characters. Copy it again."};
+ return {ok:true,key}}
+const odCost=(u,p)=>((u.input_tokens||0)*p.in+(u.output_tokens||0)*p.out)/1e6;
+const OD_GAPS=[
+ ["role",/\b(you are|act as|as an? [a-z]+(er|or|ist|ant|ent|cfo|ceo|pm)\b|pretend)/i,"Who should Claude be?","an experienced editor","A role sets the vocabulary and the bar. 'A senior editor' writes differently from 'someone'."],
+ ["context",/(.{140,})|\b(below|attached|here is|here's|context:|background)\b/i,"What does Claude need to know that it can't guess?","we sell refurbished laptops to students","Claude knows the world, not your situation. Two lines of context beat ten rewrites."],
+ ["audience",/\b(audience|readers?|for (my|our|the) (boss|team|board|class|manager|clients?|customers?|students?|users?|investors?|engineers?)|for (beginners|kids|engineers|managers|founders|students|executives|customers)|(who|that) (is|are) new to)\b/i,"Who is it for?","first-year students who've never coded","The same idea is written very differently for a CFO and for a 12-year-old."],
+ ["example",/\b(example|e\.g\.|for instance|like this|such as)\b/i,"Can you show one example of what good looks like?","Hook line, then 3 short tips, then one question","One example teaches tone and shape faster than any adjective."],
+ ["format",/\b(bullets?|table|list|\d+\s*(words|lines|points|tips|steps|bullets|paragraphs)|json|steps|headings?|one page)\b/i,"What shape should the answer take?","5 bullets, under 120 words","Without a shape, Claude picks one, and it's usually long."],
+ ["done",/\b(done when|success|must (include|have)|so that|make sure|avoid|don't|do not)\b/i,"How will you know it's good?","each tip has a number in it, no jargon","A finish line stops vague, padded answers and makes the output easy to check."]];
+function odAudit(prompt){const p=String(prompt||"");return OD_GAPS.filter(([,re])=>!re.test(p)).map(([gap,,ask,eg,why])=>({gap,ask,eg,why}))}
+function odUpgrade(prompt,answers){const a=answers||{},p=String(prompt||"").trim()||"Help me with my task.",parts=[];
+ const add=(gap,text)=>{if(a[gap]&&String(a[gap]).trim())parts.push({gap,text:text(String(a[gap]).trim())})};
+ add("role",v=>`You are ${v}.`);add("context",v=>`Context: ${v}.`);
+ const ask={gap:"ask",text:p.replace(/[.\s]*$/,".")};
+ add("audience",v=>`It's for ${v}.`);add("example",v=>`Here's an example of the style I want: ${v}`);add("format",v=>`Format: ${v}.`);add("done",v=>`It's done when ${v}.`);
+ const order=["role","context","ask","audience","example","format","done"],all=[...parts,ask].sort((x,y)=>order.indexOf(x.gap)-order.indexOf(y.gap));
+ return {text:all.map(x=>x.text).join(" "),parts:parts}}
+function odCheckData(d){const out=[],need=(o,ks,w)=>ks.forEach(k=>{if(o[k]===undefined||o[k]===""||o[k]===null)out.push(`${w} ${o.id||"?"}: missing ${k}`)});
+ const https=(u,w)=>{if(!/^https:\/\/[^\s"<>]+$/.test(String(u)))out.push(`${w}: not an https link: ${u}`)};
+ const ids=new Set();const uniq=(id,w)=>{if(ids.has(id))out.push(`${w}: duplicate id ${id}`);ids.add(id)};
+ (d.missions||[]).forEach(m=>{need(m,["id","level","title","goal","steps","link","see"],"mission");uniq(m.id,"mission");
+  if(!(m.level>=1&&m.level<=5))out.push(`mission ${m.id}: level must be 1-5`);
+  if(!Array.isArray(m.steps)||m.steps.length!==3)out.push(`mission ${m.id}: needs 3 steps`);else m.steps.forEach((s,i)=>need(s,["h","p"],`mission ${m.id} step ${i+1}`));
+  if(m.link)https(m.link,`mission ${m.id}`);if(m.check)need(m.check,["q","opts"],`mission ${m.id} check`)});
+ (d.toolkit||[]).forEach(t=>{need(t,["id","tab","name","publisher","unlocks","for","where","install","safety"],"toolkit");uniq(t.id,"toolkit");
+  if(!["connectors","repos","skills"].includes(t.tab))out.push(`toolkit ${t.id}: bad tab ${t.tab}`);
+  if(t.install){if(!["link","cmd"].includes(t.install.kind))out.push(`toolkit ${t.id}: bad install kind`);if(t.install.kind==="link")https(t.install.value,`toolkit ${t.id}`)}
+  if(t.url)https(t.url,`toolkit ${t.id}`)});
+ (d.lab||[]).forEach(l=>{need(l,["id","prompt","answers","outA","outB"],"lab");uniq(l.id,"lab")});
+ return out}
+const OD_REPOS=[
+ {"r":"anthropics/claude-cookbooks","n":"Claude Cookbooks","p":"Anthropic","u":"Copy-paste recipes for real tasks: RAG, tool use, extraction, agents","f":["builder","student"],"k":"cmd","v":"git clone https://github.com/anthropics/claude-cookbooks","q":"Code and guides designed to help developers build with Claude, offering copy-able code snippets.","ask":"Show me the recipe for pulling fields out of invoices","show":[["out","📓 capabilities/extracting_structured_json.ipynb"],["table",[["field","value"],["vendor","Acme Paper Co."],["total","$1,284.00"],["due","2027-01-15"]]],["ok","A working recipe, not a blank page"]]},
+ {"r":"anthropics/prompt-eng-interactive-tutorial","n":"Prompt engineering tutorial","p":"Anthropic","u":"A free, hands-on course in writing prompts that work","f":["all"],"k":"link","v":"https://github.com/anthropics/prompt-eng-interactive-tutorial","q":"A step-by-step course with exercises and an answer key for each chapter.","ask":"Teach me chapter 4: separating data from instructions","show":[["card","Chapter 4","Put the email inside <email> tags so Claude can't confuse it with your request"],["bars",[["chapter 1",100],["chapter 2",100],["chapter 3",100],["chapter 4",40]]],["ok","Nine chapters, each with exercises"]]},
+ {"r":"anthropics/courses","n":"Anthropic courses","p":"Anthropic","u":"Free courses: API basics, prompting, tool use, evaluations","f":["student","builder"],"k":"link","v":"https://github.com/anthropics/courses","q":"Anthropic's educational courses: API fundamentals, prompt engineering, real-world prompting, evaluations and tool use.","ask":"Which course should I take first?","show":[["chips",["API fundamentals","Prompt engineering","Real-world prompting","Prompt evaluations","Tool use"]],["say","Start with API fundamentals: one hour, and every later course builds on it."],["ok","Free, in notebooks you can run"]]},
+ {"r":"anthropics/claude-quickstarts","n":"Claude quickstarts","p":"Anthropic","u":"Starter apps you can run and change: support agent, data analyst, computer use","f":["builder"],"k":"cmd","v":"git clone https://github.com/anthropics/claude-quickstarts","q":"Projects designed to help developers quickly get started with building applications using the Claude API.","ask":"Run the customer support agent on my FAQ","show":[["out","$ npm run dev  ›  http://localhost:3000"],["card","Support agent","“Where's my order?” → looks up the FAQ, answers in 2 lines, offers a human"],["ok","A real app in five minutes"]]},
+ {"r":"anthropics/claude-code-action","n":"Claude Code GitHub Action","p":"Anthropic","u":"@claude in your pull requests and issues: reviews and fixes on GitHub","f":["builder"],"k":"cmd","v":"/install-github-app","q":"Responds to @claude mentions in pull requests and issues, and can review code and make changes.","ask":"@claude review this PR for anything risky","show":[["out","💬 claude[bot] commented on #42"],["say","2 issues: the date parser fails on '31/12', and the new endpoint has no auth check. Fixes pushed in 1a2b3c."],["ok","A reviewer on every pull request"]]},
+ {"r":"modelcontextprotocol/servers","n":"MCP reference servers","p":"MCP project","u":"Official example servers: files, git, memory, fetch, and how to build your own","f":["builder"],"k":"link","v":"https://github.com/modelcontextprotocol/servers","q":"Reference implementations for the Model Context Protocol, showing how to give LLMs secure access to tools and data.","ask":"Which reference servers are there?","show":[["chips",["filesystem","git","memory","fetch","time","sequential thinking","everything"]],["say","Each is small enough to read in one sitting: copy one to build your own."],["ok","The best way to learn MCP"]]},
+ {"r":"github/github-mcp-server","n":"GitHub MCP server","p":"GitHub","u":"Let Claude Code read issues, PRs and code across your repos","f":["builder"],"k":"cmd","v":"claude mcp add --transport http github https://api.githubcopilot.com/mcp/","q":"GitHub's official MCP server: connect AI tools directly to GitHub.","ask":"What's open on my repos that's older than a week?","show":[["table",[["repo","#","title","age"],["site","12","Fix mobile menu","9 d"],["api","40","Rate limits","14 d"]]],["say","Want me to start on #12?"],["ok","Your GitHub, in the chat"]]},
+ {"r":"microsoft/playwright-mcp","n":"Playwright MCP","p":"Microsoft","u":"Lets Claude Code drive a real browser to test your site","f":["builder"],"k":"cmd","v":"claude mcp add playwright npx @playwright/mcp@latest","q":"An MCP server that provides browser automation using Playwright.","ask":"Open my site, sign up with a test email and tell me what breaks","show":[["out","🌐 navigate localhost:3000/signup"],["out","⌨ fill email · click Create account"],["say","Sign-up works, but the confirm button is hidden under the cookie banner on a 375px screen."],["ok","A tester that clicks for you"]]},
+ {"r":"upstash/context7","n":"Context7","p":"Upstash","u":"Up-to-date library docs for Claude Code, so it stops using old APIs","f":["builder"],"k":"cmd","v":"claude mcp add --transport http context7 https://mcp.context7.com/mcp","q":"Up-to-date code documentation for LLMs and AI code editors.","ask":"Add a Next.js middleware. use context7","show":[["out","📚 fetched: next.js docs, v16"],["say","Using the current middleware API (not the one from 2023)."],["ok","No more outdated code"]]},
+ {"r":"ChromeDevTools/chrome-devtools-mcp","n":"Chrome DevTools MCP","p":"Google Chrome","u":"Claude Code inspects pages, network and performance in Chrome","f":["builder"],"k":"cmd","v":"claude mcp add chrome-devtools npx chrome-devtools-mcp@latest","q":"Lets your coding agent control and inspect a live Chrome browser.","ask":"Why is my home page slow?","show":[["bars",[["hero.jpg 2.4 MB",92],["fonts",38],["analytics.js",30]]],["say","The hero image is 2.4 MB. Resize to 1600px WebP: LCP drops from 4.1 s to about 1.3 s."],["ok","Real numbers from a real browser"]]},
+ {"r":"hesreallyhim/awesome-claude-code","n":"Awesome Claude Code","p":"Community","u":"A hand-picked index of skills, hooks, commands and tools (read and link only)","f":["all"],"k":"link","v":"https://github.com/hesreallyhim/awesome-claude-code","q":"A curated list of slash-commands, CLAUDE.md files, CLI tools and other resources for Claude Code.","ask":"What should I look at first?","show":[["chips",["Slash commands","Hooks","CLAUDE.md examples","Workflows","Tools"]],["say","Read the CLAUDE.md examples first: copying one good file changes every session."],["ok","The map of the community"]]},
+ {"r":"anthropics/claude-code","n":"Claude Code","p":"Anthropic","u":"The official repo: changelog, issues and example settings","f":["builder"],"k":"link","v":"https://github.com/anthropics/claude-code","q":"An agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster.","ask":"What changed in the last release?","show":[["out","CHANGELOG.md"],["card","Latest","New flags, fixes and settings, listed every release"],["ok","Know what your tool can do today"]]},
+ {"r":"punkpeye/awesome-mcp-servers","n":"Awesome MCP servers","p":"Community","u":"The biggest catalogue of MCP servers, sorted by what they connect to","f":["all"],"k":"link","v":"https://github.com/punkpeye/awesome-mcp-servers","q":"A curated list of awesome Model Context Protocol (MCP) servers.","ask":"Is there an MCP server for my calendar app?","show":[["chips",["Databases","Browser","Finance","Design","Calendar","Search","Files"]],["say","Three calendar servers listed. Check stars and the last update before you pick."],["ok","Find a server for almost anything"]]},
+ {"r":"modelcontextprotocol/inspector","n":"MCP Inspector","p":"MCP project","u":"Test any MCP server in a web page before you trust it","f":["builder"],"k":"cmd","v":"npx @modelcontextprotocol/inspector","q":"A developer tool for inspecting Model Context Protocol servers.","ask":"Show me what this server can actually do","show":[["table",[["tool","inputs"],["search_files","query, path"],["read_file","path"],["write_file","path, text"]]],["say","It can write files. Only give it a folder you're happy to change."],["ok","See every tool before Claude uses it"]]},
+ {"r":"modelcontextprotocol/python-sdk","n":"MCP Python SDK","p":"MCP project","u":"Build your own MCP server in Python in about 20 lines","f":["builder"],"k":"cmd","v":"pip install \"mcp[cli]\"","q":"The official Python SDK for Model Context Protocol servers and clients.","ask":"Make a tool that looks up our shop's stock","show":[["out","@mcp.tool()\ndef stock(sku: str) -> int: ..."],["out","$ mcp dev server.py"],["say","Claude can now answer “how many blue mugs are left?” from your own data."],["ok","Your data, as a Claude tool"]]},
+ {"r":"jlowin/fastmcp","n":"FastMCP","p":"Prefect","u":"The quickest way to write an MCP server or client in Python","f":["builder"],"k":"cmd","v":"pip install fastmcp","q":"FastMCP is a full MCP application framework for servers, clients, and interactive apps.","ask":"Turn my weather function into a tool","show":[["out","mcp = FastMCP(\"weather\")\n@mcp.tool\ndef forecast(city: str): ..."],["out","$ fastmcp run server.py"],["ok","A decorator, and it's a tool"]]},
+ {"r":"anthropics/anthropic-sdk-python","n":"Claude Python SDK","p":"Anthropic","u":"Call Claude from your own Python scripts with your API key","f":["builder","student"],"k":"cmd","v":"pip install anthropic","q":"Provides access to the Claude API from Python applications.","ask":"Summarise every PDF in this folder into one sheet","show":[["out","client.messages.create(model=…, messages=[…])"],["table",[["file","one-line summary"],["q3.pdf","Revenue up 12%, churn flat"],["hiring.pdf","4 roles, 2 urgent"]]],["ok","Claude inside your own scripts"]]},
+ {"r":"anthropics/anthropic-sdk-typescript","n":"Claude TypeScript SDK","p":"Anthropic","u":"Call Claude from Node.js and web back ends","f":["builder"],"k":"cmd","v":"npm install @anthropic-ai/sdk","q":"Provides access to the Claude API from server-side TypeScript or JavaScript applications.","ask":"Add a 'summarise this ticket' button to my app","show":[["out","await client.messages.create({ model, messages })"],["card","Ticket #881","Customer can't log in after a password reset. Likely the old session cookie."],["ok","Claude behind your own button"]]},
+ {"r":"anthropics/claude-agent-sdk-python","n":"Claude Agent SDK","p":"Anthropic","u":"Build your own agent with the same engine as Claude Code","f":["builder"],"k":"cmd","v":"pip install claude-agent-sdk","q":"Build agents with Claude Code's capabilities: understand codebases, edit files, run commands.","ask":"Build an agent that tidies my downloads folder every night","show":[["out","async for msg in query(prompt=\"sort ~/Downloads\")"],["chips",["Read","Bash","Edit"]],["say","Moved 41 files into Invoices, Photos and Installers. Nothing deleted."],["ok","Claude Code's engine, in your code"]]},
+ {"r":"anthropics/claude-agent-sdk-demos","n":"Agent SDK demos","p":"Anthropic","u":"Working agents to copy: an email assistant, a researcher and more","f":["builder"],"k":"cmd","v":"git clone https://github.com/anthropics/claude-agent-sdk-demos","q":"Multiple demonstrations of the Claude Agent SDK, showing different ways to build AI applications.","ask":"Which demo is closest to an inbox assistant?","show":[["chips",["email agent","research agent","excel demo","chat app"]],["say","The email agent reads your inbox over IMAP and drafts replies for you to approve."],["ok","Start from something that works"]]},
+ {"r":"ryoppippi/ccusage","n":"ccusage","p":"Community","u":"See how much of your Claude Code plan you use, by day and by session","f":["builder"],"k":"cmd","v":"npx ccusage@latest","q":"Reads local usage data from coding agent CLIs and turns it into daily, weekly, monthly, and session reports.","ask":"How much did I use this week?","show":[["bars",[["Mon",30],["Tue",55],["Wed",90],["Thu",40],["Fri",20]]],["say","Wednesday was your heavy day: one long refactor session."],["ok","Know your usage before you hit a limit"]]},
+ {"r":"davila7/claude-code-templates","n":"Claude Code templates","p":"Community","u":"One-command installs of agents, commands, hooks and settings","f":["builder"],"k":"cmd","v":"npx claude-code-templates@latest","q":"An open catalog of components for Claude Code, installable with one command.","ask":"Give me a code-review agent","show":[["chips",["agents","commands","hooks","MCPs","settings"]],["out","✓ installed .claude/agents/code-reviewer.md"],["ok","A catalogue with an install button"]]},
+ {"r":"eyaltoledano/claude-task-master","n":"Task Master","p":"Community","u":"Turns a product spec into a task list Claude works through in order","f":["builder","pm"],"k":"cmd","v":"claude mcp add taskmaster-ai -- npx -y task-master-ai","q":"A task management system for AI-driven development with Claude.","ask":"Parse my PRD and tell me what to build first","show":[["table",[["#","task","needs"],["1","Database schema","-"],["2","Sign-up API","1"],["3","Sign-up page","2"]]],["say","Start with task 1. Shall I begin?"],["ok","Big project, small steps"]]},
+ {"r":"smtg-ai/claude-squad","n":"Claude Squad","p":"Community","u":"Run several Claude Code sessions side by side, each on its own branch","f":["builder"],"k":"cmd","v":"brew install claude-squad","q":"Manage multiple AI terminal agents in one terminal window, completing tasks in the background.","ask":"Fix the bug, write the docs and add tests at the same time","show":[["table",[["session","branch","state"],["bug fix","fix/login","done"],["docs","docs/api","working"],["tests","test/cart","working"]]],["ok","Three helpers, no clashes"]]},
+ {"r":"disler/claude-code-hooks-mastery","n":"Hooks mastery","p":"Community","u":"Every Claude Code hook explained, with working examples you can copy","f":["builder"],"k":"link","v":"https://github.com/disler/claude-code-hooks-mastery","q":"This demo captures all 13 Claude Code hook lifecycle events with their JSON payloads.","ask":"Block Claude from ever running rm -rf","show":[["out","PreToolUse hook › matcher: Bash"],["out","✗ blocked: rm -rf ./build"],["say","The hook stopped it before it ran. Claude picks a safer way."],["ok","Rules Claude can't skip"]]},
+ {"r":"coleam00/context-engineering-intro","n":"Context engineering template","p":"Community","u":"A template that gives Claude everything it needs before it writes code","f":["builder","pm"],"k":"cmd","v":"git clone https://github.com/coleam00/context-engineering-intro","q":"A template for engineering context for AI coding assistants so they can get the job done end to end.","ask":"Plan my feature the context-engineering way","show":[["chips",["CLAUDE.md","INITIAL.md","examples/","PRPs/"]],["say","Fill in INITIAL.md, run /generate-prp, then /execute-prp."],["ok","Better input, better code"]]},
+ {"r":"zilliztech/claude-context","n":"Claude Context","p":"Zilliz","u":"Semantic search over a big codebase, so Claude finds the right files fast","f":["builder"],"k":"link","v":"https://github.com/zilliztech/claude-context","q":"An MCP plugin that adds semantic code search to Claude Code and other AI coding agents.","ask":"Where do we calculate shipping costs?","show":[["table",[["file","match"],["cart/shipping.ts","0.92"],["api/quote.ts","0.81"]]],["say","It's in cart/shipping.ts, called from the quote API."],["ok","Finds code by meaning, not by name"]]},
+ {"r":"oraios/serena","n":"Serena","p":"Oraios","u":"IDE-like tools for Claude Code: find symbols, rename, refactor safely","f":["builder"],"k":"link","v":"https://github.com/oraios/serena","q":"Semantic code retrieval, editing, refactoring and debugging tools akin to an IDE's capabilities.","ask":"Rename getUser to fetchUser everywhere","show":[["out","find_symbol getUser › 14 references"],["out","✓ renamed in 9 files"],["ok","Precise edits on big projects"]]},
+ {"r":"firecrawl/firecrawl-mcp-server","n":"Firecrawl MCP","p":"Firecrawl","u":"Scrape and search the web into clean text Claude can use (needs a Firecrawl key)","f":["builder","creator"],"k":"cmd","v":"claude mcp add firecrawl -e FIRECRAWL_API_KEY=your-key -- npx -y firecrawl-mcp","q":"This MCP server brings Firecrawl to any MCP client.","ask":"Get the prices from these 5 competitor pages","show":[["table",[["site","plan","price"],["A","Pro","$12"],["B","Team","$20"],["C","Pro","$15"]]],["ok","The web, as tidy data"]]},
+ {"r":"tavily-ai/tavily-mcp","n":"Tavily MCP","p":"Tavily","u":"Web search, extract, map and crawl tools for Claude Code","f":["builder","student"],"k":"cmd","v":"claude mcp add --transport http tavily https://mcp.tavily.com/mcp","q":"The Tavily MCP server provides search, extract, map and crawl tools.","ask":"What did the last 3 earnings calls say about AI spending?","show":[["cite","3 sources · investor pages, last 90 days"],["say","All three raised AI spend; two cut hiring to pay for it."],["ok","Fresh answers with sources"]]},
+ {"r":"exa-labs/exa-mcp-server","n":"Exa MCP","p":"Exa","u":"Search the web by meaning: papers, companies, code examples","f":["builder","student"],"k":"cmd","v":"claude mcp add --transport http exa https://mcp.exa.ai/mcp","q":"Exa's hosted MCP server at mcp.exa.ai, or install it as a Claude plugin.","ask":"Find startups doing AI for farm irrigation","show":[["card","5 companies","with site, stage and one line each"],["cite","sources: company sites, news"],["ok","Search that understands the question"]]},
+ {"r":"supabase-community/supabase-mcp","n":"Supabase MCP","p":"Supabase","u":"Lets Claude design tables, run queries and read logs in your Supabase project","f":["builder"],"k":"cmd","v":"claude mcp add --transport http supabase https://mcp.supabase.com/mcp","q":"Connects AI assistants directly with your Supabase project.","ask":"Add a table for bookings and show me today's","show":[["out","create table bookings (…)"],["table",[["time","name","seats"],["19:00","Rao","4"],["20:30","Kim","2"]]],["warn","Use read-only mode on real data"],["ok","A database you can talk to"]]},
+ {"r":"makenotion/notion-mcp-server","n":"Notion MCP server","p":"Notion","u":"Notion's own server: search, read and update your workspace from Claude Code","f":["pm","builder"],"k":"link","v":"https://github.com/makenotion/notion-mcp-server","q":"An MCP server for the Notion API.","ask":"Turn this meeting's notes into tasks in my sprint board","show":[["out","notion › Sprint 14 board"],["table",[["task","owner"],["Fix export","Asha"],["Write FAQ","Ben"]]],["ok","Notes become tasks"]]},
+ {"r":"getsentry/sentry-mcp","n":"Sentry MCP","p":"Sentry","u":"Claude reads your app's real errors and suggests the fix","f":["builder"],"k":"cmd","v":"claude mcp add --transport http sentry https://mcp.sentry.dev/mcp","q":"The Sentry MCP server: issues, errors and traces from your Sentry account.","ask":"What's the top crash this week and why?","show":[["card","TypeError: cart is undefined","1,204 events · checkout.ts line 88"],["say","Happens when the session expires mid-checkout. Guard it and reload the cart."],["ok","From error to fix in one chat"]]},
+ {"r":"GLips/Figma-Context-MCP","n":"Figma context MCP","p":"Community","u":"Gives coding tools your Figma layout data so designs come out right first time","f":["builder","creator"],"k":"link","v":"https://github.com/GLips/Figma-Context-MCP","q":"When the AI has access to Figma design data, it's way better at one-shotting designs accurately than pasting screenshots.","ask":"Build this Figma frame as a React component","show":[["out","figma › Pricing card (360 × 480)"],["card","Pro · $12","3 features, one orange button, 24 px radius"],["ok","Code that matches the design"]]},
+ {"r":"microsoft/markitdown","n":"MarkItDown","p":"Microsoft","u":"Turns PDFs, Word, Excel, slides and more into clean text for Claude","f":["all"],"k":"cmd","v":"pip install 'markitdown[all]'","q":"A lightweight Python utility for converting various files to Markdown for use with LLMs.","ask":"Convert this deck so Claude can read it","show":[["out","$ markitdown pitch.pptx > pitch.md"],["chips",["PDF","Word","Excel","PowerPoint","HTML","images"]],["ok","Any file, ready for Claude"]]},
+ {"r":"haris-musa/excel-mcp-server","n":"Excel MCP","p":"Community","u":"Claude creates, reads and edits real Excel files, formulas and charts","f":["pm","student"],"k":"cmd","v":"claude mcp add excel --scope user -- uvx excel-mcp-server stdio","q":"Lets Claude and other AI clients create, read and edit Excel files.","ask":"Make a budget sheet with a chart by month","show":[["table",[["month","spend"],["Jan","₹42k"],["Feb","₹38k"],["Mar","₹51k"]]],["bars",[["Jan",70],["Feb",63],["Mar",85]]],["ok","A real .xlsx, not a screenshot"]]},
+ {"r":"GongRzhe/Office-Word-MCP-Server","n":"Word MCP","p":"Community","u":"Create and edit Word documents: headings, tables, comments","f":["pm","student"],"k":"link","v":"https://github.com/GongRzhe/Office-Word-MCP-Server","q":"An MCP server for creating, reading, and manipulating Microsoft Word documents.","ask":"Turn these notes into a formatted report.docx","show":[["out","✓ report.docx · 4 headings · 1 table"],["card","Q3 report","Summary, findings, a results table and next steps"],["ok","Documents your team can open"]]},
+ {"r":"ahujasid/blender-mcp","n":"Blender MCP","p":"Community","u":"Describe a 3D scene and Claude builds it in Blender","f":["creator"],"k":"link","v":"https://github.com/ahujasid/blender-mcp","q":"Connects Blender to Claude through MCP, so Claude can directly interact with and control Blender.","ask":"Make a low-poly island with a lighthouse","show":[["out","blender › add mesh: island, lighthouse, water"],["card","Scene ready","3 objects, sunset light, camera set"],["ok","3D by conversation"]]},
+ {"r":"czlonkowski/n8n-mcp","n":"n8n MCP","p":"Community","u":"Claude builds, fixes and tests your n8n automations","f":["builder","pm"],"k":"link","v":"https://github.com/czlonkowski/n8n-mcp","q":"Lets AI assistants operate n8n: read failed executions, edit workflows, validate and build new ones.","ask":"Why did my lead-capture workflow fail last night?","show":[["out","n8n_executions › mode: error"],["say","The Google Sheets node lost its sign-in. Reconnect it and I'll re-run the 12 failed leads."],["ok","Automations that fix themselves"]]},
+ {"r":"idosal/git-mcp","n":"GitMCP","p":"Community","u":"Turns any GitHub repo into a docs server, so Claude stops guessing","f":["builder"],"k":"link","v":"https://gitmcp.io","q":"Stop vibe-hallucinating and start vibe-coding!","ask":"Use gitmcp.io for this library and show me how to log in","show":[["out","gitmcp.io/owner/repo › README, docs"],["say","Here's the login call from their current docs."],["ok","Any repo, instantly readable"]]},
+ {"r":"github/spec-kit","n":"Spec Kit","p":"GitHub","u":"Write the spec first, then let Claude plan and build from it","f":["builder","pm"],"k":"cmd","v":"uv tool install specify-cli --from git+https://github.com/github/spec-kit.git","q":"Gives AI coding agents structured processes, reusable templates, and documented outcomes.","ask":"/specify a habit tracker with streaks","show":[["chips",["/specify","/plan","/tasks","/implement"]],["card","spec.md","Users, streak rules, what counts as a missed day"],["ok","Spec, plan, tasks, code"]]},
+ {"r":"thedotmack/claude-mem","n":"claude-mem","p":"Community","u":"Gives Claude Code a memory of past sessions on your project","f":["builder"],"k":"cmd","v":"npx claude-mem install","q":"Runs a second agent beside it that takes notes while it works, so the next session starts with what matters.","ask":"What were we doing on this project yesterday?","show":[["card","Memory","Yesterday: fixed login cookie; left: rate-limit tests"],["say","Picking up the rate-limit tests."],["ok","No more starting from zero"]]},
+ {"r":"SuperClaude-Org/SuperClaude_Framework","n":"SuperClaude","p":"Community","u":"30 slash commands and expert modes for the whole build cycle","f":["builder"],"k":"cmd","v":"/plugin marketplace add SuperClaude-Org/superclaude-plugin-marketplace","q":"30 slash commands covering the complete development lifecycle from brainstorming to deployment.","ask":"/sc:brainstorm a feature for my app","show":[["chips",["/sc:brainstorm","/sc:design","/sc:implement","/sc:test"]],["say","Three ideas, ranked by effort and impact."],["ok","A framework, one install"]]},
+ {"r":"travisvn/awesome-claude-skills","n":"Awesome Claude skills","p":"Community","u":"A curated list of skills for documents, design, writing and more","f":["all"],"k":"link","v":"https://github.com/travisvn/awesome-claude-skills","q":"Claude Skills teach Claude how to perform tasks in a repeatable way.","ask":"Is there a skill for making slide decks?","show":[["chips",["documents","design","writing","data","dev tools"]],["say","Yes: the pptx skill, plus two community ones for brand decks."],["ok","Find a skill before you write one"]]},
+ {"r":"musistudio/claude-code-router","n":"Claude Code Router","p":"Community","u":"Route Claude Code requests to the providers and models you choose","f":["builder"],"k":"cmd","v":"npm install -g @musistudio/claude-code-router","q":"A local model gateway for coding agents: route, fail over and observe every request from one app.","ask":"Use a cheaper model for small tasks","show":[["table",[["task","goes to"],["background","small model"],["long context","big-context model"],["default","Claude"]]],["warn","Your plan's limits only cover Claude"],["ok","You choose where each request goes"]]},
+ {"r":"winfunc/opcode","n":"opcode","p":"Community","u":"A desktop app for Claude Code: sessions, custom agents and usage in one window","f":["builder"],"k":"link","v":"https://github.com/winfunc/opcode","q":"A desktop application for managing your Claude Code sessions, creating custom agents, tracking usage.","ask":"Show me all my sessions for this project","show":[["table",[["session","when","cost"],["login fix","today","$0.42"],["docs","Mon","$0.10"]]],["ok","Claude Code, with a window"]]},
+ {"r":"modelcontextprotocol/registry","n":"MCP Registry","p":"MCP project","u":"The official list of MCP servers, like an app store index","f":["builder"],"k":"link","v":"https://github.com/modelcontextprotocol/registry","q":"The MCP registry provides MCP clients with a list of MCP servers, like an app store for MCP servers.","ask":"Find official servers for payments","show":[["out","GET /v0/servers?search=payments"],["chips",["stripe","paypal","square"]],["ok","Where servers get listed officially"]]}
+]
+;
+/* ---------- Overdrive content: missions, toolkit, prompt lab examples, the key walkthrough ----------
+ Scenes are short scripts the player in od-scenes.js acts out. Ops:
+ ["win",title,kind] kind chat|term|browser|console · ["you",text] · ["say",text] · ["cite",text] · ["card",title,body]
+ ["chips",[..]] · ["cmd",text] · ["out",text] · ["click",label] · ["field",label,value] · ["warn",text] · ["ok",text]
+ ["table",[[..],[..]]] · ["bars",[[label,pct],..]]
+ Toolkit facts checked 2026-12-14 (claude.com marketplace; repo health per README/last commit lists of 2026-12-03). */
+const OD_LEVELS=["","Prompting","Research and files","Connect your world","Build","Your own key"];
+const OD_MISSIONS=[
+{id:"od-prompt",level:1,title:"Why your answers are average",goal:"Get a specific, useful answer on the first try",link:"https://claude.ai/new",
+ steps:[{h:"See it",p:"Same question, two prompts. The vague one gets a polite essay. The one with a role, context, audience, format and a finish line gets something you can use as is."},
+  {h:"Try it",p:"Open a new chat and ask something real from your week, but add the five missing pieces. Compare it with what you'd normally type."},
+  {h:"Level up",p:"Ask Claude to interview you first: \"Before you answer, ask me the 3 questions you need.\" It fills the gaps for you."}],
+ try:["Open a new chat","Write: You are [role]. Context: [2 lines]. It's for [who].","Add: Format: [shape]. It's done when [finish line].","Send, then compare with your usual prompt"],
+ see:[["win","New chat","chat"],["you","write a linkedin post about our launch"],["say","Exciting news! We're thrilled to announce... (180 words of nothing in particular)"],["warn","Generic: no audience, no shape, no finish line"],
+  ["you","You are a B2B copywriter. We launched offline mode for field sales reps. For sales VPs. 3 short lines + a question. Done when it names one number."],["say","Your reps lose 40 minutes a day to dead zones.\nOffline mode gives them back.\nEvery deal note syncs the moment they're online.\nWhat would your team do with 3 extra hours a week?"],["ok","Specific, short, ready to post"]],
+ up:[["win","New chat","chat"],["you","Before you write anything, ask me the 3 questions you need."],["say","1. Who is this for?\n2. What's the one result you want them to take away?\n3. Anything to avoid?"],["ok","Claude closes the gaps itself"]],
+ check:{q:"Which change usually improves an answer the most?",opts:[["Saying please and thank you",0,"Politeness doesn't hurt, but it adds no information Claude can use."],["Adding who it's for and what 'done' looks like",1,"Right. Audience and a finish line change the content, not just the tone."],["Writing in all caps",0,"Emphasis doesn't add context. Claude needs facts about your situation."]]}},
+{id:"od-projects",level:1,title:"Projects: a permanent brief",goal:"Stop re-explaining yourself every chat",link:"https://claude.ai/projects",
+ steps:[{h:"See it",p:"A Project holds files and instructions every chat inside it can see. Your brand guide, syllabus or product spec is read once and used every time."},
+  {h:"Try it",p:"Make a Project for one area of your work. Add 2 or 3 files and a 3-line instruction about tone and audience."},
+  {h:"Level up",p:"Keep instructions short and files current. Delete stale files: Projects load only what's relevant, so clean inputs mean sharper answers and slower use of your limit."}],
+ try:["Open Projects and click Create project","Name it after one area of work","Add 2 to 3 files (a brief, a style guide, an example)","Write a 3-line instruction: who you are, who you write for, the tone","Start a chat inside the project"],
+ see:[["win","Projects › Q3 Launch","chat"],["chips",["brand-guide.pdf","pricing.xlsx","last-launch-recap.md"]],["card","Instructions","We're a 12-person fintech. Write for small-business owners. Plain words, no hype."],["you","Draft the pricing FAQ"],["say","Q: Is there a setup fee? No. You pay ₹499 a month, cancel any time (from pricing.xlsx)…"],["ok","Every answer already knows your company"]],
+ up:[["win","Project knowledge","chat"],["table",[["File","Status"],["pricing-2025.xlsx","stale: delete"],["pricing-2026.xlsx","current"],["brand-guide.pdf","current"]]],["ok","Fewer, fresher files = better answers"]],
+ check:{q:"What belongs in a Project's instructions?",opts:[["Every detail about your company",0,"Long instructions dilute what matters. Put details in files."],["Who you are, who it's for, and the tone, in a few lines",1,"Yes. Short, stable rules. The files carry the facts."],["Today's to-do list",0,"That changes daily. Put it in the chat, not the project."]]}},
+{id:"od-style",level:1,title:"Styles, memory and your preferences",goal:"Make Claude sound like you, everywhere",link:"https://claude.ai/settings",
+ steps:[{h:"See it",p:"Settings hold what Claude should always know about you (your role, how you like answers) and writing styles you can switch per chat."},
+  {h:"Try it",p:"Open Settings, add two lines about yourself and how you like answers. Then create a style from a sample of your own writing."},
+  {h:"Level up",p:"Make one style per job: 'Exec summary', 'Teaching a beginner', 'Slack reply'. Switching style beats rewriting prompts."}],
+ try:["Open Settings › Profile","Add: what you do, and how you like answers (short? bullets? examples?)","Create a style from a paragraph you wrote","Pick that style in a new chat"],
+ see:[["win","Settings › Profile","chat"],["field","What should Claude know about you?","PM at a logistics startup. I like short answers with one example."],["click","Save"],["you","Explain vector databases"],["say","Think of a warehouse sorted by 'what's similar', not by name. Example: your support bot finds the 3 past tickets closest to a new one."],["ok","Shorter, with an example, without asking"]],
+ up:[["win","Styles","chat"],["chips",["Exec summary","Teach a beginner","Slack reply"]],["click","Slack reply"],["say","Shipped. Offline mode is live for all reps 🎉 Details in #launch."],["ok","One click changes the voice"]],
+ check:{q:"Where should 'I prefer bullet points' live?",opts:[["In every prompt you type",0,"That works, but you'll forget. Put lasting preferences in Settings."],["In your profile preferences",1,"Right. It applies to every chat without you repeating it."],["Nowhere, Claude will guess",0,"It can't guess reliably. Tell it once."]]}},
+{id:"od-research",level:2,title:"Research: answers with sources",goal:"Get a cited brief instead of a guess",link:"https://claude.ai/new",
+ steps:[{h:"See it",p:"Research mode searches the web for several minutes, reads dozens of pages and comes back with a report where every claim links to a source."},
+  {h:"Try it",p:"Turn on Research and ask a question you'd normally spend an hour googling. Check two of the sources it cites."},
+  {h:"Level up",p:"Give it a frame: the decision you're making, the options, and what would change your mind. Research then argues, not just summarises."}],
+ try:["Open a new chat","Turn on Research (the button under the message box)","Ask: what are the 3 strongest options for X, with trade-offs and sources?","Open two cited links and check them"],
+ see:[["win","Research · 4 min","chat"],["you","Which open-source CRM should a 20-person agency pick in 2026?"],["out","Searching… 38 sources read"],["say","Short answer: Twenty for a modern UI, SuiteCRM for depth, EspoCRM for low upkeep."],["cite","twenty.com/docs"],["cite","suitecrm.com/pricing"],["cite","G2 reviews, Nov 2026"],["table",[["","Twenty","SuiteCRM","EspoCRM"],["Setup","1 day","1 week","2 days"],["Hosting","cloud/self","self","cloud/self"]]],["ok","Every claim has a link you can check"]],
+ up:[["win","Research","chat"],["you","Decision: pick one CRM by Friday. Budget ₹0. Must import 4,000 contacts from Sheets. What would make you change the pick?"],["say","Pick EspoCRM. Switch to Twenty only if your team lives in Slack: its integration is far better."],["ok","A recommendation, not a summary"]],
+ check:{q:"What makes Research different from a normal chat?",opts:[["It's the same model with a longer answer",0,"It also searches and reads many sources before answering."],["It searches and reads many sources, then cites them",1,"Yes, and the citations let you check its work."],["It only uses your files",0,"That's Projects. Research goes to the web."]]}},
+{id:"od-artifacts",level:2,title:"Artifacts: answers you can use",goal:"Turn an answer into a working tool",link:"https://claude.ai/new",
+ steps:[{h:"See it",p:"Ask for a tracker, a calculator, a one-page site or a quiz, and Claude builds it as an interactive page next to the chat. You can use it, change it and share it."},
+  {h:"Try it",p:"Ask for a small tool you'd actually use this week, like a habit tracker or a budget splitter. Then ask for one change."},
+  {h:"Level up",p:"Iterate like a designer: 'make the buttons bigger', 'add a dark mode', 'save my data between visits'. Each message is a new version."}],
+ try:["Open a new chat","Ask: Build me a [tool] as an interactive page","Use it in the panel on the right","Ask for one change, then Publish to share it"],
+ see:[["win","Expense splitter","browser"],["field","Who paid?","Asha ₹1,200 · Ravi ₹600 · Meera ₹0"],["click","Split it"],["bars",[["Asha gets back",67],["Ravi gets back",8],["Meera owes",100]]],["ok","Meera pays Asha ₹600 and Ravi ₹0"]],
+ up:[["win","Chat","chat"],["you","Make it remember past trips and add a share button"],["say","Done. Version 2 saves trips on this device and adds a 'Copy summary' button."],["ok","Each request makes a new version"]],
+ check:{q:"You want a quiz for your class. What do you ask for?",opts:[["A list of questions in the chat",0,"Fine, but you'd still have to build the quiz yourself."],["An interactive quiz page with scoring",1,"Yes. Claude builds it as an artifact students can use."],["A PDF",0,"A PDF can't score answers."]]}},
+{id:"od-files",level:2,title:"Files: analyse a sheet or a PDF",goal:"Get insight from your own data in minutes",link:"https://claude.ai/new",
+ steps:[{h:"See it",p:"Drop a spreadsheet or PDF in the chat. Claude can run code on it, make charts and pull out what matters, and show you the working."},
+  {h:"Try it",p:"Upload a real file (sales, survey answers, a long report). Ask for the three things you should act on, with a chart."},
+  {h:"Level up",p:"Ask it to check itself: 'show the formula you used' or 'which rows did you drop and why?'. You'll catch mistakes early."}],
+ try:["Open a new chat","Drag in a spreadsheet or PDF","Ask: What are the 3 things I should act on? Show a chart.","Ask: Show me how you calculated that"],
+ see:[["win","survey-results.xlsx","chat"],["out","Reading 1,204 rows… running analysis"],["bars",[["Price too high",46],["Hard to set up",31],["Missing integrations",18]]],["say","Act on setup first: it's the top complaint from customers who stayed, so fixing it lifts retention most."],["ok","A chart and a reason, from your own data"]],
+ up:[["win","Chat","chat"],["you","Which rows did you drop and why?"],["say","I dropped 37 blank responses and 4 test rows (emails ending @test.com)."],["ok","You can audit every step"]],
+ check:{q:"How do you make sure a file analysis is right?",opts:[["Trust it, it's a computer",0,"It can misread a column. Ask it to show its working."],["Ask it to show the formulas and what it dropped",1,"Yes. It shows its working so you can check."],["Upload the file twice",0,"That doesn't check anything."]]}},
+{id:"od-connectors",level:3,title:"Connectors: plug Claude into your apps",goal:"Let Claude read your Drive, Gmail and Calendar",link:"https://claude.ai/settings/connectors",
+ steps:[{h:"See it",p:"A connector (built on MCP, the open standard for this) lets Claude look things up in your apps when you ask, with your permission. Your inbox, files and calendar become context."},
+  {h:"Try it",p:"Open Settings › Connectors and add Google Drive or Gmail. Then ask a question that needs it."},
+  {h:"Level up",p:"Turn off connectors you don't need for a chat. Each one adds tools Claude has to consider, which slows it and uses more of your limit."}],
+ try:["Open Settings › Connectors","Click Browse connectors, pick Google Drive or Gmail","Sign in and allow access","In a new chat ask: What did the client agree to in last week's emails?"],
+ see:[["win","Chat · Gmail, Calendar connected","chat"],["you","Prep me for my 3pm"],["chips",["Calendar: 3pm · Acme renewal","Gmail: 4 threads with Acme","Drive: Acme-contract-2025.pdf"]],["say","3pm is Acme's renewal. They pushed back on price twice (emails 12 and 19 Nov). Contract ends 31 Dec with a 5% uplift clause. Suggest: offer annual billing instead of a discount."],["ok","Three apps, one answer"]],
+ up:[["win","Chat tools","chat"],["chips",["Gmail ✓","Calendar ✓","Drive ✗","Slack ✗","Notion ✗"]],["ok","Only what this chat needs"]],
+ check:{q:"What is MCP?",opts:[["A Claude subscription tier",0,"No, it's a standard, not a plan."],["An open standard that lets AI apps connect to tools and data",1,"Right. Connectors are built on it."],["A file format",0,"It's a way for apps to talk, not a file."]]}},
+{id:"od-chrome",level:3,title:"Claude in Chrome: let it use a website",goal:"Hand off a boring web task",link:"https://chromewebstore.google.com/search/Claude",
+ steps:[{h:"See it",p:"With the Chrome extension, Claude can click, type and read pages in your browser: fill a form, compare prices, tidy a spreadsheet. You watch and can stop it any time."},
+  {h:"Try it",p:"Install Claude in Chrome from the Chrome Web Store, sign in with your Pro account, and give it a small task on a site you trust."},
+  {h:"Level up",p:"Be specific about where to stop: 'fill the form but don't submit'. Keep it away from banking and anything you can't undo."}],
+ try:["Open the Chrome Web Store and find Claude (by Anthropic)","Add to Chrome, then sign in","Open a site you trust","Ask: compare these 3 laptops on price, weight and battery. Don't buy anything."],
+ see:[["win","shop.example.com","browser"],["click","Search: 14-inch laptop"],["out","Reading 3 product pages…"],["table",[["","A","B","C"],["Price","₹62k","₹71k","₹58k"],["Weight","1.3kg","1.1kg","1.6kg"],["Battery","12h","15h","9h"]]],["say","B if you travel, C if you're on a budget."],["ok","It did the clicking, you made the call"]],
+ up:[["win","Task","browser"],["you","Fill the visa form with my details but do NOT press submit"],["warn","Stopping before Submit, as asked"],["ok","Clear stop points keep you in control"]],
+ check:{q:"Which task is safe to hand to Claude in Chrome?",opts:[["Transferring money",0,"Never hand over anything you can't undo."],["Comparing products across three tabs",1,"Yes: read-only, easy to check."],["Accepting terms on your behalf",0,"You should read and accept terms yourself."]]}},
+{id:"od-schedule",level:3,title:"Scheduled tasks: work that runs itself",goal:"Get a morning brief without asking",link:"https://claude.ai/new",
+ steps:[{h:"See it",p:"Pro can run tasks on a schedule: a morning brief from your calendar and inbox, a weekly competitor scan, a Friday summary of what shipped."},
+  {h:"Try it",p:"Ask Claude to set up a weekday 8 AM brief: today's meetings, emails that need a reply, and one thing to prepare."},
+  {h:"Level up",p:"Pair it with connectors. A schedule plus Gmail and Calendar turns Claude into an assistant that's already done the reading."}],
+ try:["Connect Calendar and Gmail first (previous mission)","In a chat ask: Every weekday at 8 AM, send me a brief of today","Say what to include and what to skip","Check tomorrow's result and adjust"],
+ see:[["win","Morning brief · Mon 8:00","chat"],["card","Today","10:00 Design review · 15:00 Acme renewal"],["card","Needs a reply","Ravi: contract redlines (2 days old)"],["card","Prepare","Acme: price objection, offer annual billing"],["ok","Ready before your coffee"]],
+ up:[["win","Weekly · Fri 17:00","chat"],["card","Shipped this week","Offline mode · 3 bug fixes · pricing page"],["ok","Recurring reports, no effort"]],
+ check:{q:"What makes a scheduled brief actually useful?",opts:[["A long list of everything",0,"Long briefs don't get read."],["Connected apps plus clear rules on what to include and skip",1,"Yes. Sources plus a filter."],["Running it every hour",0,"More often isn't better. Match your rhythm."]]}},
+{id:"od-code",level:4,title:"Claude Code: your first project",goal:"Build something real from plain English",link:"https://code.claude.com/docs/en/quickstart",
+ steps:[{h:"See it",p:"Claude Code is Claude working in a terminal on real files. It reads your project, plans, writes code, runs it and fixes errors. Pro includes it: you sign in with the same account."},
+  {h:"Try it",p:"Install it, open a terminal in an empty folder, run claude, sign in with your Pro account and ask for a small website about something you love."},
+  {h:"Level up",p:"Watch out for one trap: if ANTHROPIC_API_KEY is set on your computer, Claude Code uses that key and bills it instead of your Pro plan. Type /status to see which one it's using."}],
+ try:["Install Claude Code (copy the command from the quickstart page)","Make an empty folder and open a terminal there","Run: claude, then sign in with your Pro account","Ask: build a one-page site about my favourite football club","Open the index.html it made"],
+ see:[["win","~/my-site","term"],["cmd","claude"],["out","✻ Welcome to Claude Code · signed in (Pro)"],["you","build a one-page site about Kerala Blasters, with fixtures and a fan quiz"],["out","● Plan: index.html, style.css, quiz.js"],["out","● Write index.html (82 lines)"],["out","● Write quiz.js (40 lines)"],["out","● Run: open index.html"],["ok","A working site in 2 minutes"]],
+ up:[["win","~/my-site","term"],["cmd","/status"],["out","Auth: Claude Pro (subscription)  ✓"],["out","ANTHROPIC_API_KEY: not set"],["ok","Your plan pays, not the API"]],
+ check:{q:"Claude Code bills your API key instead of Pro. Why?",opts:[["Pro doesn't include Claude Code",0,"It does. Pro includes Claude Code."],["ANTHROPIC_API_KEY is set on your computer",1,"Right. Remove it and run /status to check."],["You need to restart your Mac",0,"Restarting won't change which login it uses."]]}},
+{id:"od-github",level:4,title:"GitHub + Claude: from idea to pull request",goal:"Ship a change without touching code",link:"https://claude.ai/code",
+ steps:[{h:"See it",p:"Connect GitHub and Claude Code on the web can work on your repository in the cloud: read it, make a change on a branch and open a pull request for you to review."},
+  {h:"Try it",p:"Open Claude Code on the web, connect GitHub, pick a repository and ask for a small change, like fixing a typo on your site or adding a README."},
+  {h:"Level up",p:"Add a CLAUDE.md file to the repository with your rules (how to run tests, style, what not to touch). Every session reads it first."}],
+ try:["Open claude.ai/code","Connect GitHub and pick a repository","Ask: add a README that explains how to run this","Open the pull request it creates and read the change","Merge it if it looks right"],
+ see:[["win","claude.ai/code · my-site","browser"],["you","Add a dark mode toggle to the header"],["out","● Branch claude/dark-mode"],["out","● Edit style.css (+24) header.html (+6)"],["out","● Open pull request #12"],["card","PR #12 · Add dark mode toggle","2 files changed · ready for review"],["ok","You review, you merge"]],
+ up:[["win","CLAUDE.md","term"],["out","# Rules\n- Run npm test before every PR\n- Never edit /legal\n- Plain English in commit messages"],["ok","Rules it reads every time"]],
+ check:{q:"What does CLAUDE.md do?",opts:[["Stores your password",0,"Never put secrets in a repository."],["Gives Claude your project's rules at the start of every session",1,"Yes. It's standing instructions for the repo."],["Makes the repository private",0,"Privacy is a GitHub setting."]]}},
+{id:"od-skills",level:4,title:"Skills and plugins: teach Claude a method",goal:"Install a skill and watch it change how Claude works",link:"https://github.com/anthropics/skills",
+ steps:[{h:"See it",p:"A skill is a folder with instructions (and sometimes scripts) that Claude loads when a task matches. Plugins bundle skills, commands and connectors. They turn Claude from clever to consistent."},
+  {h:"Try it",p:"In Claude Code, add Anthropic's skills marketplace and install one bundle. Then ask for a task the skill covers."},
+  {h:"Level up",p:"Read a skill's SKILL.md before installing anything from a stranger. Skills can run scripts on your machine with your permissions."}],
+ try:["Open Claude Code in a terminal","Run: /plugin marketplace add anthropics/skills","Run: /plugin install document-skills@anthropic-agent-skills","Ask: make a 5-slide deck about my project"],
+ see:[["win","~/notes","term"],["cmd","/plugin marketplace add anthropics/skills"],["out","✓ Added marketplace anthropic-agent-skills"],["cmd","/plugin install document-skills@anthropic-agent-skills"],["out","✓ Installed: docx, pdf, pptx, xlsx"],["you","Turn notes.md into a 5-slide deck"],["out","● Using skill: pptx"],["ok","deck.pptx written"]],
+ up:[["win","SKILL.md","term"],["out","name: pptx\ndescription: Create and edit PowerPoint files\n…\nscripts/ build.py  ← runs on your machine"],["warn","Read scripts before you install"],["ok","Trust, then install"]],
+ check:{q:"Before installing a skill from an unknown repo you should…",opts:[["Install everything in the repo",0,"More skills means more noise. Pick one."],["Read SKILL.md and its scripts first",1,"Yes. They run with your permissions."],["Give it your API key",0,"A skill never needs your key pasted in."]]}},
+{id:"od-key",level:5,title:"Get an API key (and avoid the trap)",goal:"Make a key safely, for the Prompt Lab or your own apps",link:"https://platform.claude.com/keys/api-keys",
+ steps:[{h:"See it",p:"Pro doesn't include API use. A key comes from the Claude Console, a separate account with pay-as-you-go billing. You only need one to build apps or to run live tests here."},
+  {h:"Try it",p:"Follow the animated walkthrough: sign in to the Console, create a key, copy it once, add a few dollars of credit."},
+  {h:"Level up",p:"Never put the key in ANTHROPIC_API_KEY on the computer where you use Claude Code with Pro: Code will bill the key. Set an expiry date and a spend limit."}],
+ try:["Open platform.claude.com and sign in","Go to API keys › Create key","Name it 'Clicked', link it to you, set an expiry","Copy it (it's shown once)","Add credit under Billing, then paste the key in Your key"],
+ see:"keywalk",
+ up:[["win","~ terminal","term"],["cmd","echo $ANTHROPIC_API_KEY"],["out","sk-ant-…  ← set!"],["warn","Claude Code will bill this key, not Pro"],["cmd","unset ANTHROPIC_API_KEY"],["ok","Back on your Pro plan"]],
+ check:{q:"Does Claude Pro include API credits?",opts:[["Yes, $20 of credit a month",0,"No. API use is billed separately in the Console."],["No, API use is billed separately in the Claude Console",1,"Right. A key is optional and pay-as-you-go."],["Only for Claude Code",0,"Claude Code uses your Pro login, not API credit."]]}},
+{id:"od-lab",level:5,title:"Prompt Lab: see the difference live",goal:"Prove to yourself what a better prompt does",link:"https://claude.ai/new",
+ steps:[{h:"See it",p:"The Lab checks your prompt for the six missing pieces, helps you fill them in, then runs both versions side by side."},
+  {h:"Try it",p:"Open the Prompt Lab, paste a prompt you used this week, answer the questions it asks and run both."},
+  {h:"Level up",p:"Save the upgraded prompt as a style or a Project instruction. A good prompt written once pays off every day."}],
+ try:["Open Prompt Lab (top menu)","Paste a prompt you used this week","Answer the questions for each missing piece","Run both and compare"],
+ see:[["win","Prompt Lab","chat"],["you","write a blog post"],["chips",["✗ role","✗ audience","✗ format","✗ finish line"]],["you","You are a senior editor. It's for first-time founders. Format: 5 tips, 150 words. Done when each tip has an example."],["ok","Run both to see the gap"]],
+ up:[["win","Settings › Styles","chat"],["card","New style: Founder blog","Senior editor voice, 5 tips, one example each"],["ok","Write once, use forever"]],
+ check:{q:"What should you do with a prompt that works well?",opts:[["Retype it from memory next time",0,"You'll lose the details that made it work."],["Save it as a style or Project instruction",1,"Yes. Reuse beats rewriting."],["Share your API key with it",0,"Prompts never need your key."]]}}
+];
+
+const OD_KEY_STEPS=[
+ {title:"Sign in to the Claude Console",text:"It's a separate account from claude.ai, at platform.claude.com. Use the same email if you like.",url:"https://platform.claude.com/"},
+ {title:"Open API keys",text:"In the Console, open API keys.",url:"https://platform.claude.com/keys/api-keys"},
+ {title:"Click Create key",text:"If it offers other ways to connect first, pick Continue with an API key."},
+ {title:"Name it and choose settings",text:"Name: Clicked. Expires: pick a date. Linked account: you. Scope: your default workspace."},
+ {title:"Copy it now",text:"The full key is shown once. Copy it straight into Clicked. If you lose it, delete it and make a new one."},
+ {title:"Add a little credit",text:"API use is pay-as-you-go. A few dollars lasts a long time here: each Lab run costs a fraction of a cent. Set a monthly spend limit while you're there."},
+ {title:"Avoid the Claude Code trap",text:"Don't save this key as ANTHROPIC_API_KEY on the computer where you use Claude Code with Pro, or Code bills the key. Check with /status."}];
+const OD_KEY_SCENE=[["win","platform.claude.com","console"],["click","Sign in"],["click","API keys"],["click","Create key"],["click","Continue with an API key"],["field","Name","Clicked"],["field","Expires","90 days"],["field","Linked account","You"],["click","Create"],["field","Your key","sk-ant-api03-••••••••••••••••••••wxyz"],["warn","Shown once: copy it now"],["click","Billing › Add credit"],["ok","Paste it into Clicked › Your key"]];
+
+const OD_TABS={connectors:"Connectors",repos:"Repos",skills:"Skills & plugins"};
+const OD_FOR={all:"Everyone",pm:"PMs",student:"Students",builder:"Builders",creator:"Creators"};
+const mp=s=>"https://claude.com/marketplace/connectors/"+s,gh=r=>"https://github.com/"+r;
+// repos live in od-repos.json (shared with the weekly refresh in updater/repos.mjs); each has a demo scene from its README
+function odRepoItem(x){return {id:"r-"+x.r.split("/")[1].toLowerCase(),tab:"repos",repo:x.r,name:x.n,publisher:x.p,unlocks:x.u,for:x.f,where:x.k==="cmd"&&x.v.startsWith("claude")||x.v.startsWith("/")?["Claude Code"]:["GitHub"],url:gh(x.r),install:{kind:x.k,value:x.v},demo:x.ask?{q:x.q,ask:x.ask,show:x.show}:null,stars:x.stars,pushed:x.pushed,
+ safety:x.k==="cmd"&&/npx|uvx|pip|npm|brew|uv tool/.test(x.v)?"Runs a program on your computer. Check the publisher and README before adding it.":"Public and free. Read the README and licence before reusing code."}}
+const OD_TOOLKIT=[
+ ...[["google-drive","Google Drive","Google","Search, read and summarise your Drive files in any chat",["all"]],
+  ["gmail","Gmail","Google","Draft replies, summarise threads and find that one email",["all"]],
+  ["google-calendar","Google Calendar","Google","Prep for meetings and find free time across your week",["all"]],
+  ["notion","Notion","Notion","Search and update your Notion pages and databases",["pm","student"]],
+  ["slack","Slack","Slack","Catch up on channels and draft messages in your team's tone",["pm"]],
+  ["canva","Canva","Canva","Create and fill Canva designs from a chat",["creator","student"]],
+  ["figma","Figma","Figma","Turn designs into specs, diagrams and better code",["builder","pm"]],
+  ["microsoft-365","Microsoft 365","Anthropic","Outlook, OneDrive, SharePoint and Teams in your chats",["all"]],
+  ["atlassian","Atlassian","Atlassian","Search and update Jira tickets and Confluence pages",["pm","builder"]],
+  ["linear","Linear","Linear","Create and triage issues without leaving the chat",["pm","builder"]],
+  ["zapier","Zapier","Zapier","Trigger actions in 10,000+ apps from Claude",["all"]],
+  ["supabase","Supabase","Supabase","Manage a database, sign-ins and storage for your app",["builder"]],
+  ["vercel","Vercel","Vercel","Check deployments and debug your live site",["builder"]],
+  ["pubmed","PubMed","Anthropic","Search biomedical research papers with citations",["student"]]]
+ .map(([s,name,pub,unlocks,f])=>({id:"c-"+s,tab:"connectors",name,publisher:pub,unlocks,for:f,where:["Claude app","Claude Code"],url:mp(s),install:{kind:"link",value:mp(s)},safety:"Asks for your permission and only sees what your account can see. Turn it off in chats that don't need it."})),
+ ...OD_REPOS.map(odRepoItem),
+ ...[["anthropics/skills","Anthropic skills: documents","Anthropic","Word, PDF, PowerPoint and Excel skills behind Claude's file features",["all"],"/plugin marketplace add anthropics/skills"],
+  ["anthropics/skills#frontend-design","Frontend design skill","Anthropic","Makes Claude's web pages look designed, not generic",["builder","creator"],"/plugin install example-skills@anthropic-agent-skills"],
+  ["anthropics/skills#skill-creator","Skill creator","Anthropic","Helps you write your own skill from a workflow you repeat",["all"],"/plugin install example-skills@anthropic-agent-skills"],
+  ["anthropics/claude-plugins-official","Official plugin marketplace","Anthropic","Anthropic's own plugins, browsable from /plugin",["builder"],"/plugin install plugin-name@claude-plugins-official"],
+  ["obra/superpowers","Superpowers","Jesse Vincent","A full method: brainstorm, plan, test-first, review. Changes how Claude works everywhere",["builder"],"/plugin install superpowers@claude-plugins-official"],
+  ["OthmanAdi/planning-with-files","Planning with files","Community","Keeps a long task's plan in files so it survives restarts",["builder","student"],"npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g"],
+  ["wshobson/agents","wshobson agents","Community","93 plugins for languages, testing, infra and security: install one, not all",["builder"],"/plugin marketplace add wshobson/agents"],
+  ["alirezarezvani/claude-skills","Claude skills collection","Community","Skills for product, marketing, finance and engineering",["pm","creator"],"/plugin marketplace add alirezarezvani/claude-skills"],
+  ["VoltAgent/awesome-claude-code-subagents","Subagent collection","VoltAgent","160+ specialist helpers you can call from Claude Code",["builder"],"claude plugin marketplace add VoltAgent/awesome-claude-code-subagents"],
+  ["anthropics/claude-code-security-review","Security review","Anthropic","Has Claude review each pull request for security problems",["builder"],"/security-review"],
+  ["anthropics/claude-plugins-official#commit-commands","Commit commands","Anthropic","Plain-English commits and PRs with one command",["builder"],"/plugin install commit-commands@claude-plugins-official"],
+  ["anthropics/claude-plugins-official#feature-dev","Feature development","Anthropic","A guided explore, plan, build, review loop for new features",["builder","pm"],"/plugin install feature-dev@claude-plugins-official"]]
+ .map(([r,name,pub,unlocks,f,v])=>({id:"s-"+r.replace(/[^a-z0-9]+/gi,"-").toLowerCase(),tab:"skills",name,publisher:pub,unlocks,for:f,where:["Claude Code"],url:gh(r.split("#")[0]),install:{kind:"cmd",value:v},safety:"Skills follow their instructions with your permissions. Read SKILL.md and any scripts first."}))
+];
+
+const OD_LAB=[
+ {id:"blog",prompt:"write a blog post about remote work",answers:{role:"a senior editor at a business magazine",audience:"managers of teams under 20 people",format:"5 tips, under 200 words",done:"each tip has one concrete example"},
+  outA:"Remote work has transformed the modern workplace. In this post, we'll explore the benefits and challenges of remote work, from flexibility and work-life balance to communication hurdles and isolation. Whether you're a remote work veteran or new to the concept, these insights will help you navigate…",
+  outB:"1. Write decisions down. Example: end every call with a 3-line summary in Slack.\n2. Overlap 3 hours, not 8. Example: 11 AM to 2 PM is meeting time; the rest is focus time.\n3. Default to video off for status updates. Example: a 2-minute Loom beats a 30-minute call.\n4. Make wins visible. Example: Friday 'shipped' thread.\n5. Meet in person twice a year, with no agenda but each other."},
+ {id:"email",prompt:"email my landlord about the broken heater",answers:{context:"heater broke 5 days ago, I reported it by phone on day 1, it's 9°C at night",format:"short email, under 120 words",done:"it asks for a repair date by Friday and mentions the earlier call"},
+  outA:"Dear Landlord,\n\nI hope this email finds you well. I am writing to inform you that the heater in my apartment is not working. I would appreciate it if you could look into this matter at your earliest convenience.\n\nThank you for your attention to this matter.",
+  outB:"Subject: Heater still broken (reported 9 Dec)\n\nHi Mr. Rao,\n\nThe heater stopped working 5 days ago. I called you about it on 9 December. Nights are now down to 9°C.\n\nCould you confirm a repair date by Friday? I'm home after 6 PM on weekdays, or any time Saturday.\n\nThanks,\nAsha (Flat 4B)"},
+ {id:"study",prompt:"explain photosynthesis",answers:{role:"a patient biology tutor",audience:"a 15-year-old who finds biology boring",example:"compare it to a kitchen",format:"one analogy, then 3 key steps, then 1 quiz question",done:"no word longer than 4 syllables except 'photosynthesis'"},
+  outA:"Photosynthesis is the process by which green plants and some other organisms use sunlight to synthesize foods from carbon dioxide and water. Photosynthesis in plants generally involves the green pigment chlorophyll and generates oxygen as a byproduct…",
+  outB:"Think of a leaf as a tiny kitchen powered by the sun.\n1. Ingredients come in: water from the roots, carbon dioxide from the air.\n2. The sun is the stove: green stuff in the leaf catches the light.\n3. Out comes the meal (sugar the plant eats) and a leftover we love: oxygen.\nQuiz: if you put a plant in a dark cupboard for a week, which ingredient is missing?"},
+ {id:"pm",prompt:"write a PRD for a referral feature",answers:{role:"a senior product manager",context:"grocery delivery app, 200k monthly users, referral today is a buried share link",audience:"engineers and the design lead",format:"problem, goal metric, 3 user stories, out of scope",done:"the goal metric has a number and a date"},
+  outA:"Product Requirements Document: Referral Feature\n\n1. Introduction\nThe referral feature will allow users to refer friends to the app. This document outlines the requirements for the referral feature, including user stories, functional requirements, non-functional requirements…",
+  outB:"Problem: 3% of users ever find the share link; referrals bring 1% of new users.\nGoal: referrals bring 8% of new users by 31 March.\nStories:\n• As a shopper, I see 'Give ₹100, get ₹100' after a 5-star delivery.\n• As a friend, the code applies itself when I open the link.\n• As support, I can see who referred whom.\nOut of scope: tiers, leaderboards, cash payouts."},
+ {id:"code",prompt:"make a website for my bakery",answers:{context:"small bakery in Pune, known for sourdough, open 7 AM to 7 PM, closed Mondays",audience:"locals deciding whether to stop by today",format:"one page: today's bakes, hours, map link, WhatsApp order button",done:"it loads fast on a phone and the hours are visible without scrolling"},
+  outA:"Here's a basic HTML template for a bakery website:\n<html><head><title>My Bakery</title></head><body><h1>Welcome to My Bakery</h1><p>We sell delicious baked goods.</p>…",
+  outB:"Built: one phone-first page.\n• Top: 'Open today until 7 PM' (turns into 'Closed today' on Mondays)\n• Today's bakes: sourdough, cardamom buns, focaccia, with 'sold out' toggles you can tap\n• Big green 'Order on WhatsApp' button\n• Map link and address\nPage weight: 38 KB, no images until you scroll."},
+ {id:"plan",prompt:"help me plan a trip to Japan",answers:{context:"8 days in April, first time, love food, hate rushing",format:"day-by-day, max 2 things per day, with one food to try each day",done:"no more than 2 city changes and a rest afternoon every 3 days"},
+  outA:"Japan is a fascinating destination with a rich culture and history! Here are some places you might want to visit: Tokyo, Kyoto, Osaka, Hiroshima, Nara, Hakone, Nikko… Make sure to get a JR Pass and try sushi, ramen and tempura!",
+  outB:"Days 1–4 Tokyo: Day 1 Asakusa + Sumida walk (try: monjayaki). Day 2 Tsukiji outer market + teamLab (tamagoyaki). Day 3 rest afternoon, Shimokitazawa evening (curry). Day 4 day trip to Kamakura (shirasu-don).\nDays 5–8 Kyoto: Day 5 travel, Gion at dusk (yudofu). Day 6 Fushimi Inari early + Nishiki (yuba). Day 7 rest afternoon, Philosopher's Path (matcha soft serve). Day 8 Nara deer park (kakinoha-zushi).\nOne city change."}
+];
+/* ---------- Overdrive scenes: a tiny player that acts out a script of ops (see overdrive-data.js) ---------- */
+const odSleep=ms=>new Promise(r=>setTimeout(r,ms));
+// plays ops into el; returns {stop}. Under reduced motion everything appears at once.
+function odPlay(el,ops,title){let live=true;const fast=reduce;
+ const run=async()=>{el.innerHTML="";let body=el;
+  const add=(cls,html)=>{const d=document.createElement("div");d.className="od-l "+cls;if(html!==undefined)d.innerHTML=html;body.appendChild(d);body.scrollTop=body.scrollHeight;return d};
+  const type=async(d,text)=>{if(fast){d.textContent=text;return}const step=Math.max(1,Math.round(text.length/60));for(let i=0;i<=text.length&&live;i+=step){d.textContent=text.slice(0,i);await odSleep(16)}d.textContent=text};
+  for(const op of ops){if(!live)return;const [k,a,b]=op;
+   if(k==="win"){el.innerHTML=`<div class="od-win ${b||"chat"}"><div class="od-wbar"><i></i><i></i><i></i><span>${esc(a)}</span></div><div class="od-wbody"></div></div>`;body=el.querySelector(".od-wbody");continue}
+   if(k==="you"){await type(add("od-you"),a)}
+   else if(k==="say"){await type(add("od-say"),a)}
+   else if(k==="cmd"){await type(add("od-cmd"),a)}
+   else if(k==="out")add("od-out",esc(a));
+   else if(k==="ok")add("od-ok",esc(a));
+   else if(k==="warn")add("od-warn",esc(a));
+   else if(k==="cite")add("od-cite",esc(a));
+   else if(k==="chips")add("od-chips",a.map((c,i)=>`<span class="od-chip" style="--i:${i}">${esc(c)}</span>`).join(""));
+   else if(k==="card")add("od-card",`<b>${esc(a)}</b><span>${esc(b)}</span>`);
+   else if(k==="click")add("od-click",esc(a));
+   else if(k==="field")add("od-field",`<small>${esc(a)}</small><span>${esc(b)}</span>`);
+   else if(k==="table")add("",`<table class="od-table">${a.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`);
+   else if(k==="bars")add("od-bars",a.map(([l,p],i)=>`<div><span>${esc(l)}</span><i style="width:${p}%;animation-delay:${i*120}ms"></i></div>`).join(""));
+   if(!fast)await odSleep(k==="win"?150:k==="click"?650:420)}
+  if(live){const r=document.createElement("button");r.type="button";r.className="od-replay";r.textContent="↻ replay";r.addEventListener("click",()=>{live=true;run()});(el.querySelector(".od-win")||el).appendChild(r)}};
+ run();return {stop(){live=false}}}
+
+// one template per toolkit tab, filled from the item
+function odToolScene(t){
+ if(t.demo)return [...(t.install.kind==="cmd"?[["win",t.where[0]==="Claude Code"?"Claude Code":"~ terminal","term"],["cmd",t.install.value],["out","✓ "+t.name+" ready"]]:[["win","github.com/"+t.repo,"browser"],["click","Open "+t.name]]),
+  ["cite","README: “"+t.demo.q+"”"],["you",t.demo.ask],...t.demo.show];
+ if(t.fresh)return [["win","github.com/"+t.repo,"browser"],["cite","From GitHub: “"+t.unlocks+"”"],["out",(Number.isFinite(t.stars)?"★ "+t.stars+" stars":"")+(t.pushed?" · updated "+t.pushed:"")],["click","Read the README"],["warn","New find: not reviewed yet"]];
+ if(t.tab==="connectors")return [["win","Chat · "+t.name+" connected","chat"],["chips",[t.name+" ✓"]],["you","What's new in my "+t.name+" this week that I should act on?"],["out","Looking in "+t.name+"…"],["say",t.unlocks+". Here are the 3 things that need you."],["ok","Your own data, in the chat"]];
+ if(t.install.kind==="cmd")return [["win",t.tab==="skills"?"Claude Code":"~ terminal","term"],["cmd",t.install.value],["out","✓ "+t.name+" ready"],["you","Use "+t.name+" on my project"],["out","● "+t.unlocks],["ok","Installed in one line"]];
+ return [["win","github.com","browser"],["click","Open "+t.name],["out",t.unlocks],["click","Star · Read the README"],["ok","Free and public"]]}
+/* ---------- Clicked Overdrive: the Claude power-user track (view "od", dark mode) ---------- */
+S.od=Object.assign({on:false,last:"start",done:{},spend:0},S.od||{});S.hints.od=1;
+HINTS.od=["",""];
+TOURS.od=[[".od-box.hot","Your next mission","Start here. Each mission shows you the result first, then you do it for real."],["#odView .od-box[href='#od-toolkit']","The toolkit","Connectors, 40+ repos and skills, each with a live demo and the one line that installs it."],["#odView .od-box[href='#od-lab']","Prompt Lab","Paste a prompt you'd normally write and see what it's missing."],["#odNav","Move around","Missions, toolkit, Lab and your key are always up here."],[".odtog","Switch back any time","This toggle (or ⌘O in the Mac app) folds you back to the rest of Clicked. Your place is kept on both sides."]];
+TOURS["od-missions"]=[[".od-lvl","Five levels","From better answers to building your own tools. Go in order, or jump to what you need."],["#odView .od-grid .od-box","A mission","About ten minutes each. Done ones turn green and count toward your weekly goal."]];
+TOURS["od-m"]=[[".od-tabs","Three steps","See it, Try it, Level up. Each step has its own animation on the right."],["#odStage","Watch it play","This is what a good result looks like. Press replay to see it again."],["#odNextS","Then try it","Step 2 opens the real app with a coach card beside it. Step 3 ends with a quick check."]];
+TOURS["od-toolkit"]=[[".od-tabs","Three kinds","Connectors plug Claude into your apps. Repos and skills teach it new tricks."],["#odQ","Search or filter","Type what you use (drive, github, slides) or pick who you are."],[".od-tool","Open any card","See a demo built from its README, what it unlocks, and copy the one line that installs it. Repos refresh every Monday."]];
+TOURS["od-lab"]=[[".od-lab .od-row","Start from an example","Each one is a common prompt with something missing."],["#odP","Or paste your own","Whatever you'd normally type into Claude."],["#odAudit","Check it","The Lab finds the missing pieces, asks one question for each, then builds the better prompt. Run both to compare."]];
+TOURS["od-key"]=[[".od-steps","Seven steps","Exactly what you'll click in the Claude Console, in order. Each step can open the real page."],["#odKeyStage","Watch it first","The animation walks the same steps, so nothing on the real page surprises you."],["#odKeyBox","Optional","You only need a key for live Prompt Lab runs. Everything else works without one."]];
+const odIn=(el,d=0)=>{if(reduce||!el)return;el.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:280,delay:d,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"})};
+const odVT=fn=>reduce||!document.startViewTransition?fn():document.startViewTransition(fn);
+const OD_M=Object.fromEntries(OD_MISSIONS.map(m=>[m.id,m]));
+const odSlug=id=>id.replace(/^od-/,"");
+let odScene=null,odKey={hasKey:false},odSessionSpend=0,odSpendOk=false;
+const odStop=()=>{if(odScene){odScene.stop();odScene=null}};
+const odIsDesk=!!(FOLD&&FOLD.key);
+
+/* header: mode toggle and the Overdrive nav */
+$(".bar .wrap nav").insertAdjacentHTML("afterend",`<nav aria-label="Overdrive" id="odNav"><a href="#od">Home</a><a href="#od-missions">Missions</a><a href="#od-toolkit">Toolkit</a><a href="#od-lab">Prompt Lab</a><a href="#od-key">Your key</a></nav>`);
+$("#streakPill").insertAdjacentHTML("beforebegin",`<div class="odtog" role="group" aria-label="Mode"><button type="button" data-m="0">Clicked</button><button type="button" data-m="1"><span class="gt">&gt;_</span> Overdrive</button></div>`);
+$$(".odtog button").forEach(b=>b.addEventListener("click",()=>odSetMode(b.dataset.m==="1")));
+function odSyncToggle(){const on=curView()==="od";$$(".odtog button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.m==="1")===on)))}
+
+/* the fold: three panels close over the page, the mode swaps underneath, then they open again */
+let odFold=null,odWant=null;
+function odSetMode(on){odWant=on;
+ const target=()=>odWant?(S.od.sub?"od-"+S.od.sub:"od"):(S.od.last||"start");
+ if(odFold){odFold.cancel();odFold=null;document.querySelector(".od-fold")?.remove()}
+ if(on===(curView()==="od"))return odSyncToggle();
+ const ov=document.createElement("div");ov.className="od-fold"+(on?"":" light");ov.innerHTML="<i></i><i></i><i></i>";document.body.appendChild(ov);
+ let f=null;const panes=[...ov.children],done=()=>{ov.remove();if(odFold===f)odFold=null};
+ if(reduce){go(target());const a=ov.animate([{opacity:1},{opacity:0}],{duration:150});f={cancel(){a.cancel()}};odFold=f;a.onfinish=done;return}
+ const ease="cubic-bezier(.65,0,.35,1)",T=300;
+ const closeA=panes.map((p,i)=>p.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:T,delay:i*40,easing:ease,fill:"both"}));
+ let openA=[];f={cancel(){closeA.concat(openA).forEach(a=>a.cancel())}};odFold=f;
+ Promise.all(closeA.map(a=>a.finished)).then(()=>{if(odFold!==f)return;go(target());
+  openA=panes.map((p,i)=>{p.style.transformOrigin=i===1?"left center":"right center";return p.animate([{transform:"scaleX(1)"},{transform:"scaleX(0)"}],{duration:T,delay:(2-i)*40,easing:ease,fill:"both"})});
+  return Promise.all(openA.map(a=>a.finished))}).then(()=>{if(odFold===f)done()}).catch(()=>{})}
+addEventListener("hashchange",()=>{const v=curView();if(v!=="od"){S.od.last=location.hash.slice(1)||"start";S.od.on=false}else S.od.on=true;save();odSyncToggle()});
+
+/* routing inside the view: #od, #od-missions, #od-m-<slug>, #od-toolkit, #od-lab, #od-key */
+function odRoute(sub){odStop();odCoachHide();sub=sub||"";
+ if(sub.startsWith("m-")&&!OD_M["od-"+sub.slice(2)])return go("od-missions");
+ if(sub&&!sub.startsWith("m-")&&!["missions","toolkit","lab","key"].includes(sub))return go("od");
+ S.od.sub=sub;S.od.on=true;save();odSyncToggle();
+ const sec=sub.startsWith("m-")?"missions":sub;
+ $$("#odNav a").forEach(a=>a.getAttribute("href")===(sec?"#od-"+sec:"#od")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ const root=$("#odView");
+ if(sub==="")odHome(root);else if(sub==="missions")odMissions(root);else if(sub==="toolkit")odToolkit(root);else if(sub==="lab")odLab(root);else if(sub==="key")odKeyView(root);else odMission(root,"od-"+sub.slice(2));
+ root.insertAdjacentHTML("beforeend",odStatus());odIn(root);
+ if(!reduce)$$(".od-grid>*",root).forEach((e,i)=>{e.style.setProperty("--i",i);e.parentElement.classList.add("stagger")})}
+const odDoneN=()=>OD_MISSIONS.filter(m=>S.od.done[m.id]).length;
+const odNext=()=>OD_MISSIONS.find(m=>!S.od.done[m.id]);
+function odStatus(){return `<div class="od-status" aria-label="Status"><span>mode <b>overdrive</b></span><span>missions <b>${odDoneN()}/${OD_MISSIONS.length}</b></span><span>key <b class="${odKey.hasKey?"on":""}">${odKey.hasKey?"•••• "+esc(odKey.last4||""):window.claude?"claude.ai login":"none (optional)"}</b></span><span>model <b>${OD_PRICE.model}</b></span></div>
+ <p class="od-note">Independent guide. Not made by or affiliated with Anthropic.</p>`}
+
+/* home */
+function odHome(root){const nx=odNext(),n=odDoneN();
+ root.innerHTML=`<span class="od-k">foldwise overdrive</span><h1>Get 10x more out of your Claude plan<span class="od-cursor"></span></h1>
+ <p class="od-lead">You're paying for Claude. Most people use a tenth of it. 14 short missions take you from average answers to research, connected apps, Claude Code and your own tools, and every mission shows you the result first.</p>
+ <div class="od-meter" aria-label="${n} of ${OD_MISSIONS.length} missions done"><i style="width:${Math.max(2,n/OD_MISSIONS.length*100)}%"></i></div>
+ <div class="od-grid">
+  ${nx?`<a class="od-box hot" href="#od-m-${odSlug(nx.id)}"><span class="od-k">${n?"next mission":"start here"}</span><h3>${esc(nx.title)}</h3><p>${esc(nx.goal)}</p><span class="go">run mission →</span></a>`:`<a class="od-box hot" href="#od-lab"><span class="od-k">all missions done</span><h3>You're in overdrive</h3><p>Keep sharpening prompts in the Lab.</p><span class="go">open lab →</span></a>`}
+  <a class="od-box" href="#od-toolkit"><span class="od-k">toolkit</span><h3>${OD_TOOLKIT.length} connectors, repos and skills</h3><p>What each one unlocks, who it's for, and the one line that installs it.</p><span class="go">browse →</span></a>
+  <a class="od-box" href="#od-lab"><span class="od-k">prompt lab</span><h3>Fix a prompt, see the difference</h3><p>Find the six missing pieces in your prompt and run both versions side by side.</p><span class="go">open lab →</span></a>
+  <a class="od-box" href="#od-key"><span class="od-k">your key</span><h3>${odKey.hasKey?"Key connected":"Get an API key (optional)"}</h3><p>${odKey.hasKey?"Prompt Lab runs live with your key.":"A step-by-step animation of the Claude Console, plus the one trap to avoid."}</p><span class="go">${odKey.hasKey?"manage →":"show me →"}</span></a>
+ </div>
+ <h2 style="margin-top:34px">Five levels</h2><div class="od-grid">${OD_LEVELS.slice(1).map((l,i)=>{const ms=OD_MISSIONS.filter(m=>m.level===i+1),d=ms.filter(m=>S.od.done[m.id]).length;return `<a class="od-box${d===ms.length?" done":""}" href="#od-missions"><span class="od-k">level ${i+1}</span><h3>${esc(l)}</h3><p>${ms.map(m=>esc(m.title)).join(" · ")}</p><span class="go">${d}/${ms.length} done</span></a>`}).join("")}</div>`}
+
+/* missions list */
+function odMissions(root){root.innerHTML=`<span class="od-k">missions</span><h1>14 missions, 5 levels</h1><p class="od-lead">Each one shows you the result, sends you to do it for real with a coach beside you, then gives you the pro move.</p>`+
+ OD_LEVELS.slice(1).map((l,i)=>`<div class="od-lvl"><b>L${i+1}</b><h2>${esc(l)}</h2></div><div class="od-grid">${OD_MISSIONS.filter(m=>m.level===i+1).map(m=>`<a class="od-box${S.od.done[m.id]?" done":""}" href="#od-m-${odSlug(m.id)}"><h3>${esc(m.title)}</h3><p>${esc(m.goal)}</p><span class="go">${S.od.done[m.id]?"done · replay →":"start →"}</span></a>`).join("")}</div>`).join("")}
+
+/* one mission: See it / Try it / Level up, then a check */
+const odHost=u=>u.replace(/^https:\/\//,"").split("/")[0];
+function odMission(root,id){const m=OD_M[id],i=OD_MISSIONS.indexOf(m),nx=OD_MISSIONS[i+1];
+ root.innerHTML=`<a class="od-k" href="#od-missions" style="text-decoration:none">missions / level ${m.level}</a><h1 style="font-size:clamp(30px,4vw,44px)">${esc(m.title)}</h1><p class="od-lead">${esc(m.goal)}</p>
+ <div class="od-mission"><div><div class="od-tabs" role="tablist">${m.steps.map((s,k)=>`<button class="od-tab" role="tab" type="button" data-s="${k}" aria-selected="false"><span class="n">${k+1}</span>${esc(s.h)}</button>`).join("")}</div>
+  <div class="od-steptext" id="odStep"></div>
+  <div class="od-check" id="odCheck"></div></div>
+  <div class="od-stage" id="odStage" aria-live="polite"></div></div>
+  ${nx?`<div class="od-row" style="margin-top:28px"><a class="od-btn" href="#od-m-${odSlug(nx.id)}">Next: ${esc(nx.title)} →</a></div>`:""}`;
+ const show=k=>{odStop();$$(".od-tab",root).forEach(t=>t.setAttribute("aria-selected",String(+t.dataset.s===k)));const s=m.steps[k];
+  let html=`<h3>${esc(s.h)}</h3><p>${esc(s.p)}</p>`;
+  if(k===1)html+=`<ol class="od-try">${m.try.map((t,j)=>`<li style="--i:${j}">${esc(t)}</li>`).join("")}</ol><div class="od-row"><button class="od-btn hot" type="button" id="odGo">Open ${esc(odHost(m.link))} ↗</button><span class="od-note" style="margin:0">A coach card walks you through it.</span></div>`;
+  html+=`<div class="od-row">${k<2?`<button class="od-btn" type="button" id="odNextS">Next: ${esc(m.steps[k+1].h)} →</button>`:""}</div>`;
+  $("#odStep").innerHTML=html;odIn($("#odStep"));odIn($("#odStage"),60);
+  const ops=k===2?m.up:k===1?[["win","Your turn","term"],...m.try.map((t,j)=>["out",(j+1)+". "+t]),["ok","Open it and follow the coach"]]:(m.see==="keywalk"?OD_KEY_SCENE:m.see);
+  odScene=odPlay($("#odStage"),ops);
+  $("#odNextS")?.addEventListener("click",()=>show(k+1));
+  $("#odGo")?.addEventListener("click",()=>{odOpen(m.link);odCoach(m)});
+  if(k===2)odCheckRender(m)};
+ $$(".od-tab",root).forEach(t=>t.addEventListener("click",()=>show(+t.dataset.s)));show(0)}
+function odCheckRender(m){const c=$("#odCheck");if(!m.check){c.innerHTML="";return}
+ c.innerHTML=`<h3>${esc(m.check.q)}</h3>${m.check.opts.map(([t],j)=>`<button class="od-opt" type="button" data-j="${j}">${esc(t)}</button>`).join("")}`;
+ $$(".od-opt",c).forEach(b=>b.addEventListener("click",()=>{const [t,ok,why]=m.check.opts[+b.dataset.j];b.classList.remove("right","wrong");void b.offsetWidth;b.classList.add(ok?"right":"wrong");
+  if(!b.querySelector("small"))b.insertAdjacentHTML("beforeend",`<small>${esc(why)}</small>`);if(ok)odComplete(m.id)}))}
+function odComplete(id){if(S.od.done[id])return;S.od.done[id]=today();S.doneAt[id]=today();markLearnDay();save();renderStreak();
+ const n=odDoneN(),nx=odNext();toast(n===OD_MISSIONS.length?"<b>All 14 missions done.</b> You're in overdrive.":`<b>Mission done.</b> ${n} of ${OD_MISSIONS.length}.${nx?` <a href="#od-m-${odSlug(nx.id)}">Next mission</a>`:""}`)}
+
+/* links out and the coach */
+function odOpen(url){if(!/^https:\/\//.test(url))return;if(FOLD)FOLD.open(url);else window.open(url,"_blank","noopener")}
+let odCo=null;
+function odCoach(m){odCo={m,i:0};odCoachDraw()}
+function odCoachDraw(){if(!odCo)return;const {m,i}=odCo,step={title:m.title,text:m.try[i],i,n:m.try.length};
+ if(FOLD&&FOLD.coach){FOLD.coach.show(step);return}
+ let el=$("#odCoachP");if(!el){document.body.insertAdjacentHTML("beforeend",`<div class="od-coachp" id="odCoachP" role="dialog" aria-label="Coach"></div>`);el=$("#odCoachP")}
+ el.innerHTML=`<button class="x" type="button" aria-label="Close coach" data-a="close">✕</button><span class="k">&gt; coach · ${esc(m.title)}</span><p>${esc(step.text)}</p><div class="row"><button type="button" data-a="back" ${i?"":"disabled"}>Back</button>${i<step.n-1?`<button class="hot" type="button" data-a="next">Next</button>`:`<button class="hot" type="button" data-a="done">Done, check me</button>`}<span>${i+1}/${step.n}</span></div>`;
+ $$("[data-a]",el).forEach(b=>b.addEventListener("click",()=>odCoachAct(b.dataset.a)))}
+function odCoachAct(a){if(!odCo)return;const n=odCo.m.try.length;
+ if(a==="next")odCo.i=Math.min(n-1,odCo.i+1);else if(a==="back")odCo.i=Math.max(0,odCo.i-1);
+ else{const m=odCo.m;odCoachHide();if(a==="done"){if(FOLD)FOLD.focus();go("od-m-"+odSlug(m.id));setTimeout(()=>{$$(".od-tab")[2]?.click();$("#odCheck")?.scrollIntoView({block:"center"})},50)}return}
+ odCoachDraw()}
+function odCoachHide(){$("#odCoachP")?.remove();if(FOLD&&FOLD.coach)FOLD.coach.hide();odCo=null}
+if(FOLD)FOLD.onCommand(c=>{if(c==="od:toggle")odSetMode(curView()!=="od");else if(c.startsWith("coach:"))odCoachAct(c.slice(6))});
+
+/* weekly repo refresh: the feed brings stars, last push, dead repos and new finds (written by updater/repos.mjs) */
+function odApplyRepos(feed){const rp=feed&&feed.repos;if(!rp||typeof rp!=="object")return;
+ const st=rp.stats&&typeof rp.stats==="object"?rp.stats:{};
+ for(let i=OD_TOOLKIT.length-1;i>=0;i--){const t=OD_TOOLKIT[i],s=t.tab==="repos"&&st[t.repo];if(!s||typeof s!=="object")continue;
+  if(s.gone||s.archived){OD_TOOLKIT.splice(i,1);continue}
+  if(Number.isFinite(s.stars))t.stars=s.stars;if(typeof s.pushed==="string")t.pushed=s.pushed.slice(0,10)}
+ const have=new Set(OD_TOOLKIT.map(t=>t.repo).filter(Boolean));
+ (Array.isArray(rp.extra)?rp.extra:[]).slice(0,20).forEach(x=>{ // feed text is untrusted: checked shapes only, link-only cards, everything escaped when drawn
+  if(!x||typeof x.repo!=="string"||!/^[\w.-]{1,40}\/[\w.-]{1,100}$/.test(x.repo)||have.has(x.repo))return;
+  const desc=String(x.desc||"").slice(0,200),u="https://github.com/"+x.repo;if(!desc)return;have.add(x.repo);
+  OD_TOOLKIT.push({id:"r-x-"+x.repo.replace(/[^a-z0-9]+/gi,"-").toLowerCase(),tab:"repos",repo:x.repo,name:String(x.name||x.repo.split("/")[1]).slice(0,60),publisher:x.repo.split("/")[0],unlocks:desc,for:["builder"],where:["GitHub"],url:u,install:{kind:"link",value:u},demo:null,
+   stars:Number.isFinite(x.stars)?x.stars:undefined,pushed:typeof x.pushed==="string"?x.pushed.slice(0,10):undefined,fresh:true,safety:"Found automatically this week by stars and activity, not reviewed by a person. Read the README before installing anything."})})}
+odApplyRepos(savedFeed());
+const odK=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":String(n);
+const odMeta=t=>t.tab!=="repos"?"":`<span class="od-meta">${Number.isFinite(t.stars)?`★ ${odK(t.stars)}`:""}${t.pushed?` · updated ${esc(t.pushed)}`:""}${t.fresh?` <b>new this week</b>`:""}</span>`;
+
+/* toolkit */
+let odTab="connectors",odQ="",odFor="",odOpenT="";
+function odToolkit(root){root.innerHTML=`<span class="od-k">toolkit</span><h1>Make your Claude do more</h1><p class="od-lead">Connectors plug Claude into your apps. Repos and skills teach it new tricks. Each card shows what it unlocks and how to add it.</p>
+ <div class="od-tabs" role="tablist">${Object.entries(OD_TABS).map(([k,v])=>`<button class="od-tab" role="tab" type="button" data-t="${k}" aria-selected="${k===odTab}">${esc(v)} <span class="n">${OD_TOOLKIT.filter(t=>t.tab===k).length}</span></button>`).join("")}</div>
+ <div class="od-tools"><input class="od-search" id="odQ" type="search" placeholder="search: drive, github, slides…" aria-label="Search the toolkit" value="${esc(odQ)}">${Object.entries(OD_FOR).map(([k,v])=>`<button class="od-chipbtn" type="button" data-f="${k}" aria-pressed="${odFor===k}">${esc(v)}</button>`).join("")}</div>
+ <div class="od-grid" id="odTools"></div>`;
+ $$("[data-t]",root).forEach(b=>b.addEventListener("click",()=>odVT(()=>{odTab=b.dataset.t;odOpenT="";odToolkit(root);root.insertAdjacentHTML("beforeend",odStatus())})));
+ $$("[data-f]",root).forEach(b=>b.addEventListener("click",()=>{odFor=odFor===b.dataset.f?"":b.dataset.f;$$("[data-f]",root).forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.f===odFor)));odTools()}));
+ $("#odQ").addEventListener("input",e=>{odQ=e.target.value;odTools()});odTools()}
+function odToolMatch(t){const q=odQ.trim().toLowerCase();return t.tab===odTab&&(!odFor||t.for.includes(odFor)||t.for.includes("all"))&&(!q||(t.name+" "+t.unlocks+" "+t.publisher).toLowerCase().includes(q))}
+function odTools(){odStop();const list=OD_TOOLKIT.filter(odToolMatch),g=$("#odTools");
+ g.innerHTML=list.length?list.map(t=>`<div class="od-box od-tool${odOpenT===t.id?" open":""}" data-id="${esc(t.id)}"><span class="pub">${esc(t.publisher)} · ${esc(t.where.join(", "))}</span><h3>${esc(t.name)}</h3>${odMeta(t)}<p>${esc(t.unlocks)}</p><div class="tags">${t.for.map(f=>`<span>${esc(OD_FOR[f])}</span>`).join("")}</div>${odOpenT===t.id?odToolDetail(t):`<button class="od-btn" type="button" data-open style="margin-top:10px;align-self:flex-start">How to use it</button>`}</div>`).join(""):`<p>Nothing matches. Try another word or clear the filter.</p>`;
+ $$("[data-open]",g).forEach(b=>b.addEventListener("click",()=>odVT(()=>{odOpenT=b.closest("[data-id]").dataset.id;odTools()})));
+ const open=list.find(t=>t.id===odOpenT);if(open){odScene=odPlay($("#odToolStage"),odToolScene(open));
+  $("#odCopy")?.addEventListener("click",()=>odCopy(open.install.value));$("#odVisit")?.addEventListener("click",()=>odOpen(open.install.kind==="link"?open.install.value:open.url));
+  $("#odClose").addEventListener("click",()=>odVT(()=>{odOpenT="";odTools()}))}}
+function odToolDetail(t){const how=t.tab==="connectors"?["Open the link and click Connect (or Settings › Connectors in Claude)","Sign in and allow access","Ask a question that needs it"]:t.install.kind==="cmd"?[t.install.value.startsWith("/")?"Open Claude Code in your project folder":"Open a terminal (Claude Code installed)","Paste the command below and press Enter","Ask Claude to use it on a real task"]:["Open the repo on GitHub","Read the README top to bottom","Follow its first example"];
+ return `<div class="od-detail"><div><ol class="od-try">${how.map((h,j)=>`<li style="--i:${j}">${esc(h)}</li>`).join("")}</ol>
+ ${t.install.kind==="cmd"?`<div class="od-code"><code>${esc(t.install.value)}</code><button class="od-btn" type="button" id="odCopy">Copy</button></div>`:""}
+ <div class="od-row"><button class="od-btn hot" type="button" id="odVisit">Open ${esc(odHost(t.install.kind==="link"?t.install.value:t.url))} ↗</button><button class="od-btn" type="button" id="odClose">Close</button></div>
+ <p class="od-safety">${esc(t.safety)}</p></div><div class="od-stage" id="odToolStage"></div></div>`}
+function odCopy(text){const done=()=>toast("Copied. Paste it in your terminal.");
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,()=>odCopyOld(text,done));else odCopyOld(text,done)}
+function odCopyOld(text,done){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(e){toast("Couldn't copy. Select the text and copy it yourself.")}t.remove()}
+
+/* prompt lab */
+let odLabState={prompt:"",answers:{},ex:null};
+function odLabMode(){return odKey.hasKey?"key":window.claude&&window.claude.complete?"claude":"replay"}
+function odLab(root){root.innerHTML=`<span class="od-k">prompt lab</span><h1>Fix a prompt, see the difference</h1>
+ <p class="od-lead">Paste something you'd normally ask. The Lab finds what's missing, asks you one question for each gap, and builds the better prompt. ${odLabMode()==="replay"?"Add a key to run your own prompts live; the examples below play recorded runs.":"Run both to see the gap for real."}</p>
+ <div class="od-lab"><div class="od-row">${OD_LAB.map(l=>`<button class="od-chipbtn" type="button" data-ex="${l.id}">${esc(l.prompt)}</button>`).join("")}</div>
+ <textarea id="odP" aria-label="Your prompt" placeholder="e.g. write a blog post about remote work">${esc(odLabState.prompt)}</textarea>
+ <div class="od-row"><button class="od-btn hot" type="button" id="odAudit">Check my prompt</button></div>
+ <div id="odGaps"></div><div id="odUp"></div><div id="odRun"></div></div>`;
+ $$("[data-ex]",root).forEach(b=>b.addEventListener("click",()=>{const l=OD_LAB.find(x=>x.id===b.dataset.ex);odLabState={prompt:l.prompt,answers:{...l.answers},ex:l.id};$("#odP").value=l.prompt;odGapsRender()}));
+ $("#odAudit").addEventListener("click",()=>{const p=$("#odP").value;if(p!==odLabState.prompt)odLabState={prompt:p,answers:{},ex:null};odGapsRender()});
+ if(odLabState.prompt)odGapsRender()}
+function odGapsRender(){const gaps=odAudit(odLabState.prompt);
+ $("#odGaps").innerHTML=gaps.length?`<h2 style="margin-top:22px">${gaps.length} missing ${gaps.length===1?"piece":"pieces"}</h2>`+gaps.map(g=>`<div class="od-gap"><b>${esc(g.ask)}</b><p>${esc(g.why)}</p><input data-g="${g.gap}" aria-label="${esc(g.ask)}" placeholder="e.g. ${esc(g.eg)}" value="${esc(odLabState.answers[g.gap]||"")}"></div>`).join(""):`<p class="od-ok" style="margin-top:18px">Nothing missing. This prompt has a role, context, audience, an example, a format and a finish line.</p>`;
+ odIn($("#odGaps"));odIn($("#odUp"),80);
+ $$("[data-g]").forEach(i=>i.addEventListener("input",()=>{odLabState.answers[i.dataset.g]=i.value;odLabState.ex=null;odUpRender()}));odUpRender()}
+function odUpRender(){const u=odUpgrade(odLabState.prompt,odLabState.answers);let html=esc(u.text);
+ u.parts.forEach(p=>{html=html.replace(esc(p.text),`<mark title="${p.gap}">${esc(p.text)}</mark>`)});
+ const mode=odLabMode(),ex=odLabState.ex&&OD_LAB.find(l=>l.id===odLabState.ex);
+ $("#odUp").innerHTML=`<h2 style="margin-top:22px">Upgraded prompt</h2><div class="od-up">${html}</div>
+ <div class="od-row">${mode!=="replay"||ex?`<button class="od-btn hot" type="button" id="odRunB">${mode==="replay"?"Play the recorded run":"Run both"}</button>`:`<a class="od-btn" href="#od-key">Add a key to run it here</a>`}<button class="od-btn" type="button" id="odCopyUp">Copy</button><button class="od-btn" type="button" id="odInClaude">Open Claude ↗</button></div>`;
+ $("#odCopyUp").addEventListener("click",()=>odCopy(u.text));$("#odInClaude").addEventListener("click",()=>{odCopy(u.text);odOpen("https://claude.ai/new")});
+ $("#odRunB")?.addEventListener("click",()=>odLabRun(odLabState.prompt,u.text,ex))}
+function odPanes(){$("#odRun").innerHTML=`<div class="od-panes"><div class="od-pane"><div class="od-wbar"><i></i><i></i><i></i><span>your prompt</span></div><div class="od-wbody" id="odA"></div></div><div class="od-pane b"><div class="od-wbar"><i></i><i></i><i></i><span>upgraded</span></div><div class="od-wbody" id="odB"></div></div></div><p class="od-cost" id="odCost"></p>`;$$(".od-pane").forEach((p,i)=>odIn(p,i*90))}
+async function odTypeInto(el,text){if(reduce){el.textContent=text;return}for(let i=0;i<=text.length;i+=3){el.textContent=text.slice(0,i);await odSleep(12)}el.textContent=text}
+const OD_SYS="Answer the request. Keep it under 250 words.";
+function odLabRun(a,b,ex){const mode=odLabMode();
+ if(mode==="key"&&odSessionSpend>0.25&&!odSpendOk){$("#odRun").innerHTML=`<div class="od-gap"><b>You've spent $${odSessionSpend.toFixed(3)} on runs this session.</b><p>Each run is still well under a cent. Keep going?</p><button class="od-btn hot" type="button" id="odSpendOk">Keep running</button></div>`;$("#odSpendOk").addEventListener("click",()=>{odSpendOk=true;odLabRun(a,b,ex)});return}
+ odPanes();
+ if(mode==="replay"){odTypeInto($("#odA"),ex.outA);odTypeInto($("#odB"),ex.outB);$("#odCost").textContent="Recorded run. Add your key to run your own prompts live.";return}
+ if(mode==="claude"){$("#odCost").textContent="Running through your Claude login…";
+  Promise.all([[a,"#odA"],[b,"#odB"]].map(([p,sel])=>window.claude.complete(OD_SYS+"\n\n"+p).then(t=>odTypeInto($(sel),String(t)),()=>{$(sel).textContent="Claude didn't answer. Try again."}))).then(()=>{$("#odCost").textContent="Ran on your claude.ai plan, no key used."});return}
+ const usage={input_tokens:0,output_tokens:0};let left=2;
+ [[a,"#odA","a"],[b,"#odB","b"]].forEach(([p,sel,id])=>{const rid=id+Date.now();odRuns[rid]={el:$(sel),done:u=>{if(u){usage.input_tokens+=u.input_tokens||0;usage.output_tokens+=u.output_tokens||0}
+   if(--left===0){const c=odCost(usage,OD_PRICE);odSessionSpend+=c;S.od.spend=(S.od.spend||0)+c;save();$("#odCost").textContent=`${usage.input_tokens+usage.output_tokens} tokens on ${OD_PRICE.model} · this run $${c.toFixed(4)} · session $${odSessionSpend.toFixed(4)}`}}};
+  $(sel).textContent="";FOLD.lab.run(rid,{model:OD_PRICE.model,system:OD_SYS,prompt:p,max_tokens:800})})}
+const odRuns={};
+if(odIsDesk){FOLD.lab.onChunk((rid,t)=>{const r=odRuns[rid];if(r)r.el.textContent+=t});
+ FOLD.lab.onDone((rid,res)=>{const r=odRuns[rid];if(!r)return;if(res&&res.error)r.el.textContent+=(r.el.textContent?"\n\n":"")+"⚠ "+res.error;r.done(res&&res.usage);delete odRuns[rid]})}
+
+/* your key: the animated Console walkthrough, then (Mac app only) a place to save it */
+function odKeyView(root){root.innerHTML=`<span class="od-k">your key</span><h1>Get an API key, step by step</h1>
+ <p class="od-lead">Your Pro plan covers claude.ai, Claude Code and Chrome. An API key is separate and pay-as-you-go. You only need one to run live prompts in the Lab or to build your own apps.</p>
+ <div class="od-keygrid"><ol class="od-steps">${OD_KEY_STEPS.map((s,i)=>`<li data-k="${i}"><b>${esc(s.title)}</b><p>${esc(s.text)}</p>${s.url?`<button class="od-btn" type="button" data-u="${esc(s.url)}">Open this page ↗</button>`:""}</li>`).join("")}</ol>
+ <div><div class="od-stage" id="odKeyStage"></div><div class="od-keybox" id="odKeyBox"></div></div></div>`;
+ $$("[data-u]",root).forEach(b=>b.addEventListener("click",()=>odOpen(b.dataset.u)));
+ odScene=odPlay($("#odKeyStage"),OD_KEY_SCENE);odKeyBox()}
+function odKeyBox(){const box=$("#odKeyBox");if(!box)return;
+ if(!odIsDesk){box.innerHTML=window.claude?`<b>No key needed here.</b><p>In this version Prompt Lab runs through your Claude login.</p>`:`<b>Saving a key needs the Clicked Mac app.</b><p>There it's locked in your Mac's Keychain and only ever sent to Anthropic. Everything else in Overdrive works without one.</p>`;return}
+ box.innerHTML=odKey.hasKey?`<b>Key connected: •••• ${esc(odKey.last4||"")}</b><p>Stored in your Mac's Keychain. Clicked never shows it again and only sends it to api.anthropic.com.</p><div class="od-row"><a class="od-btn hot" href="#od-lab">Open Prompt Lab</a><button class="od-btn" type="button" id="odKeyRm">Remove key</button></div>`
+ :`<b>Paste your key</b><p>It's checked with one tiny request, then locked in your Mac's Keychain.</p><input class="od-keyin" id="odKeyIn" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" aria-label="API key"><div class="od-row"><button class="od-btn hot" type="button" id="odKeySave">Check and save</button></div><p class="od-err" id="odKeyErr" role="alert"></p>`;
+ $("#odKeyRm")?.addEventListener("click",async()=>{await FOLD.key.remove();odKey={hasKey:false};toast("Key removed.");odKeyBox()});
+ $("#odKeySave")?.addEventListener("click",async()=>{const c=odKeyCheck($("#odKeyIn").value);if(!c.ok){$("#odKeyErr").textContent=c.error;return}
+  const b=$("#odKeySave");b.disabled=true;b.textContent="Checking…";const r=await FOLD.key.save(c.key);$("#odKeyIn").value="";
+  if(r.ok){odKey={hasKey:true,last4:r.last4};toast("Key saved. Prompt Lab now runs live.");odKeyBox()}else{b.disabled=false;b.textContent="Check and save";$("#odKeyErr").textContent=r.error}})}
+
+/* Home: a third path card; the weekly goal counts missions too */
+const baseRenderPaths=renderPaths;renderPaths=function(){baseRenderPaths();$("#paths").insertAdjacentHTML("beforeend",`<button class="path od-path" type="button" id="odPath"><span class="tag">I have Claude Pro</span><b>Overdrive: get 10x more out of Claude</b><span>For anyone paying for Claude and getting average answers. Prompting, research, connected apps, Claude Code and GitHub.</span><span>14 missions · ${odDoneN()} done</span><u>${odDoneN()?"Continue":"Switch to Overdrive"} ${ico("arrow")}</u></button>`);$("#odPath").addEventListener("click",()=>odSetMode(true))};
+SECT.push(["od","Overdrive","Get 10x more out of Claude"],["od-toolkit","Overdrive toolkit","Connectors, repos and skills"],["od-lab","Prompt Lab","Fix a prompt, run both"]);
+const baseDash=renderDash;renderDash=function(){baseDash();const s=$("#dash .goal span");if(s)s.textContent="steps this week"};
+
+if(odIsDesk)FOLD.key.status().then(k=>{odKey=k||{hasKey:false};if(curView()==="od")route()}).catch(()=>{});
+if(S.od.on&&(location.hash===""||location.hash==="#start"))history.replaceState(null,"","#"+(S.od.sub?"od-"+S.od.sub:"od"));
+odSyncToggle();
 
 route();
 }

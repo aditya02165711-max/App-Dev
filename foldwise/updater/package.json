@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "update": "node update.mjs"
+    "update": "node update.mjs",
+    "test": "node --test *.test.mjs"
   },
   "dependencies": {
     "zod": "^3.25.0"
