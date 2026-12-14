@@ -1,4 +1,4 @@
-/* ---------- Foldwise: weekly ideas, a home dashboard, streaks and goals, milestones, quick jump and keyboard moves ---------- */
+/* ---------- Engineerish: weekly ideas, a home dashboard, streaks and goals, milestones, quick jump and keyboard moves ---------- */
 IC.search='<circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/>';
 const FOLD=window.FOLD||null;
 WEEK.forEach(w=>{PAPER[w.id]=specScene(w.scene);w.s=w.steps});
@@ -33,7 +33,7 @@ function renderDash(){
  if(cont)html+=card("main",last&&cont===last?"Pick up where you left off":"Next for you",cont.n,cont.one,"#learn-"+cont.id,"Continue");
  html+=card("",`Idea of the day`,od.n,od.one,"#learn-"+od.id,"Open it");
  if(fresh.length)html+=`<div class="dcard new"><span class="kick">New this week · ${fresh.length} ${fresh.length===1?"idea":"ideas"}</span><h3>Fresh from the tech news</h3><ul>${fresh.map(w=>`<li><a href="#learn-${w.id}">${S.done[w.id]?"✓ ":""}${esc(w.n)}</a></li>`).join("")}</ul><p class="note">New ideas land every Monday.</p></div>`;
- else html+=`<div class="dcard new"><span class="kick">New every Monday</span><h3>Fresh ideas from the tech news</h3><p>Each Monday, Foldwise reads the week's tech news and adds the new ideas people are talking about, explained the same three-step way.</p></div>`;
+ else html+=`<div class="dcard new"><span class="kick">New every Monday</span><h3>Fresh ideas from the tech news</h3><p>Each Monday, Engineerish reads the week's tech news and adds the new ideas people are talking about, explained the same three-step way.</p></div>`;
  if(rc)html+=`<div class="dcard recall"><span class="kick">Remember this?</span><h3>${esc(rc.n)}</h3><p class="ans" hidden>${esc(rc.one)}</p><div class="racts"><button class="btn alt" type="button" id="rcShow">Show the answer</button><span hidden id="rcRate"><button class="btn" type="button" data-r="ok">I remembered</button> <a class="btn alt" href="#learn-${rc.id}" data-r="again">Look again</a></span></div></div>`;
  $("#dash").innerHTML=html+"</div>";
  $("#goalBtn").addEventListener("click",()=>{S.goal=S.goal>=10?3:S.goal+1;save();renderDash()});
@@ -108,7 +108,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[target="_blank
 
 /* evening nudge, desktop only: one quiet reminder if nothing was learned today */
 if(FOLD&&"Notification"in window){const at=new Date();at.setHours(19,0,0,0);const ms=at-Date.now();
- if(ms>0)setTimeout(()=>{if(!S.ld.includes(today())){const st=streak();new Notification("Foldwise",{body:st?`Keep your ${st}-day streak: one idea takes 3 minutes.`:"One idea, three steps, three minutes. Ready?"}).onclick=()=>{FOLD.focus();command("continue")}}},ms)}
+ if(ms>0)setTimeout(()=>{if(!S.ld.includes(today())){const st=streak();new Notification("Engineerish",{body:st?`Keep your ${st}-day streak: one idea takes 3 minutes.`:"One idea, three steps, three minutes. Ready?"}).onclick=()=>{FOLD.focus();command("continue")}}},ms)}
 if(FOLD&&newIdeas().length&&S.seenWeek!==latestWeek()){S.seenWeek=latestWeek();save();setTimeout(()=>toast(`<b>${newIdeas().length} new ideas this week.</b> <a href="#start">See them</a>`),1600)}
 
 renderStreak();if(curView()==="start")renderDash();

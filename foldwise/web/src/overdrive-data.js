@@ -107,7 +107,7 @@ const OD_MISSIONS=[
  steps:[{h:"See it",p:"Pro doesn't include API use. A key comes from the Claude Console, a separate account with pay-as-you-go billing. You only need one to build apps or to run live tests here."},
   {h:"Try it",p:"Follow the animated walkthrough: sign in to the Console, create a key, copy it once, add a few dollars of credit."},
   {h:"Level up",p:"Never put the key in ANTHROPIC_API_KEY on the computer where you use Claude Code with Pro: Code will bill the key. Set an expiry date and a spend limit."}],
- try:["Open platform.claude.com and sign in","Go to API keys › Create key","Name it 'Foldwise', link it to you, set an expiry","Copy it (it's shown once)","Add credit under Billing, then paste the key in Your key"],
+ try:["Open platform.claude.com and sign in","Go to API keys › Create key","Name it 'Engineerish', link it to you, set an expiry","Copy it (it's shown once)","Add credit under Billing, then paste the key in Your key"],
  see:"keywalk",
  up:[["win","~ terminal","term"],["cmd","echo $ANTHROPIC_API_KEY"],["out","sk-ant-…  ← set!"],["warn","Claude Code will bill this key, not Pro"],["cmd","unset ANTHROPIC_API_KEY"],["ok","Back on your Pro plan"]],
  check:{q:"Does Claude Pro include API credits?",opts:[["Yes, $20 of credit a month",0,"No. API use is billed separately in the Console."],["No, API use is billed separately in the Claude Console",1,"Right. A key is optional and pay-as-you-go."],["Only for Claude Code",0,"Claude Code uses your Pro login, not API credit."]]}},
@@ -125,11 +125,11 @@ const OD_KEY_STEPS=[
  {title:"Sign in to the Claude Console",text:"It's a separate account from claude.ai, at platform.claude.com. Use the same email if you like.",url:"https://platform.claude.com/"},
  {title:"Open API keys",text:"In the Console, open API keys.",url:"https://platform.claude.com/keys/api-keys"},
  {title:"Click Create key",text:"If it offers other ways to connect first, pick Continue with an API key."},
- {title:"Name it and choose settings",text:"Name: Foldwise. Expires: pick a date. Linked account: you. Scope: your default workspace."},
- {title:"Copy it now",text:"The full key is shown once. Copy it straight into Foldwise. If you lose it, delete it and make a new one."},
+ {title:"Name it and choose settings",text:"Name: Engineerish. Expires: pick a date. Linked account: you. Scope: your default workspace."},
+ {title:"Copy it now",text:"The full key is shown once. Copy it straight into Engineerish. If you lose it, delete it and make a new one."},
  {title:"Add a little credit",text:"API use is pay-as-you-go. A few dollars lasts a long time here: each Lab run costs a fraction of a cent. Set a monthly spend limit while you're there."},
  {title:"Avoid the Claude Code trap",text:"Don't save this key as ANTHROPIC_API_KEY on the computer where you use Claude Code with Pro, or Code bills the key. Check with /status."}];
-const OD_KEY_SCENE=[["win","platform.claude.com","console"],["click","Sign in"],["click","API keys"],["click","Create key"],["click","Continue with an API key"],["field","Name","Foldwise"],["field","Expires","90 days"],["field","Linked account","You"],["click","Create"],["field","Your key","sk-ant-api03-••••••••••••••••••••wxyz"],["warn","Shown once: copy it now"],["click","Billing › Add credit"],["ok","Paste it into Foldwise › Your key"]];
+const OD_KEY_SCENE=[["win","platform.claude.com","console"],["click","Sign in"],["click","API keys"],["click","Create key"],["click","Continue with an API key"],["field","Name","Engineerish"],["field","Expires","90 days"],["field","Linked account","You"],["click","Create"],["field","Your key","sk-ant-api03-••••••••••••••••••••wxyz"],["warn","Shown once: copy it now"],["click","Billing › Add credit"],["ok","Paste it into Engineerish › Your key"]];
 
 const OD_TABS={connectors:"Connectors",repos:"Repos",skills:"Skills & plugins"};
 const OD_FOR={all:"Everyone",pm:"PMs",student:"Students",builder:"Builders",creator:"Creators"};

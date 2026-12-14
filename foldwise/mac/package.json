@@ -1,8 +1,8 @@
 {
   "name": "foldwise",
-  "productName": "Foldwise",
-  "version": "1.1.0",
-  "description": "Tech and AI, unfolded: 111+ ideas in three plain steps, with new ideas every Monday.",
+  "productName": "Engineerish",
+  "version": "1.2.0",
+  "description": "Learn to speak Engineerish: 111+ ideas in three plain steps, with new ideas every Monday.",
   "main": "main.js",
   "private": true,
   "scripts": {

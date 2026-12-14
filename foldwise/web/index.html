@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Foldwise</title>
+<title>Engineerish</title>
 <link rel="icon" href="vendor/mark.svg">
-<meta name="description" content="Foldwise: tech, data and AI explained in plain words for people who don't code: 111 ideas in three steps each, with 3D pictures, guided paths, a puzzle and a fit check.">
+<meta name="description" content="Engineerish: tech, data and AI explained in plain words for people who don't code: 111 ideas in three steps each, with 3D pictures, guided paths, a puzzle and a fit check.">
 <meta name="claude:search" content="A learning site that explains tech, data and AI ideas in plain words for people without a tech background. Each of 111 ideas has three plain steps and a 3D picture that changes with each step, using one example app, QuickCart, a grocery delivery app. Two guided paths (working professionals and students), an Ask box for work topics and documents, a builder puzzle, a role fit and fluency check, and daily insights. Warm paper background with orange, teal and blue accents.">
 <link href="vendor/fonts/fonts.css" rel="stylesheet">
 <style>
@@ -292,7 +292,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 .coach .skipT{margin-right:auto;border:0;background:none;font-weight:700;color:var(--mut);text-decoration:underline;min-height:44px;padding:0 4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:1020px){.pbox ol{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.pbox ol>*{flex:none;scroll-snap-align:start;white-space:nowrap;width:auto}}
-/* ---------- Foldwise additions ---------- */
+/* ---------- Engineerish additions ---------- */
 .logo i{background:none;box-shadow:none;width:32px;height:32px;border-radius:0}
 .logo i::after{display:none}
 .logo svg{width:32px;height:32px;display:block}
@@ -570,7 +570,7 @@ body.od .odtog button[aria-pressed="true"]{background:var(--od-acc);color:#fff}
 .odtog button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .odtog .gt{font-family:var(--od-mono,monospace);color:var(--acc)}
 
-/* the fold: three panels like the Foldwise mark, unfolding across the screen */
+/* the fold: three panels like the old Foldwise mark, unfolding across the screen */
 .od-fold{position:fixed;inset:0;z-index:120;display:grid;grid-template-columns:1fr 1fr 1fr;pointer-events:none}
 .od-fold i{display:block;background:#0f1115;box-shadow:inset -1px 0 0 #e2552b55;transform-origin:left center}
 .od-fold i:nth-child(2){transform-origin:right center;background:#12151b}
@@ -722,7 +722,7 @@ button.od-box{font:inherit;text-align:left;cursor:pointer}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap">
- <a class="logo" href="#start"><i><svg aria-hidden="true" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#172033"/><path d="M19 30 41 21v52l-22 9z" fill="#f5f1ea"/><path d="M41 21l19 10v52l-19-10z" fill="#e2552b"/><path d="M60 31l21-10v52l-21 10z" fill="#0e7c6b"/><path d="M41 21v52M60 31v52" stroke="#172033" stroke-width="1.5" opacity=".35"/></svg></i>Foldwise</a>
+ <a class="logo" href="#start"><i><svg aria-hidden="true" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#172033"/><path d="M28 20h44a12 12 0 0 1 12 12v26a12 12 0 0 1-12 12H40l-15 12 3-12a12 12 0 0 1-12-12V32a12 12 0 0 1 12-12z" fill="#f5f1ea"/><path d="M37 34 28 45l9 11" fill="none" stroke="#0e7c6b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 38h26M47 52h16" stroke="#e2552b" stroke-width="6" stroke-linecap="round"/></svg></i>Engineerish</a>
  <nav aria-label="Main" id="mainNav">
   <a href="#start" data-i="home">Home</a><a href="#learn" data-i="learn">Learn</a><a href="#practice" data-i="pm">Practice</a><a href="#ask" data-i="ask">Ask</a><a href="#play" data-i="play">Play</a><a href="#fit" data-i="fit">Fit check</a><a href="#insights" data-i="spark">Insights</a>
  </nav>
@@ -877,7 +877,7 @@ button.od-box{font:inherit;text-align:left;cursor:pointer}
 <!-- OVERDRIVE -->
 <div data-view="od" class="view od-root"><div class="wrap" id="odView"></div></div>
 </main>
-<footer><div class="wrap">Foldwise. Tech and AI, unfolded. Your progress stays on this device, and new ideas arrive every Monday. QuickCart is a made-up app used for examples. Answers in Ask come from Claude when it's connected, and from the built-in lessons otherwise.</div></footer>
+<footer><div class="wrap">Engineerish. Learn to speak Engineerish. Your progress stays on this device, and new ideas arrive every Monday. QuickCart is a made-up app used for examples. Answers in Ask come from Claude when it's connected, and from the built-in lessons otherwise.</div></footer>
 
 <script src="vendor/three.min.js"></script>
 <script>
@@ -3124,7 +3124,7 @@ Give one useful, plain-language insight about how AI is changing work at their c
 
 /* boot */
 syncSetup();buildHero();
-/* ---------- Foldwise: weekly ideas, a home dashboard, streaks and goals, milestones, quick jump and keyboard moves ---------- */
+/* ---------- Engineerish: weekly ideas, a home dashboard, streaks and goals, milestones, quick jump and keyboard moves ---------- */
 IC.search='<circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/>';
 const FOLD=window.FOLD||null;
 WEEK.forEach(w=>{PAPER[w.id]=specScene(w.scene);w.s=w.steps});
@@ -3159,7 +3159,7 @@ function renderDash(){
  if(cont)html+=card("main",last&&cont===last?"Pick up where you left off":"Next for you",cont.n,cont.one,"#learn-"+cont.id,"Continue");
  html+=card("",`Idea of the day`,od.n,od.one,"#learn-"+od.id,"Open it");
  if(fresh.length)html+=`<div class="dcard new"><span class="kick">New this week · ${fresh.length} ${fresh.length===1?"idea":"ideas"}</span><h3>Fresh from the tech news</h3><ul>${fresh.map(w=>`<li><a href="#learn-${w.id}">${S.done[w.id]?"✓ ":""}${esc(w.n)}</a></li>`).join("")}</ul><p class="note">New ideas land every Monday.</p></div>`;
- else html+=`<div class="dcard new"><span class="kick">New every Monday</span><h3>Fresh ideas from the tech news</h3><p>Each Monday, Foldwise reads the week's tech news and adds the new ideas people are talking about, explained the same three-step way.</p></div>`;
+ else html+=`<div class="dcard new"><span class="kick">New every Monday</span><h3>Fresh ideas from the tech news</h3><p>Each Monday, Engineerish reads the week's tech news and adds the new ideas people are talking about, explained the same three-step way.</p></div>`;
  if(rc)html+=`<div class="dcard recall"><span class="kick">Remember this?</span><h3>${esc(rc.n)}</h3><p class="ans" hidden>${esc(rc.one)}</p><div class="racts"><button class="btn alt" type="button" id="rcShow">Show the answer</button><span hidden id="rcRate"><button class="btn" type="button" data-r="ok">I remembered</button> <a class="btn alt" href="#learn-${rc.id}" data-r="again">Look again</a></span></div></div>`;
  $("#dash").innerHTML=html+"</div>";
  $("#goalBtn").addEventListener("click",()=>{S.goal=S.goal>=10?3:S.goal+1;save();renderDash()});
@@ -3234,7 +3234,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[target="_blank
 
 /* evening nudge, desktop only: one quiet reminder if nothing was learned today */
 if(FOLD&&"Notification"in window){const at=new Date();at.setHours(19,0,0,0);const ms=at-Date.now();
- if(ms>0)setTimeout(()=>{if(!S.ld.includes(today())){const st=streak();new Notification("Foldwise",{body:st?`Keep your ${st}-day streak: one idea takes 3 minutes.`:"One idea, three steps, three minutes. Ready?"}).onclick=()=>{FOLD.focus();command("continue")}}},ms)}
+ if(ms>0)setTimeout(()=>{if(!S.ld.includes(today())){const st=streak();new Notification("Engineerish",{body:st?`Keep your ${st}-day streak: one idea takes 3 minutes.`:"One idea, three steps, three minutes. Ready?"}).onclick=()=>{FOLD.focus();command("continue")}}},ms)}
 if(FOLD&&newIdeas().length&&S.seenWeek!==latestWeek()){S.seenWeek=latestWeek();save();setTimeout(()=>toast(`<b>${newIdeas().length} new ideas this week.</b> <a href="#start">See them</a>`),1600)}
 
 renderStreak();if(curView()==="start")renderDash();
@@ -3384,7 +3384,7 @@ const OD_MISSIONS=[
  steps:[{h:"See it",p:"Pro doesn't include API use. A key comes from the Claude Console, a separate account with pay-as-you-go billing. You only need one to build apps or to run live tests here."},
   {h:"Try it",p:"Follow the animated walkthrough: sign in to the Console, create a key, copy it once, add a few dollars of credit."},
   {h:"Level up",p:"Never put the key in ANTHROPIC_API_KEY on the computer where you use Claude Code with Pro: Code will bill the key. Set an expiry date and a spend limit."}],
- try:["Open platform.claude.com and sign in","Go to API keys › Create key","Name it 'Foldwise', link it to you, set an expiry","Copy it (it's shown once)","Add credit under Billing, then paste the key in Your key"],
+ try:["Open platform.claude.com and sign in","Go to API keys › Create key","Name it 'Engineerish', link it to you, set an expiry","Copy it (it's shown once)","Add credit under Billing, then paste the key in Your key"],
  see:"keywalk",
  up:[["win","~ terminal","term"],["cmd","echo $ANTHROPIC_API_KEY"],["out","sk-ant-…  ← set!"],["warn","Claude Code will bill this key, not Pro"],["cmd","unset ANTHROPIC_API_KEY"],["ok","Back on your Pro plan"]],
  check:{q:"Does Claude Pro include API credits?",opts:[["Yes, $20 of credit a month",0,"No. API use is billed separately in the Console."],["No, API use is billed separately in the Claude Console",1,"Right. A key is optional and pay-as-you-go."],["Only for Claude Code",0,"Claude Code uses your Pro login, not API credit."]]}},
@@ -3402,11 +3402,11 @@ const OD_KEY_STEPS=[
  {title:"Sign in to the Claude Console",text:"It's a separate account from claude.ai, at platform.claude.com. Use the same email if you like.",url:"https://platform.claude.com/"},
  {title:"Open API keys",text:"In the Console, open API keys.",url:"https://platform.claude.com/keys/api-keys"},
  {title:"Click Create key",text:"If it offers other ways to connect first, pick Continue with an API key."},
- {title:"Name it and choose settings",text:"Name: Foldwise. Expires: pick a date. Linked account: you. Scope: your default workspace."},
- {title:"Copy it now",text:"The full key is shown once. Copy it straight into Foldwise. If you lose it, delete it and make a new one."},
+ {title:"Name it and choose settings",text:"Name: Engineerish. Expires: pick a date. Linked account: you. Scope: your default workspace."},
+ {title:"Copy it now",text:"The full key is shown once. Copy it straight into Engineerish. If you lose it, delete it and make a new one."},
  {title:"Add a little credit",text:"API use is pay-as-you-go. A few dollars lasts a long time here: each Lab run costs a fraction of a cent. Set a monthly spend limit while you're there."},
  {title:"Avoid the Claude Code trap",text:"Don't save this key as ANTHROPIC_API_KEY on the computer where you use Claude Code with Pro, or Code bills the key. Check with /status."}];
-const OD_KEY_SCENE=[["win","platform.claude.com","console"],["click","Sign in"],["click","API keys"],["click","Create key"],["click","Continue with an API key"],["field","Name","Foldwise"],["field","Expires","90 days"],["field","Linked account","You"],["click","Create"],["field","Your key","sk-ant-api03-••••••••••••••••••••wxyz"],["warn","Shown once: copy it now"],["click","Billing › Add credit"],["ok","Paste it into Foldwise › Your key"]];
+const OD_KEY_SCENE=[["win","platform.claude.com","console"],["click","Sign in"],["click","API keys"],["click","Create key"],["click","Continue with an API key"],["field","Name","Engineerish"],["field","Expires","90 days"],["field","Linked account","You"],["click","Create"],["field","Your key","sk-ant-api03-••••••••••••••••••••wxyz"],["warn","Shown once: copy it now"],["click","Billing › Add credit"],["ok","Paste it into Engineerish › Your key"]];
 
 const OD_TABS={connectors:"Connectors",repos:"Repos",skills:"Skills & plugins"};
 const OD_FOR={all:"Everyone",pm:"PMs",student:"Students",builder:"Builders",creator:"Creators"};
@@ -3506,7 +3506,7 @@ function odToolScene(t){
  if(t.tab==="connectors")return [["win","Chat · "+t.name+" connected","chat"],["chips",[t.name+" ✓"]],["you","What's new in my "+t.name+" this week that I should act on?"],["out","Looking in "+t.name+"…"],["say",t.unlocks+". Here are the 3 things that need you."],["ok","Your own data, in the chat"]];
  if(t.install.kind==="cmd")return [["win",t.tab==="skills"?"Claude Code":"~ terminal","term"],["cmd",t.install.value],["out","✓ "+t.name+" ready"],["you","Use "+t.name+" on my project"],["out","● "+t.unlocks],["ok","Installed in one line"]];
  return [["win","github.com","browser"],["click","Open "+t.name],["out",t.unlocks],["click","Star · Read the README"],["ok","Free and public"]]}
-/* ---------- Foldwise Overdrive: the Claude power-user track (view "od", dark mode) ---------- */
+/* ---------- Engineerish Overdrive: the Claude power-user track (view "od", dark mode) ---------- */
 S.od=Object.assign({on:false,last:"start",done:{},spend:0},S.od||{});S.tips.od=1;S.hints.od=1;
 HINTS.od=["",""];
 const OD_M=Object.fromEntries(OD_MISSIONS.map(m=>[m.id,m]));
@@ -3517,7 +3517,7 @@ const odIsDesk=!!(FOLD&&FOLD.key);
 
 /* header: mode toggle and the Overdrive nav */
 $(".bar .wrap nav").insertAdjacentHTML("afterend",`<nav aria-label="Overdrive" id="odNav"><a href="#od">Home</a><a href="#od-missions">Missions</a><a href="#od-toolkit">Toolkit</a><a href="#od-lab">Prompt Lab</a><a href="#od-key">Your key</a></nav>`);
-$("#streakPill").insertAdjacentHTML("beforebegin",`<div class="odtog" role="group" aria-label="Mode"><button type="button" data-m="0">Foldwise</button><button type="button" data-m="1"><span class="gt">&gt;_</span> Overdrive</button></div>`);
+$("#streakPill").insertAdjacentHTML("beforebegin",`<div class="odtog" role="group" aria-label="Mode"><button type="button" data-m="0">Engineerish</button><button type="button" data-m="1"><span class="gt">&gt;_</span> Overdrive</button></div>`);
 $$(".odtog button").forEach(b=>b.addEventListener("click",()=>odSetMode(b.dataset.m==="1")));
 function odSyncToggle(){const on=curView()==="od";$$(".odtog button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.m==="1")===on)))}
 
@@ -3686,8 +3686,8 @@ function odKeyView(root){root.innerHTML=`<span class="od-k">your key</span><h1>G
  $$("[data-u]",root).forEach(b=>b.addEventListener("click",()=>odOpen(b.dataset.u)));
  odScene=odPlay($("#odKeyStage"),OD_KEY_SCENE);odKeyBox()}
 function odKeyBox(){const box=$("#odKeyBox");if(!box)return;
- if(!odIsDesk){box.innerHTML=window.claude?`<b>No key needed here.</b><p>In this version Prompt Lab runs through your Claude login.</p>`:`<b>Saving a key needs the Foldwise Mac app.</b><p>There it's locked in your Mac's Keychain and only ever sent to Anthropic. Everything else in Overdrive works without one.</p>`;return}
- box.innerHTML=odKey.hasKey?`<b>Key connected: •••• ${esc(odKey.last4||"")}</b><p>Stored in your Mac's Keychain. Foldwise never shows it again and only sends it to api.anthropic.com.</p><div class="od-row"><a class="od-btn hot" href="#od-lab">Open Prompt Lab</a><button class="od-btn" type="button" id="odKeyRm">Remove key</button></div>`
+ if(!odIsDesk){box.innerHTML=window.claude?`<b>No key needed here.</b><p>In this version Prompt Lab runs through your Claude login.</p>`:`<b>Saving a key needs the Engineerish Mac app.</b><p>There it's locked in your Mac's Keychain and only ever sent to Anthropic. Everything else in Overdrive works without one.</p>`;return}
+ box.innerHTML=odKey.hasKey?`<b>Key connected: •••• ${esc(odKey.last4||"")}</b><p>Stored in your Mac's Keychain. Engineerish never shows it again and only sends it to api.anthropic.com.</p><div class="od-row"><a class="od-btn hot" href="#od-lab">Open Prompt Lab</a><button class="od-btn" type="button" id="odKeyRm">Remove key</button></div>`
  :`<b>Paste your key</b><p>It's checked with one tiny request, then locked in your Mac's Keychain.</p><input class="od-keyin" id="odKeyIn" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" aria-label="API key"><div class="od-row"><button class="od-btn hot" type="button" id="odKeySave">Check and save</button></div><p class="od-err" id="odKeyErr" role="alert"></p>`;
  $("#odKeyRm")?.addEventListener("click",async()=>{await FOLD.key.remove();odKey={hasKey:false};toast("Key removed.");odKeyBox()});
  $("#odKeySave")?.addEventListener("click",async()=>{const c=odKeyCheck($("#odKeyIn").value);if(!c.ok){$("#odKeyErr").textContent=c.error;return}

@@ -1,4 +1,4 @@
-name: Foldwise weekly ideas
+name: Engineerish weekly ideas
 
 # Every Monday: read the week's tech news, write up to 3 new ideas, commit them to foldwise/feed/concepts.json.
 # The Mac app downloads that file, so new ideas show up for everyone without a new app version.
@@ -34,5 +34,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add foldwise/feed/concepts.json
           git diff --cached --quiet && echo "nothing new" && exit 0
-          git commit -m "Foldwise: new ideas for the week of $(date -u +%F)"
+          git commit -m "Engineerish: new ideas for the week of $(date -u +%F)"
           git push

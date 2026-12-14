@@ -21,7 +21,7 @@ body.od .odtog button[aria-pressed="true"]{background:var(--od-acc);color:#fff}
 .odtog button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .odtog .gt{font-family:var(--od-mono,monospace);color:var(--acc)}
 
-/* the fold: three panels like the Foldwise mark, unfolding across the screen */
+/* the fold: three panels like the old Foldwise mark, unfolding across the screen */
 .od-fold{position:fixed;inset:0;z-index:120;display:grid;grid-template-columns:1fr 1fr 1fr;pointer-events:none}
 .od-fold i{display:block;background:#0f1115;box-shadow:inset -1px 0 0 #e2552b55;transform-origin:left center}
 .od-fold i:nth-child(2){transform-origin:right center;background:#12151b}

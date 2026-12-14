@@ -1,4 +1,4 @@
-/* ---------- Foldwise Overdrive: the Claude power-user track (view "od", dark mode) ---------- */
+/* ---------- Engineerish Overdrive: the Claude power-user track (view "od", dark mode) ---------- */
 S.od=Object.assign({on:false,last:"start",done:{},spend:0},S.od||{});S.tips.od=1;S.hints.od=1;
 HINTS.od=["",""];
 const OD_M=Object.fromEntries(OD_MISSIONS.map(m=>[m.id,m]));
@@ -9,7 +9,7 @@ const odIsDesk=!!(FOLD&&FOLD.key);
 
 /* header: mode toggle and the Overdrive nav */
 $(".bar .wrap nav").insertAdjacentHTML("afterend",`<nav aria-label="Overdrive" id="odNav"><a href="#od">Home</a><a href="#od-missions">Missions</a><a href="#od-toolkit">Toolkit</a><a href="#od-lab">Prompt Lab</a><a href="#od-key">Your key</a></nav>`);
-$("#streakPill").insertAdjacentHTML("beforebegin",`<div class="odtog" role="group" aria-label="Mode"><button type="button" data-m="0">Foldwise</button><button type="button" data-m="1"><span class="gt">&gt;_</span> Overdrive</button></div>`);
+$("#streakPill").insertAdjacentHTML("beforebegin",`<div class="odtog" role="group" aria-label="Mode"><button type="button" data-m="0">Engineerish</button><button type="button" data-m="1"><span class="gt">&gt;_</span> Overdrive</button></div>`);
 $$(".odtog button").forEach(b=>b.addEventListener("click",()=>odSetMode(b.dataset.m==="1")));
 function odSyncToggle(){const on=curView()==="od";$$(".odtog button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.m==="1")===on)))}
 
@@ -178,8 +178,8 @@ function odKeyView(root){root.innerHTML=`<span class="od-k">your key</span><h1>G
  $$("[data-u]",root).forEach(b=>b.addEventListener("click",()=>odOpen(b.dataset.u)));
  odScene=odPlay($("#odKeyStage"),OD_KEY_SCENE);odKeyBox()}
 function odKeyBox(){const box=$("#odKeyBox");if(!box)return;
- if(!odIsDesk){box.innerHTML=window.claude?`<b>No key needed here.</b><p>In this version Prompt Lab runs through your Claude login.</p>`:`<b>Saving a key needs the Foldwise Mac app.</b><p>There it's locked in your Mac's Keychain and only ever sent to Anthropic. Everything else in Overdrive works without one.</p>`;return}
- box.innerHTML=odKey.hasKey?`<b>Key connected: •••• ${esc(odKey.last4||"")}</b><p>Stored in your Mac's Keychain. Foldwise never shows it again and only sends it to api.anthropic.com.</p><div class="od-row"><a class="od-btn hot" href="#od-lab">Open Prompt Lab</a><button class="od-btn" type="button" id="odKeyRm">Remove key</button></div>`
+ if(!odIsDesk){box.innerHTML=window.claude?`<b>No key needed here.</b><p>In this version Prompt Lab runs through your Claude login.</p>`:`<b>Saving a key needs the Engineerish Mac app.</b><p>There it's locked in your Mac's Keychain and only ever sent to Anthropic. Everything else in Overdrive works without one.</p>`;return}
+ box.innerHTML=odKey.hasKey?`<b>Key connected: •••• ${esc(odKey.last4||"")}</b><p>Stored in your Mac's Keychain. Engineerish never shows it again and only sends it to api.anthropic.com.</p><div class="od-row"><a class="od-btn hot" href="#od-lab">Open Prompt Lab</a><button class="od-btn" type="button" id="odKeyRm">Remove key</button></div>`
  :`<b>Paste your key</b><p>It's checked with one tiny request, then locked in your Mac's Keychain.</p><input class="od-keyin" id="odKeyIn" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" aria-label="API key"><div class="od-row"><button class="od-btn hot" type="button" id="odKeySave">Check and save</button></div><p class="od-err" id="odKeyErr" role="alert"></p>`;
  $("#odKeyRm")?.addEventListener("click",async()=>{await FOLD.key.remove();odKey={hasKey:false};toast("Key removed.");odKeyBox()});
  $("#odKeySave")?.addEventListener("click",async()=>{const c=odKeyCheck($("#odKeyIn").value);if(!c.ok){$("#odKeyErr").textContent=c.error;return}
