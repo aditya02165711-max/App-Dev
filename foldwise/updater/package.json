@@ -1,0 +1,11 @@
+{
+  "name": "foldwise-weekly-updater",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update": "node update.mjs"
+  },
+  "dependencies": {
+    "zod": "^3.25.0"
+  }
+}

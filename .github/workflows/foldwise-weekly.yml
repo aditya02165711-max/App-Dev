@@ -1,0 +1,38 @@
+name: Foldwise weekly ideas
+
+# Every Monday: read the week's tech news, write up to 3 new ideas, commit them to foldwise/feed/concepts.json.
+# The Mac app downloads that file, so new ideas show up for everyone without a new app version.
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC (11:30 in India)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  models: read # free GitHub Models calls with the built-in token, no paid API key
+
+concurrency: foldwise-weekly
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Write this week's ideas
+        working-directory: foldwise/updater
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm install --no-audit --no-fund
+          node update.mjs
+      - name: Commit the new feed
+        run: |
+          git config user.name "foldwise-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add foldwise/feed/concepts.json
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git commit -m "Foldwise: new ideas for the week of $(date -u +%F)"
+          git push
