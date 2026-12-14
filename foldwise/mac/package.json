@@ -1,0 +1,17 @@
+{
+  "name": "foldwise",
+  "productName": "Foldwise",
+  "version": "1.0.0",
+  "description": "Tech and AI, unfolded: 111+ ideas in three plain steps, with new ideas every Monday.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "node build.mjs --stage && electron .",
+    "dist": "node build.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^39.0.0",
+    "png2icons": "^2.0.1"
+  }
+}

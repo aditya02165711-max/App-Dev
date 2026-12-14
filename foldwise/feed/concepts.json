@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "week": "2026-12-14",
+  "generated": "2026-12-14T09:00:00Z",
+  "items": [
+    {
+      "id": "wk-model-collapse",
+      "g": "learn",
+      "n": "Model collapse",
+      "added": "2026-12-14",
+      "one": "Model collapse is what happens when AI learns mostly from text other AIs wrote: each copy gets a little blander and more wrong.",
+      "an": "Like photocopying a photocopy. The first copy looks fine, but after ten rounds the faces blur and the small print is gone.",
+      "s": [
+        "AI models learn from huge piles of text written by people: articles, reviews, forum answers.",
+        "Now AI writes a big share of what's online, so the next model's pile is full of AI-made text.",
+        "Learning from copies of copies, rare facts and unusual styles fade, and mistakes get repeated as if true."
+      ],
+      "ex": "If QuickCart trains its review-summary AI on reviews that were themselves written by AI, every summary starts to say the same polite, vague things.",
+      "eng": [
+        "We need to filter synthetic data out of the training set",
+        "Before teaching the model, the team removes text that was written by other AIs, so it learns from real people."
+      ],
+      "ask": "How much of our training data was written by people, and how do we check?",
+      "deep": "Researchers showed that models trained over several rounds on their own output lose the rare, unusual parts of the data first, then drift toward bland, repetitive answers. Some AI-made data is still useful when it is checked and mixed with real data. That is why human-written data, and proof of where data came from, is becoming more valuable.",
+      "kw": ["model collapse", "synthetic data", "ai-generated text", "training data", "data quality", "ai slop"],
+      "rel": ["training", "dataquality", "llm"],
+      "src": [
+        {"title": "AI is writing the equivalent of the public internet every 15 days", "url": "https://www.sid.ai/research/llm-output-vs-human-text"}
+      ],
+      "scene": {
+        "out": ["People write the pile", "AI writes into the pile", "Copies of copies blur"],
+        "cards": [
+          {"icon": "people", "text": "People's writing", "fill": "peach", "step": 0},
+          {"icon": "brain", "text": "Model learns", "fill": "butter", "step": 0},
+          {"icon": "doc", "text": "AI-made text online", "fill": "sky", "step": 1},
+          {"icon": "robot", "text": "Next model", "fill": "rose", "step": 2}
+        ],
+        "links": [
+          {"from": 0, "to": 1, "label": "learns from", "step": 0},
+          {"from": 1, "to": 2, "label": "writes", "step": 1},
+          {"from": 2, "to": 3, "label": "learns from", "step": 2}
+        ],
+        "chips": [
+          {"text": "rare facts ✓", "card": 1, "step": 0, "tone": "good"},
+          {"text": "rare facts fade", "card": 3, "step": 2, "tone": "bad"},
+          {"text": "same bland answer", "card": 3, "step": 2, "tone": "bad"}
+        ],
+        "notes": [
+          {"text": "a photocopy of a photocopy", "step": 2}
+        ]
+      }
+    },
+    {
+      "id": "wk-cve",
+      "g": "trust",
+      "n": "CVEs and security patches",
+      "added": "2026-12-14",
+      "one": "A CVE is a public ID number for a known security hole, so everyone can talk about the same problem and fix it fast.",
+      "an": "Like a product recall notice for a car part: it names the faulty part, says which models are affected, and points to the fix.",
+      "s": [
+        "Someone finds a weakness in software that many companies use, for example a tool that handles secure logins.",
+        "It gets a public ID, a CVE, and a severity score, so every team knows exactly which hole is meant and how bad it is.",
+        "Teams that use that software install the fix, called a patch. Until they do, attackers can use the published details."
+      ],
+      "ex": "When a CVE is published for a login library QuickCart uses, the engineers check which servers run it and patch those first, often the same day.",
+      "eng": [
+        "We're exposed to that CVE, it's a critical",
+        "A newly published security hole affects software we run, it's rated the most serious level, so fixing it jumps ahead of planned work."
+      ],
+      "ask": "Which of our systems use this software, and how soon can we patch it?",
+      "deep": "CVE stands for Common Vulnerabilities and Exposures. Each one has a number like CVE-2026-12345 and a severity score from 0 to 10 (CVSS). Teams keep a list of everything they depend on so they can answer 'are we affected?' in minutes. Most attacks use holes that already have a fix that nobody installed, which is why patching quickly matters.",
+      "kw": ["cve", "vulnerability", "patch", "security patch", "cvss", "zero-day", "exploit", "security advisory"],
+      "rel": ["security", "libraries", "incidents"],
+      "src": [
+        {"title": "CVE-2026-146431: Dropbear SSH timing leak allows extraction of an ECDSA private key", "url": "https://nvd.nist.gov/vuln/detail/cve-2026-146431"}
+      ],
+      "scene": {
+        "out": ["A hole is found", "It gets a public ID", "Teams install the patch"],
+        "cards": [
+          {"icon": "bug", "text": "Hole in a tool", "fill": "peach", "step": 0},
+          {"icon": "tag", "text": "CVE number", "fill": "butter", "step": 1},
+          {"icon": "server", "text": "Your servers", "fill": "sky", "step": 2},
+          {"icon": "shield", "text": "Patched", "fill": "mint", "step": 2}
+        ],
+        "links": [
+          {"from": 0, "to": 1, "label": "reported", "step": 1},
+          {"from": 1, "to": 2, "label": "are we affected?", "step": 2},
+          {"from": 2, "to": 3, "label": "install fix", "step": 2}
+        ],
+        "chips": [
+          {"text": "severity: high", "card": 1, "step": 1, "tone": "bad"},
+          {"text": "3 servers use it", "card": 2, "step": 2, "tone": "plain"},
+          {"text": "safe ✓", "card": 3, "step": 2, "tone": "good"}
+        ],
+        "notes": [
+          {"text": "a recall notice for software", "step": 1}
+        ]
+      }
+    },
+    {
+      "id": "wk-agent-skills",
+      "g": "useful",
+      "n": "Agent skills and rule files",
+      "added": "2026-12-14",
+      "one": "Skills are instruction files an AI agent reads before it works: your team's rules and steps, written down once and reused.",
+      "an": "Like the binder a new hire gets on day one: how we do things here, which steps to follow, what never to do.",
+      "s": [
+        "The team writes its rules and step-by-step recipes into short files, called skills or rule files.",
+        "When a task comes in, the agent loads the skill that fits and follows those steps.",
+        "The agent can still skip or bend a rule, so teams test it and keep a person checking important work."
+      ],
+      "ex": "QuickCart's support agent has a 'refund' skill: check the order, refund only under ₹500 on its own, and hand anything bigger to a person.",
+      "eng": [
+        "Put it in the skill file instead of the prompt",
+        "Write the rule once in a reusable instruction file the agent loads, rather than repeating it in every request."
+      ],
+      "ask": "Which rules must the agent never break, and how do we test that it follows them?",
+      "deep": "Skills keep long instructions out of every request: the agent only loads the ones a task needs. They are written in plain language, so people outside engineering can write and review them. Agents follow written rules most of the time, not every time, so rules that really matter belong in code or permissions too, not only in text.",
+      "kw": ["skills", "agent skills", "rule file", "claude.md", "instructions", "system prompt", "playbook"],
+      "rel": ["agents", "prompting", "guardrails"],
+      "src": [
+        {"title": "Opus and Sonnet keep breaking written rules in skills", "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models"}
+      ],
+      "scene": {
+        "out": ["Write the rules down", "The agent loads the skill", "Check it follows them"],
+        "cards": [
+          {"icon": "book", "text": "Skill file", "fill": "butter", "step": 0},
+          {"icon": "robot", "text": "AI agent", "fill": "sky", "step": 1},
+          {"icon": "person", "text": "Person checks", "fill": "mint", "step": 2}
+        ],
+        "links": [
+          {"from": 0, "to": 1, "label": "loads", "step": 1},
+          {"from": 1, "to": 2, "label": "big refunds", "step": 2}
+        ],
+        "chips": [
+          {"text": "refund under ₹500", "card": 0, "step": 0, "tone": "plain"},
+          {"text": "₹300 refunded ✓", "card": 1, "step": 1, "tone": "good"},
+          {"text": "₹2,000: ask a person", "card": 2, "step": 2, "tone": "bad"}
+        ],
+        "notes": [
+          {"text": "the new hire's binder", "step": 0}
+        ]
+      }
+    }
+  ]
+}
