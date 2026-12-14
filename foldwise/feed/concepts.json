@@ -1,7 +1,7 @@
 {
   "version": 1,
   "week": "2026-12-14",
-  "generated": "2026-12-14T09:00:00Z",
+  "generated": "2026-12-14T10:56:03.895Z",
   "items": [
     {
       "id": "wk-model-collapse",
@@ -22,31 +22,102 @@
       ],
       "ask": "How much of our training data was written by people, and how do we check?",
       "deep": "Researchers showed that models trained over several rounds on their own output lose the rare, unusual parts of the data first, then drift toward bland, repetitive answers. Some AI-made data is still useful when it is checked and mixed with real data. That is why human-written data, and proof of where data came from, is becoming more valuable.",
-      "kw": ["model collapse", "synthetic data", "ai-generated text", "training data", "data quality", "ai slop"],
-      "rel": ["training", "dataquality", "llm"],
+      "kw": [
+        "model collapse",
+        "synthetic data",
+        "ai-generated text",
+        "training data",
+        "data quality",
+        "ai slop"
+      ],
+      "rel": [
+        "training",
+        "dataquality",
+        "llm"
+      ],
       "src": [
-        {"title": "AI is writing the equivalent of the public internet every 15 days", "url": "https://www.sid.ai/research/llm-output-vs-human-text"}
+        {
+          "title": "AI is writing the equivalent of the public internet every 15 days",
+          "url": "https://www.sid.ai/research/llm-output-vs-human-text"
+        }
       ],
       "scene": {
-        "out": ["People write the pile", "AI writes into the pile", "Copies of copies blur"],
+        "out": [
+          "People write the pile",
+          "AI writes into the pile",
+          "Copies of copies blur"
+        ],
         "cards": [
-          {"icon": "people", "text": "People's writing", "fill": "peach", "step": 0},
-          {"icon": "brain", "text": "Model learns", "fill": "butter", "step": 0},
-          {"icon": "doc", "text": "AI-made text online", "fill": "sky", "step": 1},
-          {"icon": "robot", "text": "Next model", "fill": "rose", "step": 2}
+          {
+            "icon": "people",
+            "text": "People's writing",
+            "fill": "peach",
+            "step": 0
+          },
+          {
+            "icon": "brain",
+            "text": "Model learns",
+            "fill": "butter",
+            "step": 0
+          },
+          {
+            "icon": "doc",
+            "text": "AI-made text online",
+            "fill": "sky",
+            "step": 1
+          },
+          {
+            "icon": "robot",
+            "text": "Next model",
+            "fill": "rose",
+            "step": 2
+          }
         ],
         "links": [
-          {"from": 0, "to": 1, "label": "learns from", "step": 0},
-          {"from": 1, "to": 2, "label": "writes", "step": 1},
-          {"from": 2, "to": 3, "label": "learns from", "step": 2}
+          {
+            "from": 0,
+            "to": 1,
+            "label": "learns from",
+            "step": 0
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "writes",
+            "step": 1
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label": "learns from",
+            "step": 2
+          }
         ],
         "chips": [
-          {"text": "rare facts ✓", "card": 1, "step": 0, "tone": "good"},
-          {"text": "rare facts fade", "card": 3, "step": 2, "tone": "bad"},
-          {"text": "same bland answer", "card": 3, "step": 2, "tone": "bad"}
+          {
+            "text": "rare facts ✓",
+            "card": 1,
+            "step": 0,
+            "tone": "good"
+          },
+          {
+            "text": "rare facts fade",
+            "card": 3,
+            "step": 2,
+            "tone": "bad"
+          },
+          {
+            "text": "same bland answer",
+            "card": 3,
+            "step": 2,
+            "tone": "bad"
+          }
         ],
         "notes": [
-          {"text": "a photocopy of a photocopy", "step": 2}
+          {
+            "text": "a photocopy of a photocopy",
+            "step": 2
+          }
         ]
       }
     },
@@ -69,31 +140,104 @@
       ],
       "ask": "Which of our systems use this software, and how soon can we patch it?",
       "deep": "CVE stands for Common Vulnerabilities and Exposures. Each one has a number like CVE-2026-12345 and a severity score from 0 to 10 (CVSS). Teams keep a list of everything they depend on so they can answer 'are we affected?' in minutes. Most attacks use holes that already have a fix that nobody installed, which is why patching quickly matters.",
-      "kw": ["cve", "vulnerability", "patch", "security patch", "cvss", "zero-day", "exploit", "security advisory"],
-      "rel": ["security", "libraries", "incidents"],
+      "kw": [
+        "cve",
+        "vulnerability",
+        "patch",
+        "security patch",
+        "cvss",
+        "zero-day",
+        "exploit",
+        "security advisory"
+      ],
+      "rel": [
+        "security",
+        "libraries",
+        "incidents"
+      ],
       "src": [
-        {"title": "CVE-2026-146431: Dropbear SSH timing leak allows extraction of an ECDSA private key", "url": "https://nvd.nist.gov/vuln/detail/cve-2026-146431"}
+        {
+          "title": "CVE-2026-146431: Dropbear SSH timing leak allows extraction of an ECDSA private key",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-146431"
+        }
       ],
       "scene": {
-        "out": ["A hole is found", "It gets a public ID", "Teams install the patch"],
+        "out": [
+          "A hole is found",
+          "It gets a public ID",
+          "Teams install the patch"
+        ],
         "cards": [
-          {"icon": "bug", "text": "Hole in a tool", "fill": "peach", "step": 0},
-          {"icon": "tag", "text": "CVE number", "fill": "butter", "step": 1},
-          {"icon": "server", "text": "Your servers", "fill": "sky", "step": 2},
-          {"icon": "shield", "text": "Patched", "fill": "mint", "step": 2}
+          {
+            "icon": "bug",
+            "text": "Hole in a tool",
+            "fill": "peach",
+            "step": 0
+          },
+          {
+            "icon": "tag",
+            "text": "CVE number",
+            "fill": "butter",
+            "step": 1
+          },
+          {
+            "icon": "server",
+            "text": "Your servers",
+            "fill": "sky",
+            "step": 2
+          },
+          {
+            "icon": "shield",
+            "text": "Patched",
+            "fill": "mint",
+            "step": 2
+          }
         ],
         "links": [
-          {"from": 0, "to": 1, "label": "reported", "step": 1},
-          {"from": 1, "to": 2, "label": "are we affected?", "step": 2},
-          {"from": 2, "to": 3, "label": "install fix", "step": 2}
+          {
+            "from": 0,
+            "to": 1,
+            "label": "reported",
+            "step": 1
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "are we affected?",
+            "step": 2
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label": "install fix",
+            "step": 2
+          }
         ],
         "chips": [
-          {"text": "severity: high", "card": 1, "step": 1, "tone": "bad"},
-          {"text": "3 servers use it", "card": 2, "step": 2, "tone": "plain"},
-          {"text": "safe ✓", "card": 3, "step": 2, "tone": "good"}
+          {
+            "text": "severity: high",
+            "card": 1,
+            "step": 1,
+            "tone": "bad"
+          },
+          {
+            "text": "3 servers use it",
+            "card": 2,
+            "step": 2,
+            "tone": "plain"
+          },
+          {
+            "text": "safe ✓",
+            "card": 3,
+            "step": 2,
+            "tone": "good"
+          }
         ],
         "notes": [
-          {"text": "a recall notice for software", "step": 1}
+          {
+            "text": "a recall notice for software",
+            "step": 1
+          }
         ]
       }
     },
@@ -116,31 +260,2728 @@
       ],
       "ask": "Which rules must the agent never break, and how do we test that it follows them?",
       "deep": "Skills keep long instructions out of every request: the agent only loads the ones a task needs. They are written in plain language, so people outside engineering can write and review them. Agents follow written rules most of the time, not every time, so rules that really matter belong in code or permissions too, not only in text.",
-      "kw": ["skills", "agent skills", "rule file", "claude.md", "instructions", "system prompt", "playbook"],
-      "rel": ["agents", "prompting", "guardrails"],
+      "kw": [
+        "skills",
+        "agent skills",
+        "rule file",
+        "claude.md",
+        "instructions",
+        "system prompt",
+        "playbook"
+      ],
+      "rel": [
+        "agents",
+        "prompting",
+        "guardrails"
+      ],
       "src": [
-        {"title": "Opus and Sonnet keep breaking written rules in skills", "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models"}
+        {
+          "title": "Opus and Sonnet keep breaking written rules in skills",
+          "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models"
+        }
       ],
       "scene": {
-        "out": ["Write the rules down", "The agent loads the skill", "Check it follows them"],
+        "out": [
+          "Write the rules down",
+          "The agent loads the skill",
+          "Check it follows them"
+        ],
         "cards": [
-          {"icon": "book", "text": "Skill file", "fill": "butter", "step": 0},
-          {"icon": "robot", "text": "AI agent", "fill": "sky", "step": 1},
-          {"icon": "person", "text": "Person checks", "fill": "mint", "step": 2}
+          {
+            "icon": "book",
+            "text": "Skill file",
+            "fill": "butter",
+            "step": 0
+          },
+          {
+            "icon": "robot",
+            "text": "AI agent",
+            "fill": "sky",
+            "step": 1
+          },
+          {
+            "icon": "person",
+            "text": "Person checks",
+            "fill": "mint",
+            "step": 2
+          }
         ],
         "links": [
-          {"from": 0, "to": 1, "label": "loads", "step": 1},
-          {"from": 1, "to": 2, "label": "big refunds", "step": 2}
+          {
+            "from": 0,
+            "to": 1,
+            "label": "loads",
+            "step": 1
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "big refunds",
+            "step": 2
+          }
         ],
         "chips": [
-          {"text": "refund under ₹500", "card": 0, "step": 0, "tone": "plain"},
-          {"text": "₹300 refunded ✓", "card": 1, "step": 1, "tone": "good"},
-          {"text": "₹2,000: ask a person", "card": 2, "step": 2, "tone": "bad"}
+          {
+            "text": "refund under ₹500",
+            "card": 0,
+            "step": 0,
+            "tone": "plain"
+          },
+          {
+            "text": "₹300 refunded ✓",
+            "card": 1,
+            "step": 1,
+            "tone": "good"
+          },
+          {
+            "text": "₹2,000: ask a person",
+            "card": 2,
+            "step": 2,
+            "tone": "bad"
+          }
         ],
         "notes": [
-          {"text": "the new hire's binder", "step": 0}
+          {
+            "text": "the new hire's binder",
+            "step": 0
+          }
         ]
       }
     }
-  ]
+  ],
+  "repos": [
+    {
+      "repo": "anthropics/claude-cookbooks",
+      "name": "Claude Cookbooks",
+      "publisher": "Anthropic",
+      "group": "learn",
+      "unlocks": "Copy-paste recipes for real tasks: search over your docs, tool use, extraction, agents",
+      "for": [
+        "builder",
+        "student"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "git clone https://github.com/anthropics/claude-cookbooks"
+      },
+      "demo": [
+        [
+          "win",
+          "claude-cookbooks / capabilities",
+          "browser"
+        ],
+        [
+          "chips",
+          [
+            "RAG",
+            "Tool use",
+            "Extraction",
+            "Vision",
+            "Agents"
+          ]
+        ],
+        [
+          "click",
+          "Open: Summarise long PDFs"
+        ],
+        [
+          "cmd",
+          "jupyter notebook summarization.ipynb"
+        ],
+        [
+          "out",
+          "▶ cell 4: 38-page contract → 6 bullet summary"
+        ],
+        [
+          "say",
+          "Termination needs 60 days' notice. Renewal is automatic unless cancelled by 1 March."
+        ],
+        [
+          "ok",
+          "Working code you run, then change"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "anthropics/prompt-eng-interactive-tutorial",
+      "name": "Prompt engineering tutorial",
+      "publisher": "Anthropic",
+      "group": "learn",
+      "unlocks": "A free, hands-on course in writing prompts that work, with exercises that check your answer",
+      "for": [
+        "all"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/anthropics/prompt-eng-interactive-tutorial"
+      },
+      "demo": [
+        [
+          "win",
+          "Chapter 3 · Assigning roles",
+          "browser"
+        ],
+        [
+          "card",
+          "Exercise 3.1",
+          "Make Claude solve the maths problem correctly by giving it a role"
+        ],
+        [
+          "you",
+          "You are a careful maths teacher. Check each step before answering."
+        ],
+        [
+          "out",
+          "✓ Exercise passed"
+        ],
+        [
+          "bars",
+          [
+            [
+              "Ch 1 basics",
+              100
+            ],
+            [
+              "Ch 3 roles",
+              100
+            ],
+            [
+              "Ch 6 thinking",
+              40
+            ]
+          ]
+        ],
+        [
+          "ok",
+          "9 chapters, each with a graded exercise"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "anthropics/courses",
+      "name": "Anthropic courses",
+      "publisher": "Anthropic",
+      "group": "learn",
+      "unlocks": "Five free courses: API basics, prompting, real-world prompts, evaluations and tool use",
+      "for": [
+        "student",
+        "builder"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/anthropics/courses"
+      },
+      "demo": [
+        [
+          "win",
+          "anthropics/courses",
+          "browser"
+        ],
+        [
+          "table",
+          [
+            [
+              "Course",
+              "You learn"
+            ],
+            [
+              "API fundamentals",
+              "keys, models, streaming"
+            ],
+            [
+              "Prompt evaluations",
+              "grading answers at scale"
+            ],
+            [
+              "Tool use",
+              "letting Claude call functions"
+            ]
+          ]
+        ],
+        [
+          "click",
+          "Start: Tool use"
+        ],
+        [
+          "say",
+          "Lesson 1: Claude asks your code to run get_weather('Pune'), you send back the result."
+        ],
+        [
+          "ok",
+          "A free syllabus, in order"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "anthropics/claude-quickstarts",
+      "name": "Claude quickstarts",
+      "publisher": "Anthropic",
+      "group": "learn",
+      "unlocks": "Starter apps you can run and change: support agent, financial analyst, computer use",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "git clone https://github.com/anthropics/claude-quickstarts"
+      },
+      "demo": [
+        [
+          "win",
+          "~/claude-quickstarts",
+          "term"
+        ],
+        [
+          "cmd",
+          "cd customer-support-agent && npm run dev"
+        ],
+        [
+          "out",
+          "ready on http://localhost:3000"
+        ],
+        [
+          "win",
+          "Support agent · localhost",
+          "browser"
+        ],
+        [
+          "you",
+          "Can I change my delivery slot?"
+        ],
+        [
+          "cite",
+          "help-centre/delivery.md"
+        ],
+        [
+          "say",
+          "Yes, up to 2 hours before. Open Orders › Change slot."
+        ],
+        [
+          "ok",
+          "A whole app to learn from"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "microsoft/mcp-for-beginners",
+      "name": "MCP for beginners",
+      "publisher": "Microsoft",
+      "group": "learn",
+      "unlocks": "A free course on the Model Context Protocol with lessons in six languages",
+      "for": [
+        "student",
+        "builder"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/microsoft/mcp-for-beginners"
+      },
+      "demo": [
+        [
+          "win",
+          "mcp-for-beginners",
+          "browser"
+        ],
+        [
+          "chips",
+          [
+            "00 Intro",
+            "01 Concepts",
+            "03 First server",
+            "05 Security"
+          ]
+        ],
+        [
+          "click",
+          "03 · Build your first server"
+        ],
+        [
+          "cmd",
+          "npx @modelcontextprotocol/inspector node build/index.js"
+        ],
+        [
+          "out",
+          "tool add(a,b) → 5"
+        ],
+        [
+          "ok",
+          "From zero to your own MCP server"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/microsoft/mcp-for-beginners/HEAD/images/mcp-beginners.png",
+      "imgAlt": "MCP-for-beginners"
+    },
+    {
+      "repo": "coleam00/context-engineering-intro",
+      "name": "Context engineering template",
+      "publisher": "Cole Medin",
+      "group": "learn",
+      "unlocks": "A template that gives Claude Code the rules, examples and plan it needs to build a feature end to end",
+      "for": [
+        "builder",
+        "pm"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "git clone https://github.com/coleam00/Context-Engineering-Intro.git"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "chips",
+          [
+            "CLAUDE.md",
+            "INITIAL.md",
+            "examples/"
+          ]
+        ],
+        [
+          "cmd",
+          "/generate-prp INITIAL.md"
+        ],
+        [
+          "out",
+          "● wrote PRPs/email-agent.md (research, plan, checks)"
+        ],
+        [
+          "cmd",
+          "/execute-prp PRPs/email-agent.md"
+        ],
+        [
+          "out",
+          "✓ 14 files · tests pass"
+        ],
+        [
+          "ok",
+          "Plan first, then build, with checks"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "anthropics/claude-code",
+      "name": "Claude Code",
+      "publisher": "Anthropic",
+      "group": "official",
+      "unlocks": "The official repo: changelog, issues, plugins and example settings for Claude Code",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "npm install -g @anthropic-ai/claude-code"
+      },
+      "demo": [
+        [
+          "win",
+          "~/my-app",
+          "term"
+        ],
+        [
+          "cmd",
+          "claude"
+        ],
+        [
+          "you",
+          "The signup form accepts empty emails. Fix it and add a test."
+        ],
+        [
+          "out",
+          "● Read src/Signup.tsx\n● Edit src/Signup.tsx (+6 −1)\n● Write src/Signup.test.tsx"
+        ],
+        [
+          "out",
+          "✓ npm test: 23 passed"
+        ],
+        [
+          "ok",
+          "It reads, edits and tests your code"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "anthropics/claude-code-action",
+      "name": "Claude Code GitHub Action",
+      "publisher": "Anthropic",
+      "group": "official",
+      "unlocks": "@claude in your pull requests and issues: reviews, answers and fixes on GitHub",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "/install-github-app"
+      },
+      "demo": [
+        [
+          "win",
+          "Pull request #42 · github.com",
+          "browser"
+        ],
+        [
+          "you",
+          "@claude why does checkout fail on Safari?"
+        ],
+        [
+          "out",
+          "claude[bot] is working…"
+        ],
+        [
+          "say",
+          "Date.parse('2026-12-14 10:00') returns NaN in Safari. I switched to an ISO string and pushed a fix."
+        ],
+        [
+          "chips",
+          [
+            "1 commit",
+            "✓ checks passed"
+          ]
+        ],
+        [
+          "ok",
+          "A teammate inside GitHub"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "anthropics/anthropic-sdk-python",
+      "name": "Anthropic Python SDK",
+      "publisher": "Anthropic",
+      "group": "official",
+      "unlocks": "The official Python library for calling Claude from your own code",
+      "for": [
+        "builder",
+        "student"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "pip install anthropic"
+      },
+      "demo": [
+        [
+          "win",
+          "python",
+          "term"
+        ],
+        [
+          "cmd",
+          "from anthropic import Anthropic\nmsg = Anthropic().messages.create(model='claude-haiku-5-5', max_tokens=200,\n  messages=[{'role':'user','content':'Name 3 uses for a spreadsheet'}])"
+        ],
+        [
+          "out",
+          "1. Budgets  2. Inventory  3. Class grades"
+        ],
+        [
+          "ok",
+          "Claude in 4 lines of Python"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "anthropics/anthropic-sdk-typescript",
+      "name": "Anthropic TypeScript SDK",
+      "publisher": "Anthropic",
+      "group": "official",
+      "unlocks": "The official JavaScript and TypeScript library for calling Claude from web apps and servers",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "npm install @anthropic-ai/sdk"
+      },
+      "demo": [
+        [
+          "win",
+          "node",
+          "term"
+        ],
+        [
+          "cmd",
+          "const stream = client.messages.stream({ model, max_tokens: 300, messages })\nstream.on('text', t => process.stdout.write(t))"
+        ],
+        [
+          "out",
+          "Streaming… word by word, as it's written"
+        ],
+        [
+          "ok",
+          "Live, streaming answers in your web app"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "anthropics/claude-agent-sdk-python",
+      "name": "Claude Agent SDK (Python)",
+      "publisher": "Anthropic",
+      "group": "official",
+      "unlocks": "Build your own agent on the same engine as Claude Code: tools, files, permissions",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "pip install claude-agent-sdk"
+      },
+      "demo": [
+        [
+          "win",
+          "python",
+          "term"
+        ],
+        [
+          "cmd",
+          "async for m in query(prompt='Tidy the CSVs in ./data and report what changed'):\n    print(m)"
+        ],
+        [
+          "out",
+          "● Read data/sales.csv\n● Edit: fixed 14 dates, removed 3 duplicates\n● Write data/REPORT.md"
+        ],
+        [
+          "ok",
+          "Your own agent, in a few lines"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "anthropics/claude-agent-sdk-typescript",
+      "name": "Claude Agent SDK (TypeScript)",
+      "publisher": "Anthropic",
+      "group": "official",
+      "unlocks": "The same agent engine for Node and TypeScript projects",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "npm install @anthropic-ai/claude-agent-sdk"
+      },
+      "demo": [
+        [
+          "win",
+          "node",
+          "term"
+        ],
+        [
+          "cmd",
+          "for await (const m of query({ prompt: 'Find TODOs and open one issue per file' }))"
+        ],
+        [
+          "out",
+          "● Grep TODO → 9 matches in 4 files\n● 4 issues drafted"
+        ],
+        [
+          "ok",
+          "Agents inside your own tools"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "modelcontextprotocol/servers",
+      "name": "MCP reference servers",
+      "publisher": "MCP project",
+      "group": "build",
+      "unlocks": "Official example servers (files, git, memory, fetch, time) and a list of hundreds more",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/modelcontextprotocol/servers"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "cmd",
+          "claude mcp add memory -- npx -y @modelcontextprotocol/server-memory"
+        ],
+        [
+          "you",
+          "Remember: our launch is 3 March and Priya owns QA."
+        ],
+        [
+          "out",
+          "● memory.create_entities (2)"
+        ],
+        [
+          "you",
+          "Who owns QA?"
+        ],
+        [
+          "say",
+          "Priya, for the 3 March launch."
+        ],
+        [
+          "ok",
+          "Small servers you can read and copy"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "name": "MCP Python SDK",
+      "publisher": "MCP project",
+      "group": "build",
+      "unlocks": "Write your own MCP server in Python: a function becomes a tool Claude can call",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "pip install \"mcp[cli]\""
+      },
+      "demo": [
+        [
+          "win",
+          "server.py",
+          "term"
+        ],
+        [
+          "cmd",
+          "@mcp.tool()\ndef stock(sku: str) -> int:\n    return db.count(sku)"
+        ],
+        [
+          "cmd",
+          "claude mcp add shop -- uv run server.py"
+        ],
+        [
+          "you",
+          "How many SKU-118 are left?"
+        ],
+        [
+          "out",
+          "● shop.stock(sku='SKU-118') → 42"
+        ],
+        [
+          "say",
+          "42 left in stock."
+        ],
+        [
+          "ok",
+          "Your data, one decorator away"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "name": "MCP TypeScript SDK",
+      "publisher": "MCP project",
+      "group": "build",
+      "unlocks": "Write MCP servers and clients in TypeScript",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "npm install @modelcontextprotocol/sdk"
+      },
+      "demo": [
+        [
+          "win",
+          "server.ts",
+          "term"
+        ],
+        [
+          "cmd",
+          "server.registerTool('orders', { inputSchema: { day: z.string() } }, getOrders)"
+        ],
+        [
+          "you",
+          "How many orders came in yesterday?"
+        ],
+        [
+          "out",
+          "● shop.orders(day='2026-12-13') → 318"
+        ],
+        [
+          "ok",
+          "Any API, as a tool Claude can use"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "modelcontextprotocol/inspector",
+      "name": "MCP Inspector",
+      "publisher": "MCP project",
+      "group": "build",
+      "unlocks": "A visual tester for MCP servers: list tools, call them, see the raw messages",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "npx @modelcontextprotocol/inspector"
+      },
+      "demo": [
+        [
+          "win",
+          "MCP Inspector · localhost:6274",
+          "browser"
+        ],
+        [
+          "click",
+          "Connect"
+        ],
+        [
+          "chips",
+          [
+            "Tools 3",
+            "Resources 1",
+            "Prompts 0"
+          ]
+        ],
+        [
+          "click",
+          "Run tool: search(query='refund')"
+        ],
+        [
+          "out",
+          "→ 4 results · 120 ms"
+        ],
+        [
+          "ok",
+          "See exactly what Claude would see"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "name": "FastMCP",
+      "publisher": "Prefect",
+      "group": "build",
+      "unlocks": "The quickest way to build an MCP server in Python, with auth, testing and deploys",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "pip install fastmcp"
+      },
+      "demo": [
+        [
+          "win",
+          "app.py",
+          "term"
+        ],
+        [
+          "cmd",
+          "mcp = FastMCP('Weather')\n@mcp.tool\ndef forecast(city: str): ..."
+        ],
+        [
+          "cmd",
+          "fastmcp run app.py"
+        ],
+        [
+          "out",
+          "Server 'Weather' ready · 1 tool"
+        ],
+        [
+          "ok",
+          "A working server in 6 lines"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/PrefectHQ/fastmcp/main/docs/assets/images/servers-card.png",
+      "imgAlt": "Servers"
+    },
+    {
+      "repo": "lastmile-ai/mcp-agent",
+      "name": "mcp-agent",
+      "publisher": "LastMile AI",
+      "group": "build",
+      "unlocks": "Build agents from simple patterns (router, planner, evaluator) on top of MCP servers",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "uvx mcp-agent init"
+      },
+      "demo": [
+        [
+          "win",
+          "mcp-agent",
+          "term"
+        ],
+        [
+          "cmd",
+          "uvx mcp-agent init --template basic"
+        ],
+        [
+          "out",
+          "● agent: finder (fetch, filesystem)"
+        ],
+        [
+          "you",
+          "Summarise the README and save it to notes.md"
+        ],
+        [
+          "out",
+          "● fetch → filesystem.write notes.md"
+        ],
+        [
+          "ok",
+          "Proven agent patterns, ready to run"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/openai/swarm/main/assets/swarm_diagram.png?raw=true",
+      "imgAlt": ""
+    },
+    {
+      "repo": "github/github-mcp-server",
+      "name": "GitHub MCP server",
+      "publisher": "GitHub",
+      "group": "servers",
+      "unlocks": "Let Claude read and act on issues, pull requests and code across your repos",
+      "for": [
+        "builder",
+        "pm"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "claude mcp add --transport http github https://api.githubcopilot.com/mcp/"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "you",
+          "What's blocking the 2.0 release?"
+        ],
+        [
+          "out",
+          "● github.list_issues(label='2.0', state='open') → 5"
+        ],
+        [
+          "say",
+          "3 bugs and 2 reviews. The login crash (#311) blocks the rest."
+        ],
+        [
+          "ok",
+          "Your GitHub, in a chat"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "microsoft/playwright-mcp",
+      "name": "Playwright MCP",
+      "publisher": "Microsoft",
+      "group": "servers",
+      "unlocks": "Lets Claude drive a real browser: click, type, fill forms and test your site",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "claude mcp add playwright npx @playwright/mcp@latest"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "you",
+          "Sign up on localhost:3000 with a test email and tell me what breaks"
+        ],
+        [
+          "out",
+          "● browser_navigate → /signup\n● browser_type email\n● browser_click 'Create account'"
+        ],
+        [
+          "warn",
+          "Button stays disabled when the password has a space"
+        ],
+        [
+          "ok",
+          "A tester that never gets bored"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "upstash/context7",
+      "name": "Context7",
+      "publisher": "Upstash",
+      "group": "servers",
+      "unlocks": "Fresh library docs inside Claude, so it stops using old APIs",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "claude mcp add --transport http context7 https://mcp.context7.com/mcp"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "you",
+          "Add a Next.js 16 middleware for auth. use context7"
+        ],
+        [
+          "out",
+          "● context7.get-library-docs('/vercel/next.js', topic='proxy')"
+        ],
+        [
+          "say",
+          "In Next.js 16 middleware is now proxy.ts. Here's the file…"
+        ],
+        [
+          "ok",
+          "Code for the version you actually use"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/upstash/context7/master/public/cover.png?raw=true",
+      "imgAlt": "Cover"
+    },
+    {
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "name": "Chrome DevTools MCP",
+      "publisher": "Google Chrome",
+      "group": "servers",
+      "unlocks": "Claude inspects pages, network calls and speed in a real Chrome",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "claude mcp add chrome-devtools npx chrome-devtools-mcp@latest"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "you",
+          "Why is our homepage slow on mobile?"
+        ],
+        [
+          "out",
+          "● performance_start_trace\n● LCP 4.8 s · hero.png 2.1 MB"
+        ],
+        [
+          "bars",
+          [
+            [
+              "LCP before",
+              96
+            ],
+            [
+              "LCP after resize",
+              38
+            ]
+          ]
+        ],
+        [
+          "ok",
+          "Real measurements, not guesses"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "firecrawl/firecrawl-mcp-server",
+      "name": "Firecrawl MCP",
+      "publisher": "Firecrawl",
+      "group": "servers",
+      "unlocks": "Search, scrape and crawl websites into clean text Claude can read",
+      "for": [
+        "builder",
+        "creator"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/firecrawl/firecrawl-mcp-server"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "you",
+          "Get the pricing tables from these 3 competitor sites"
+        ],
+        [
+          "out",
+          "● firecrawl_scrape ×3 → markdown"
+        ],
+        [
+          "table",
+          [
+            [
+              "",
+              "Basic",
+              "Pro"
+            ],
+            [
+              "Site A",
+              "₹499",
+              "₹1,499"
+            ],
+            [
+              "Site B",
+              "free",
+              "₹999"
+            ]
+          ]
+        ],
+        [
+          "ok",
+          "Messy web pages, as clean data"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "exa-labs/exa-mcp-server",
+      "name": "Exa MCP",
+      "publisher": "Exa",
+      "group": "servers",
+      "unlocks": "Web search built for AI: find pages, companies and code examples",
+      "for": [
+        "builder",
+        "student"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/exa-labs/exa-mcp-server"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "you",
+          "Find 5 recent papers on small language models for phones"
+        ],
+        [
+          "out",
+          "● web_search_exa(numResults=5)"
+        ],
+        [
+          "cite",
+          "arxiv.org · 2026"
+        ],
+        [
+          "cite",
+          "research.google · 2026"
+        ],
+        [
+          "ok",
+          "Search results with sources"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "browserbase/mcp-server-browserbase",
+      "name": "Browserbase MCP",
+      "publisher": "Browserbase",
+      "group": "servers",
+      "unlocks": "Cloud browsers for Claude: browse, extract and act on sites without opening Chrome",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/browserbase/mcp-server-browserbase"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude",
+          "term"
+        ],
+        [
+          "you",
+          "Check if the Pune train on Friday has seats"
+        ],
+        [
+          "out",
+          "● browserbase_session_create\n● navigate · act: 'search Friday'\n● extract: seats"
+        ],
+        [
+          "say",
+          "12 seats left in 3A."
+        ],
+        [
+          "ok",
+          "A browser that runs in the cloud"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/browserbase/mcp-server-browserbase/HEAD/assets/cover.png",
+      "imgAlt": "cover"
+    },
+    {
+      "repo": "awslabs/mcp",
+      "name": "AWS MCP servers",
+      "publisher": "AWS Labs",
+      "group": "servers",
+      "unlocks": "A set of servers for AWS: docs, costs, CloudWatch logs, infrastructure as code",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/awslabs/mcp"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "you",
+          "Why did our AWS bill jump last month?"
+        ],
+        [
+          "out",
+          "● cost-explorer.get_cost_and_usage(by=service)"
+        ],
+        [
+          "bars",
+          [
+            [
+              "EC2",
+              72
+            ],
+            [
+              "S3",
+              18
+            ],
+            [
+              "NAT gateway",
+              55
+            ]
+          ]
+        ],
+        [
+          "say",
+          "A NAT gateway added ₹41,000. It's moving logs out of the VPC."
+        ],
+        [
+          "ok",
+          "Cloud questions, answered from your account"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/awslabs/mcp/HEAD/docs/images/root-readme/cline-chat-interface.png",
+      "imgAlt": ""
+    },
+    {
+      "repo": "cloudflare/mcp-server-cloudflare",
+      "name": "Cloudflare MCP",
+      "publisher": "Cloudflare",
+      "group": "servers",
+      "unlocks": "Ask about your Cloudflare sites, Workers, logs and docs",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/cloudflare/mcp-server-cloudflare"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude",
+          "term"
+        ],
+        [
+          "you",
+          "Which of my Workers errored the most today?"
+        ],
+        [
+          "out",
+          "● workers_analytics(errors, 24h)"
+        ],
+        [
+          "say",
+          "api-router: 214 errors, all from one bad deploy at 14:05."
+        ],
+        [
+          "ok",
+          "Your edge, in plain words"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "supabase-community/supabase-mcp",
+      "name": "Supabase MCP",
+      "publisher": "Supabase",
+      "group": "servers",
+      "unlocks": "Design tables, run SQL and read logs of your Supabase project from a chat",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "claude mcp add --transport http supabase https://mcp.supabase.com/mcp"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "you",
+          "Add a 'waitlist' table with email and created date"
+        ],
+        [
+          "out",
+          "● apply_migration create_waitlist"
+        ],
+        [
+          "table",
+          [
+            [
+              "column",
+              "type"
+            ],
+            [
+              "id",
+              "uuid"
+            ],
+            [
+              "email",
+              "text unique"
+            ],
+            [
+              "created_at",
+              "timestamptz"
+            ]
+          ]
+        ],
+        [
+          "ok",
+          "A database you can talk to"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "makenotion/notion-mcp-server",
+      "name": "Notion MCP",
+      "publisher": "Notion",
+      "group": "servers",
+      "unlocks": "Search, create and update Notion pages and databases from Claude",
+      "for": [
+        "pm",
+        "student"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/makenotion/notion-mcp-server"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude",
+          "term"
+        ],
+        [
+          "you",
+          "Turn today's meeting notes into tasks in our Sprint board"
+        ],
+        [
+          "out",
+          "● notion.search('meeting notes 14 Dec')\n● notion.create_pages ×4"
+        ],
+        [
+          "chips",
+          [
+            "Fix login",
+            "Write FAQ",
+            "Book demo",
+            "Price test"
+          ]
+        ],
+        [
+          "ok",
+          "Notes become tasks"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/makenotion/notion-mcp-server/HEAD/docs/images/integrations-creation.png",
+      "imgAlt": "Creating a Notion Integration token"
+    },
+    {
+      "repo": "GLips/Figma-Context-MCP",
+      "name": "Figma context MCP",
+      "publisher": "Framelink",
+      "group": "servers",
+      "unlocks": "Gives Claude the layout and styles of a Figma frame, so code matches the design",
+      "for": [
+        "builder",
+        "creator"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/GLips/Figma-Context-MCP"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "you",
+          "Build this screen: figma.com/design/…?node-id=12-4"
+        ],
+        [
+          "out",
+          "● get_figma_data → 18 layers, 3 colours, Inter 16/24"
+        ],
+        [
+          "out",
+          "● Write Pricing.tsx"
+        ],
+        [
+          "ok",
+          "Design to code, one link"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "czlonkowski/n8n-mcp",
+      "name": "n8n MCP",
+      "publisher": "Community",
+      "group": "servers",
+      "unlocks": "Claude builds, checks and fixes n8n automations using docs for 500+ nodes",
+      "for": [
+        "builder",
+        "pm"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/czlonkowski/n8n-mcp"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude",
+          "term"
+        ],
+        [
+          "you",
+          "When a form is filled, add the lead to Sheets and ping Slack"
+        ],
+        [
+          "out",
+          "● search_nodes(form, sheets, slack)\n● validate_workflow ✓"
+        ],
+        [
+          "chips",
+          [
+            "Form trigger",
+            "Google Sheets",
+            "Slack"
+          ]
+        ],
+        [
+          "ok",
+          "An automation, drafted and checked"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/czlonkowski/n8n-mcp/HEAD/docs/img/skills.png",
+      "imgAlt": "n8n-mcp Skills Setup"
+    },
+    {
+      "repo": "idosal/git-mcp",
+      "name": "GitMCP",
+      "publisher": "Community",
+      "group": "servers",
+      "unlocks": "Turns any GitHub repo into live docs Claude can read: swap github.com for gitmcp.io",
+      "for": [
+        "builder",
+        "student"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://gitmcp.io"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude",
+          "term"
+        ],
+        [
+          "card",
+          "Add a server",
+          "https://gitmcp.io/microsoft/playwright"
+        ],
+        [
+          "you",
+          "How do I take a full-page screenshot?"
+        ],
+        [
+          "out",
+          "● fetch_documentation → README, docs/api"
+        ],
+        [
+          "say",
+          "page.screenshot({ fullPage: true }). Here's the full example…"
+        ],
+        [
+          "ok",
+          "Docs for any repo, no setup"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "haris-musa/excel-mcp-server",
+      "name": "Excel MCP",
+      "publisher": "Community",
+      "group": "servers",
+      "unlocks": "Create and edit Excel files: formulas, charts, pivot tables, without Excel installed",
+      "for": [
+        "pm",
+        "student"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "claude mcp add excel -- uvx excel-mcp-server stdio"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude",
+          "term"
+        ],
+        [
+          "you",
+          "Make a budget sheet for a ₹50,000 event with a pie chart"
+        ],
+        [
+          "out",
+          "● create_workbook budget.xlsx\n● write_data · apply_formula SUM\n● create_chart (pie)"
+        ],
+        [
+          "bars",
+          [
+            [
+              "Venue",
+              40
+            ],
+            [
+              "Food",
+              30
+            ],
+            [
+              "AV",
+              15
+            ],
+            [
+              "Other",
+              15
+            ]
+          ]
+        ],
+        [
+          "ok",
+          "A real .xlsx, built for you"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "blazickjp/arxiv-mcp-server",
+      "name": "arXiv MCP",
+      "publisher": "Community",
+      "group": "servers",
+      "unlocks": "Search arXiv papers, download them and read them with Claude",
+      "for": [
+        "student"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "claude mcp add arxiv -- uvx arxiv-mcp-server"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude",
+          "term"
+        ],
+        [
+          "you",
+          "Find 3 papers on retrieval for long documents and summarise each in 2 lines"
+        ],
+        [
+          "out",
+          "● search_papers · download_paper ×3"
+        ],
+        [
+          "cite",
+          "arXiv:2601.0xxxx"
+        ],
+        [
+          "say",
+          "1. Chunk by heading, not length…"
+        ],
+        [
+          "ok",
+          "A research assistant for papers"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "hangwin/mcp-chrome",
+      "name": "Chrome MCP (extension)",
+      "publisher": "Community",
+      "group": "servers",
+      "unlocks": "Lets Claude use your own Chrome, with your logins: tabs, history, bookmarks, screenshots",
+      "for": [
+        "builder",
+        "creator"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/hangwin/mcp-chrome"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude",
+          "term"
+        ],
+        [
+          "you",
+          "Summarise the 6 tabs I have open about laptops"
+        ],
+        [
+          "out",
+          "● get_windows_and_tabs → 6\n● get_web_content ×6"
+        ],
+        [
+          "table",
+          [
+            [
+              "",
+              "Price",
+              "Battery"
+            ],
+            [
+              "Model A",
+              "₹78k",
+              "14 h"
+            ],
+            [
+              "Model B",
+              "₹92k",
+              "18 h"
+            ]
+          ]
+        ],
+        [
+          "warn",
+          "It sees your logged-in sites. Use with care."
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "oraios/serena",
+      "name": "Serena",
+      "publisher": "Oraios",
+      "group": "servers",
+      "unlocks": "Gives Claude IDE-style tools: find a symbol, its references, and edit by function, not by line",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/oraios/serena"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "you",
+          "Rename calcTotal to orderTotal everywhere"
+        ],
+        [
+          "out",
+          "● find_symbol calcTotal\n● find_referencing_symbols → 11\n● rename_symbol"
+        ],
+        [
+          "ok",
+          "Big code changes, done precisely"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "zilliztech/claude-context",
+      "name": "Claude Context",
+      "publisher": "Zilliz",
+      "group": "servers",
+      "unlocks": "Searches your whole codebase by meaning, so Claude finds the right files fast",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/zilliztech/claude-context"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "cmd",
+          "index_codebase ."
+        ],
+        [
+          "out",
+          "✓ 4,212 chunks indexed"
+        ],
+        [
+          "you",
+          "Where do we calculate delivery fees?"
+        ],
+        [
+          "out",
+          "● search_code('delivery fee') → pricing/fees.ts:40"
+        ],
+        [
+          "ok",
+          "Finds code by what it does"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/zilliztech/claude-context/HEAD/assets/claude-context.png",
+      "imgAlt": ""
+    },
+    {
+      "repo": "BeehiveInnovations/zen-mcp-server",
+      "name": "PAL MCP (formerly Zen)",
+      "publisher": "Beehive",
+      "group": "servers",
+      "unlocks": "Lets Claude ask other AI models for a second opinion, code review or debate",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/BeehiveInnovations/zen-mcp-server"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "you",
+          "Review this migration plan with a second model"
+        ],
+        [
+          "out",
+          "● pal.consensus (2 models)"
+        ],
+        [
+          "card",
+          "Agree",
+          "Run the backfill in batches of 10,000"
+        ],
+        [
+          "card",
+          "Disagree",
+          "One model wants a feature flag first"
+        ],
+        [
+          "ok",
+          "Two minds on one decision"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "hesreallyhim/awesome-claude-code",
+      "name": "Awesome Claude Code",
+      "publisher": "Community",
+      "group": "power",
+      "unlocks": "A hand-picked index of skills, hooks, commands and tools for Claude Code",
+      "for": [
+        "all"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/hesreallyhim/awesome-claude-code"
+      },
+      "demo": [
+        [
+          "win",
+          "awesome-claude-code",
+          "browser"
+        ],
+        [
+          "chips",
+          [
+            "Skills",
+            "Hooks",
+            "Slash commands",
+            "Workflows",
+            "Status lines"
+          ]
+        ],
+        [
+          "click",
+          "Hooks"
+        ],
+        [
+          "out",
+          "→ run tests after every edit · block edits to .env"
+        ],
+        [
+          "ok",
+          "A map of what people build"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "punkpeye/awesome-mcp-servers",
+      "name": "Awesome MCP servers",
+      "publisher": "Community",
+      "group": "power",
+      "unlocks": "The big list of MCP servers by category: browsers, databases, finance, design and more",
+      "for": [
+        "all"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/punkpeye/awesome-mcp-servers"
+      },
+      "demo": [
+        [
+          "win",
+          "awesome-mcp-servers",
+          "browser"
+        ],
+        [
+          "chips",
+          [
+            "Browser",
+            "Databases",
+            "Finance",
+            "Design",
+            "Search"
+          ]
+        ],
+        [
+          "click",
+          "Databases"
+        ],
+        [
+          "out",
+          "→ Postgres · SQLite · MongoDB · BigQuery …"
+        ],
+        [
+          "ok",
+          "Find a server for almost anything"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "travisvn/awesome-claude-skills",
+      "name": "Awesome Claude skills",
+      "publisher": "Community",
+      "group": "power",
+      "unlocks": "A guided list of Claude skills and how to use them in the app and Claude Code",
+      "for": [
+        "all"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/travisvn/awesome-claude-skills"
+      },
+      "demo": [
+        [
+          "win",
+          "awesome-claude-skills",
+          "browser"
+        ],
+        [
+          "card",
+          "What's a skill?",
+          "A folder of instructions Claude loads only when it needs it"
+        ],
+        [
+          "chips",
+          [
+            "Documents",
+            "Design",
+            "Data",
+            "Writing"
+          ]
+        ],
+        [
+          "ok",
+          "Skills, explained and listed"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "name": "Claude skills collection",
+      "publisher": "Composio",
+      "group": "power",
+      "unlocks": "Ready-made skills for documents, research, writing, data and app automation",
+      "for": [
+        "pm",
+        "creator"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/ComposioHQ/awesome-claude-skills"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude",
+          "term"
+        ],
+        [
+          "you",
+          "Use the meeting-insights skill on these 5 transcripts"
+        ],
+        [
+          "out",
+          "● skill: meeting-insights-analyzer"
+        ],
+        [
+          "bars",
+          [
+            [
+              "You talked",
+              62
+            ],
+            [
+              "Others talked",
+              38
+            ]
+          ]
+        ],
+        [
+          "say",
+          "You interrupted 7 times. Try asking one more question before proposing."
+        ],
+        [
+          "ok",
+          "Specialist know-how, one install"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "davila7/claude-code-templates",
+      "name": "Claude Code templates",
+      "publisher": "Community",
+      "group": "power",
+      "unlocks": "A catalog of agents, commands, hooks and MCP setups, each installable with one line",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "npx claude-code-templates@latest"
+      },
+      "demo": [
+        [
+          "win",
+          "~/my-app",
+          "term"
+        ],
+        [
+          "cmd",
+          "npx claude-code-templates@latest --agent development-tools/code-reviewer"
+        ],
+        [
+          "out",
+          "✓ added .claude/agents/code-reviewer.md"
+        ],
+        [
+          "you",
+          "Review my last commit"
+        ],
+        [
+          "out",
+          "● code-reviewer: 2 issues, 1 nit"
+        ],
+        [
+          "ok",
+          "Pick parts, skip the setup"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/davila7/claude-code-templates/HEAD/docs/images/readme/aitmpl-catalog-dark.png",
+      "imgAlt": "The aitmpl.com component catalog"
+    },
+    {
+      "repo": "ruvnet/claude-flow",
+      "name": "Ruflo (Claude Flow)",
+      "publisher": "rUv",
+      "group": "power",
+      "unlocks": "Runs teams of Claude Code agents that split a big job and share memory",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "npx ruflo@latest init"
+      },
+      "demo": [
+        [
+          "win",
+          "~/project",
+          "term"
+        ],
+        [
+          "cmd",
+          "npx ruflo@latest init"
+        ],
+        [
+          "out",
+          "● swarm: planner, coder ×2, tester"
+        ],
+        [
+          "bars",
+          [
+            [
+              "planner",
+              100
+            ],
+            [
+              "coder 1",
+              70
+            ],
+            [
+              "coder 2",
+              55
+            ],
+            [
+              "tester",
+              30
+            ]
+          ]
+        ],
+        [
+          "ok",
+          "Several agents on one big task"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/ruvnet/claude-flow/HEAD/docs/assets/ruflo-console-tour.gif",
+      "imgAlt": "Looping recording of the ruflo console: overview, swarm view and missions in a sample project"
+    },
+    {
+      "repo": "SuperClaude-Org/SuperClaude_Framework",
+      "name": "SuperClaude",
+      "publisher": "Community",
+      "group": "power",
+      "unlocks": "30 slash commands, 20 specialist agents and work modes for Claude Code",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "/plugin marketplace add SuperClaude-Org/superclaude-plugin-marketplace"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "cmd",
+          "/sc:brainstorm a habit-tracker app"
+        ],
+        [
+          "out",
+          "● 6 questions · 3 user stories"
+        ],
+        [
+          "cmd",
+          "/sc:implement streak counter"
+        ],
+        [
+          "out",
+          "✓ 3 files · tests pass"
+        ],
+        [
+          "ok",
+          "A full method, as commands"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "musistudio/claude-code-router",
+      "name": "Claude Code Router",
+      "publisher": "Community",
+      "group": "power",
+      "unlocks": "Points Claude Code at other model providers and routes each kind of task to the model you choose",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/musistudio/claude-code-router"
+      },
+      "demo": [
+        [
+          "win",
+          "Router",
+          "console"
+        ],
+        [
+          "table",
+          [
+            [
+              "Task",
+              "Model"
+            ],
+            [
+              "default",
+              "your main model"
+            ],
+            [
+              "background",
+              "a cheap model"
+            ],
+            [
+              "long context",
+              "a long-context model"
+            ]
+          ]
+        ],
+        [
+          "ok",
+          "One setup, many models"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/musistudio/claude-code-router/HEAD/blog/images/claude-code-router.png",
+      "imgAlt": "Claude Code Router Desktop dashboard"
+    },
+    {
+      "repo": "ryoppippi/ccusage",
+      "name": "ccusage",
+      "publisher": "Community",
+      "group": "power",
+      "unlocks": "Shows how much Claude Code you've used per day, session and model, from local logs",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "npx ccusage@latest"
+      },
+      "demo": [
+        [
+          "win",
+          "~",
+          "term"
+        ],
+        [
+          "cmd",
+          "npx ccusage@latest daily"
+        ],
+        [
+          "table",
+          [
+            [
+              "Date",
+              "Tokens",
+              "Cost"
+            ],
+            [
+              "12 Dec",
+              "1.2M",
+              "$3.10"
+            ],
+            [
+              "13 Dec",
+              "2.8M",
+              "$7.40"
+            ],
+            [
+              "14 Dec",
+              "0.6M",
+              "$1.50"
+            ]
+          ]
+        ],
+        [
+          "ok",
+          "Know where your usage goes"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "winfunc/opcode",
+      "name": "opcode",
+      "publisher": "Asterisk",
+      "group": "power",
+      "unlocks": "A desktop app for Claude Code: browse projects and sessions, custom agents, usage charts",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/winfunc/opcode"
+      },
+      "demo": [
+        [
+          "win",
+          "opcode",
+          "console"
+        ],
+        [
+          "chips",
+          [
+            "Projects",
+            "Agents",
+            "Usage",
+            "MCP"
+          ]
+        ],
+        [
+          "click",
+          "Projects › my-app › session 14 Dec"
+        ],
+        [
+          "out",
+          "↺ resume · checkpoints: 4"
+        ],
+        [
+          "ok",
+          "Claude Code with windows and buttons"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "siteboon/claudecodeui",
+      "name": "Claude Code UI (CloudCLI)",
+      "publisher": "Siteboon",
+      "group": "power",
+      "unlocks": "Use Claude Code from a browser or your phone: chat, files, git and terminal",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/siteboon/claudecodeui"
+      },
+      "demo": [
+        [
+          "win",
+          "CloudCLI · phone",
+          "browser"
+        ],
+        [
+          "you",
+          "Run the tests and show me what failed"
+        ],
+        [
+          "out",
+          "● Bash npm test\n✗ 1 failed: cart.spec.ts"
+        ],
+        [
+          "ok",
+          "Your coding agent, away from your desk"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/siteboon/claudecodeui/HEAD/public/screenshots/tools-modal.png",
+      "imgAlt": "Tools Settings Modal"
+    },
+    {
+      "repo": "smtg-ai/claude-squad",
+      "name": "Claude Squad",
+      "publisher": "Community",
+      "group": "power",
+      "unlocks": "Runs several Claude Code sessions side by side, each in its own copy of your code",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/smtg-ai/claude-squad"
+      },
+      "demo": [
+        [
+          "win",
+          "claude-squad",
+          "term"
+        ],
+        [
+          "table",
+          [
+            [
+              "Session",
+              "Task",
+              "State"
+            ],
+            [
+              "1",
+              "fix login",
+              "✓ ready"
+            ],
+            [
+              "2",
+              "dark mode",
+              "● working"
+            ],
+            [
+              "3",
+              "write docs",
+              "● working"
+            ]
+          ]
+        ],
+        [
+          "ok",
+          "Three tasks at once, no clashes"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/smtg-ai/claude-squad/HEAD/assets/screenshot.png",
+      "imgAlt": "Claude Squad Screenshot"
+    },
+    {
+      "repo": "eyaltoledano/claude-task-master",
+      "name": "Task Master",
+      "publisher": "Community",
+      "group": "power",
+      "unlocks": "Turns a product brief into a task list Claude works through one task at a time",
+      "for": [
+        "builder",
+        "pm"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "claude mcp add taskmaster-ai -- npx -y task-master-ai"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "you",
+          "Parse my PRD into tasks"
+        ],
+        [
+          "out",
+          "● parse_prd → 12 tasks, 4 with subtasks"
+        ],
+        [
+          "you",
+          "What's next?"
+        ],
+        [
+          "say",
+          "Task 3: set up the database. It depends on 1 and 2, both done."
+        ],
+        [
+          "ok",
+          "A plan Claude follows"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "sugyan/claude-code-webui",
+      "name": "Claude Code web UI",
+      "publisher": "Community",
+      "group": "power",
+      "unlocks": "A simple web chat for Claude Code that works on phones too",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/sugyan/claude-code-webui"
+      },
+      "demo": [
+        [
+          "win",
+          "localhost:8080",
+          "browser"
+        ],
+        [
+          "you",
+          "Explain this project's folder layout"
+        ],
+        [
+          "say",
+          "src/ has the app, api/ the server, tests/ mirrors src/."
+        ],
+        [
+          "ok",
+          "Claude Code, in a browser tab"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/sugyan/claude-code-webui/main/docs/images/screenshot-desktop-basic-dark.png",
+      "imgAlt": "Desktop Interface"
+    },
+    {
+      "repo": "github/spec-kit",
+      "name": "Spec Kit",
+      "publisher": "GitHub",
+      "group": "power",
+      "unlocks": "Spec-driven development: write what you want, Claude plans and builds it in steps",
+      "for": [
+        "builder",
+        "pm"
+      ],
+      "install": {
+        "kind": "link",
+        "value": "https://github.com/github/spec-kit"
+      },
+      "demo": [
+        [
+          "win",
+          "Claude Code",
+          "term"
+        ],
+        [
+          "cmd",
+          "/speckit.specify a photo album app sorted by date"
+        ],
+        [
+          "out",
+          "● spec.md · 5 user stories"
+        ],
+        [
+          "cmd",
+          "/speckit.plan  ›  /speckit.tasks  ›  /speckit.implement"
+        ],
+        [
+          "out",
+          "✓ 18 tasks done"
+        ],
+        [
+          "ok",
+          "Spec first, code second"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "yamadashy/repomix",
+      "name": "Repomix",
+      "publisher": "Community",
+      "group": "power",
+      "unlocks": "Packs a whole code folder into one AI-friendly file you can paste into any chat",
+      "for": [
+        "builder",
+        "student"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "npx repomix@latest"
+      },
+      "demo": [
+        [
+          "win",
+          "~/my-app",
+          "term"
+        ],
+        [
+          "cmd",
+          "npx repomix@latest"
+        ],
+        [
+          "out",
+          "✓ repomix-output.xml · 142 files · 61,200 tokens"
+        ],
+        [
+          "you",
+          "(paste) Where is the bug in checkout?"
+        ],
+        [
+          "ok",
+          "Your whole project in one file"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "https://raw.githubusercontent.com/yamadashy/repomix/HEAD/website/client/src/public/images/docs/repomix-file-usage-1.png",
+      "imgAlt": "Repomix File Usage 1"
+    },
+    {
+      "repo": "microsoft/markitdown",
+      "name": "MarkItDown",
+      "publisher": "Microsoft",
+      "group": "power",
+      "unlocks": "Turns PDFs, Word, PowerPoint, Excel and images into clean Markdown for Claude",
+      "for": [
+        "all"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "pip install 'markitdown[all]'"
+      },
+      "demo": [
+        [
+          "win",
+          "~",
+          "term"
+        ],
+        [
+          "cmd",
+          "markitdown quarterly-report.pptx > report.md"
+        ],
+        [
+          "out",
+          "✓ 24 slides → headings, bullets, tables"
+        ],
+        [
+          "ok",
+          "Any document, readable by AI"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    },
+    {
+      "repo": "mem0ai/mem0",
+      "name": "Mem0",
+      "publisher": "Mem0",
+      "group": "power",
+      "unlocks": "A memory layer for AI apps: remembers users' preferences across sessions",
+      "for": [
+        "builder"
+      ],
+      "install": {
+        "kind": "cmd",
+        "value": "pip install mem0ai"
+      },
+      "demo": [
+        [
+          "win",
+          "python",
+          "term"
+        ],
+        [
+          "cmd",
+          "m.add('I am vegetarian and live in Pune', user_id='asha')"
+        ],
+        [
+          "cmd",
+          "m.search('dinner ideas', user_id='asha')"
+        ],
+        [
+          "out",
+          "→ vegetarian · Pune"
+        ],
+        [
+          "ok",
+          "Apps that remember people"
+        ]
+      ],
+      "stars": 0,
+      "pushed": "",
+      "img": "",
+      "imgAlt": ""
+    }
+  ],
+  "reposUpdated": "2026-12-14"
 }
