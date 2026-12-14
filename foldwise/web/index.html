@@ -437,7 +437,7 @@ nav.inked a[aria-current=page]{background:none;box-shadow:none;animation:none}
 .usec h4 .ico{width:16px;height:16px;color:var(--acc)}
 .usec p{margin:0 0 6px;font-size:15px;line-height:1.55}.usec p:last-child{margin:0}
 .usec .say{font-family:"Caveat",cursive;font-size:21px;line-height:1.25;color:var(--teal)}
-.usec .ask{background:var(--card);border-radius:12px;padding:10px 12px}
+.usec .uask{background:var(--card);border-radius:12px;padding:10px 12px}
 .uwords{display:flex;flex-wrap:wrap;gap:6px}
 .chip.sm{min-height:34px;padding:5px 12px;font-size:13px}
 .uopts{display:grid;gap:8px}
@@ -530,6 +530,23 @@ nav a{padding:9px 11px;font-size:14.5px}
 @media (max-width:1180px){nav a{padding:9px 10px}nav a .ico{display:none}}
 .uopt .uw{display:none;font-weight:500;font-size:13px;color:var(--mut);margin-top:4px}.uopt:disabled .uw{display:block;animation:rise var(--motion-calm) var(--ease-enter) both}.uopt.dim{opacity:.8}
 .pxp .rtick{display:flex;margin:0;font-weight:600}
+
+/* ---------- step tiles that expand over the picture ---------- */
+.sx{position:absolute;z-index:6;left:10px;right:10px;bottom:10px;top:30%;overflow:auto;overscroll-behavior:contain;background:var(--unfold-bg);border-radius:20px;box-shadow:0 -18px 40px -18px #17203366,0 0 0 2px var(--acc);
+ clip-path:inset(0 round 20px);transition:clip-path var(--motion-unfold) var(--ease-fold)}
+.sx>*{opacity:0;transform:translateY(10px);transition:opacity var(--motion-calm),transform var(--motion-calm) var(--ease-enter)}
+.sx.open>*{opacity:1;transform:none;transition-delay:160ms}
+.sx .uin{transform:none;opacity:1;border-top:0;background:none;padding:4px 18px 18px}
+.sx .uin>*{opacity:1;transform:none}
+.sxh{position:sticky;top:0;z-index:1;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:16px 18px 12px;background:linear-gradient(var(--unfold-bg) 82%,#fbf8f300)}
+.sxh small{font-size:12px;font-weight:800;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.sxh p{margin:4px 0 0;font:600 17px/1.45 var(--fb)}
+.sxx{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform var(--motion-base) var(--ease-pop)}.sxx:hover{transform:rotate(90deg)}
+.ctl .sb{transition:opacity var(--motion-calm),transform var(--motion-calm) var(--ease-pop),background var(--motion-base),border-color var(--motion-base),color var(--motion-base)}
+.ctl.focus .sb:not(.cur){opacity:.35;transform:scale(.96)}
+.stage:has(.sx.open) .gl canvas{filter:saturate(.85) brightness(.97);transition:filter var(--motion-calm)}
+.ctl .sb:hover:not([aria-pressed=true]){transform:var(--lift);border-color:var(--ink)}
+@media (max-width:820px){.sx{top:8px;left:6px;right:6px;bottom:6px}}
 
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}
 </style>
@@ -1403,7 +1420,7 @@ function renderLesson(){const c=C[cur];renderRail();
  const steps=c.s||[c.an,c.one,c.ask];
  $("#steps").innerHTML=stepsMarkup(c,steps,p.out);
  $("#stepCtl").innerHTML=p.out.map((t,i)=>`<button class="sb" type="button" data-s="${i}" aria-pressed="${i===0}"><small>Step ${i+1}</small><span>${esc(t)}</span></button>`).join("")+`<button class="play" type="button" id="playBtn" aria-label="Play the three steps">${ico("pl")}</button>`;
- $$("#stepCtl .sb").forEach(b=>b.addEventListener("click",()=>setStage(+b.dataset.s)));bindSteps();
+ bindSteps();
  $("#playBtn").addEventListener("click",()=>auto?stopAuto():startAuto());
  const learner=S.path==="learner";
  $("#lBlocks").innerHTML=`<div class="blk wide"><h3>${ico("deep")}Go deeper</h3><p>${esc(c.deep)}</p></div>`;
@@ -2598,7 +2615,7 @@ const shuffle=(a,seed)=>a.map((x,i)=>[x,Math.sin(seed*99+i*7.3)]).sort((p,q)=>p[
 const LENS=[["book","Picture it"],["chat","When engineers talk about this part"],["cart","In QuickCart"]];
 function unfoldBody(c,steps,out,i){
  const ex=fill(c.ex.any||Object.values(c.ex)[0]||"");
- const lens=i===0?`<p>${esc(c.an)}</p>`:i===1?`<p class="say">"${esc(c.eng[0])}"</p><p>${esc(c.eng[1])}</p>`:`<p>${esc(ex)}</p><p class="ask"><b>Ask your team:</b> ${esc(c.ask)}</p>`;
+ const lens=i===0?`<p>${esc(c.an)}</p>`:i===1?`<p class="say">"${esc(c.eng[0])}"</p><p>${esc(c.eng[1])}</p>`:`<p>${esc(ex)}</p><p class="uask"><b>Ask your team:</b> ${esc(c.ask)}</p>`;
  const rail=out.map((t,k)=>`<button type="button" class="ud${k===i?" on":""}${k<i?" past":""}" data-go="${k}" aria-label="Open step ${k+1}: ${esc(t)}"><i>${k+1}</i><span>${esc(t)}</span></button>`).join(`<b class="uline" aria-hidden="true"></b>`);
  const words=stepWords(steps[i],c.id).map(id=>`<a class="chip sm" href="#learn-${id}">${esc(C[CI[id]].n)}</a>`).join("");
  let check;
@@ -2621,17 +2638,47 @@ function openStep(s,scroll){const el=$(`#steps .step[data-s="${s}"]`);if(!el)ret
  $$("#steps .step.open").forEach(x=>{if(x!==el){x.classList.remove("open");x.querySelector(".shead").setAttribute("aria-expanded","false")}});
  el.classList.add("open");el.querySelector(".shead").setAttribute("aria-expanded","true");setStage(s);
  if(scroll)setTimeout(()=>el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"}),reduce?0:240)}
-function bindSteps(){
- $$("#steps .shead").forEach(h=>h.addEventListener("click",()=>{const st=h.parentElement,s=+st.dataset.s;if(st.classList.contains("open")){st.classList.remove("open");h.setAttribute("aria-expanded","false");setStage(s)}else openStep(s)}));
- $$("#steps [data-go]").forEach(b=>b.addEventListener("click",()=>openStep(+b.dataset.go,true)));
- $$("#steps [data-done]").forEach(b=>b.addEventListener("click",()=>$("#markDone").click()));
- $$('#steps .uopts[data-kind="next"]').forEach(box=>box.querySelectorAll(".uopt").forEach(b=>b.addEventListener("click",()=>{
+function bindChecks(root){
+ root.querySelectorAll('.uopts[data-kind="next"]').forEach(box=>box.querySelectorAll(".uopt").forEach(b=>b.addEventListener("click",()=>{
   box.querySelectorAll(".uopt").forEach(o=>{o.disabled=true;o.classList.add(o.dataset.ok==="1"?"good":o===b?"bad":"dim")});
   const w=box.nextElementSibling;w.textContent=b.dataset.ok==="1"?"Right. Every answer is explained above.":"Not quite. Every answer is explained above.";w.className="uwhy show "+(b.dataset.ok==="1"?"good":"bad")})));
- $$('#steps .uopts[data-kind="order"]').forEach(box=>{let n=0;const w=box.nextElementSibling;box.querySelectorAll(".uopt").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.n)return;
+ root.querySelectorAll('.uopts[data-kind="order"]').forEach(box=>{let n=0;const w=box.nextElementSibling;box.querySelectorAll(".uopt").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.n)return;
   if(+b.dataset.k===n){b.dataset.n=++n;b.classList.add("good");if(n===3){w.textContent="All three in order. That's the whole idea, start to finish.";w.className="uwhy show good"}}
-  else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");w.textContent=`Not yet. Step ${n+1} is the one where: ${fill(C[cur].s?C[cur].s[n]:"")}`.replace(/: $/,".");w.className="uwhy show bad"}}))});
+  else{b.classList.toggle("shake",false);void b.offsetWidth;b.classList.add("shake");w.textContent=`Not yet. Step ${n+1} is the one where: ${fill(C[cur].s?C[cur].s[n]:"")}`.replace(/: $/,".");w.className="uwhy show bad"}}))});
+ root.querySelectorAll("[data-done]").forEach(b=>b.addEventListener("click",()=>$("#markDone").click()));
 }
+function bindSteps(){
+ $$("#steps .shead").forEach(h=>h.addEventListener("click",()=>{const st=h.parentElement,s=+st.dataset.s;if(st.classList.contains("open")){st.classList.toggle("open",false);h.setAttribute("aria-expanded","false");setStage(s)}else openStep(s)}));
+ $$("#steps [data-go]").forEach(b=>b.addEventListener("click",()=>openStep(+b.dataset.go,true)));
+ bindChecks($("#steps"));
+ $$("#stepCtl .sb").forEach(b=>{b.setAttribute("aria-haspopup","dialog");b.addEventListener("click",e=>{e.stopPropagation();openTile(+b.dataset.s)})});
+}
+
+/* step tiles under the picture: the tapped one grows into an expanded view over the picture; a click outside folds it back */
+let tileOpen=-1;
+function tileRect(s){const t=$(`#stepCtl .sb[data-s="${s}"]`),P=$("#sx");if(!t||!P)return "inset(0)";const a=t.getBoundingClientRect(),b=P.getBoundingClientRect();
+ return `inset(${Math.max(0,a.top-b.top)}px ${Math.max(0,b.right-a.right)}px ${Math.max(0,b.bottom-a.bottom)}px ${Math.max(0,a.left-b.left)}px round 14px)`}
+function openTile(s){const c=C[cur],steps=c.s||[c.an,c.one,c.ask],out=vizP.out;let P=$("#sx");
+ if(!P){$(".stage").insertAdjacentHTML("beforeend",'<div class="sx" id="sx" role="dialog" aria-modal="false" hidden></div>');P=$("#sx")}
+ if(tileOpen===s)return closeTile();
+ const was=tileOpen;tileOpen=s;stopAuto();setStage(s);
+ P.setAttribute("aria-label",`Step ${s+1}: ${out[s]}`);
+ P.innerHTML=`<div class="sxh"><div><small>Step ${s+1} of 3 · ${esc(out[s])}</small><p>${esc(fill(steps[s]))}</p></div><button type="button" class="sxx" aria-label="Close and go back to the picture">${ico("x")}</button></div>${unfoldBody(c,steps,out,s)}`;
+ P.querySelector(".sxx").addEventListener("click",closeTile);
+ P.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();openTile(+b.dataset.go)}));
+ bindChecks(P);
+ $("#stepCtl").classList.add("focus");$$("#stepCtl .sb").forEach(b=>b.classList.toggle("cur",+b.dataset.s===s));
+ P.hidden=false;
+ if(was<0&&!reduce){P.style.transition="none";P.style.clipPath=tileRect(s);P.classList.toggle("open",false);void P.offsetWidth;P.style.transition=""}
+ P.style.clipPath="inset(0 round 20px)";P.classList.add("open");P.scrollTop=0;
+ setTimeout(()=>P.querySelector(".sxx").focus({preventScroll:true}),reduce?0:200)}
+function closeTile(){const P=$("#sx");if(tileOpen<0||!P)return;const s=tileOpen;tileOpen=-1;
+ P.style.clipPath=tileRect(s);P.classList.toggle("open",false);$("#stepCtl").classList.toggle("focus",false);$$("#stepCtl .sb").forEach(b=>b.classList.toggle("cur",false));
+ const t=$(`#stepCtl .sb[data-s="${s}"]`);
+ setTimeout(()=>{if(tileOpen<0){P.hidden=true;P.innerHTML=""}if(t&&document.activeElement===document.body)t.focus({preventScroll:true})},reduce?0:420)}
+document.addEventListener("pointerdown",e=>{if(tileOpen>=0&&!e.target.closest("#sx,#stepCtl .sb"))closeTile()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&tileOpen>=0){const s=tileOpen;closeTile();const t=$(`#stepCtl .sb[data-s="${s}"]`);if(t)t.focus()}});
+addEventListener("hashchange",()=>{tileOpen=-1;const P=$("#sx");if(P){P.hidden=true;P.classList.toggle("open",false)}});
 /* ---------- PM practice: the course's three modules, each exercise in three steps (learn, try, write) ---------- */
 const PMODS=[["role","The PM role","What a product manager owns, and what they leave to others."],["mind","The PM mindset","Problems before solutions, the right number, and calls with imperfect data."],["users","Understanding users","Questions that get honest answers, and turning them into insight."]];
 const PX=[

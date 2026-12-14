@@ -294,7 +294,7 @@ function renderLesson(){const c=C[cur];renderRail();
  const steps=c.s||[c.an,c.one,c.ask];
  $("#steps").innerHTML=stepsMarkup(c,steps,p.out);
  $("#stepCtl").innerHTML=p.out.map((t,i)=>`<button class="sb" type="button" data-s="${i}" aria-pressed="${i===0}"><small>Step ${i+1}</small><span>${esc(t)}</span></button>`).join("")+`<button class="play" type="button" id="playBtn" aria-label="Play the three steps">${ico("pl")}</button>`;
- $$("#stepCtl .sb").forEach(b=>b.addEventListener("click",()=>setStage(+b.dataset.s)));bindSteps();
+ bindSteps();
  $("#playBtn").addEventListener("click",()=>auto?stopAuto():startAuto());
  const learner=S.path==="learner";
  $("#lBlocks").innerHTML=`<div class="blk wide"><h3>${ico("deep")}Go deeper</h3><p>${esc(c.deep)}</p></div>`;
