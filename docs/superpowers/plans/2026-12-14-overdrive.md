@@ -98,7 +98,7 @@
 
 - [ ] **Step 1:** Extend shots: `#od-missions` lists 14 grouped by 5 levels; open each mission, click steps 1–3, assert scene root has children and no errors; "Try it" calls `FOLD.open` (stubbed) with the mission `link`, or `window.open` on web; finishing the check marks done and the Home count rises by 1.
 - [ ] **Step 2:** Run → FAIL.
-- [ ] **Step 3:** Implement mission view reusing the 3-step rail pattern from `unfold.js` (See it / Try it / Level up) and its explained check. One scene per mission (14), dark paper palette, typed-text + cursor helper shared in `od-scenes.js`; every scene renders its final frame instantly under reduced motion.
+- [ ] **Step 3:** Implement mission view reusing the 3-step rail pattern from `unfold.js` (See it / Try it / Level up) and its explained check. One scene per mission (14), dark paper palette, typed-text + cursor helper shared in `od-scenes.js`; every scene renders its final frame instantly under reduced motion. "Try it" also opens the coach: `FOLD.coach.show(...)` on Mac, otherwise a sticky `.od-coach` panel in the page with the same Next/Back/Done (shots assert it appears on web).
 - [ ] **Step 4:** Rerun → PASS.
 - [ ] **Step 5:** Commit `Overdrive: 14 missions with animated results`.
 
