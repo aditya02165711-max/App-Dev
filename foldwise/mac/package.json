@@ -1,14 +1,14 @@
 {
   "name": "foldwise",
   "productName": "Clicked",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Where tech and AI click: 111+ ideas in three plain steps, with new ideas every Monday.",
   "main": "main.js",
   "private": true,
   "scripts": {
     "start": "node build.mjs --stage && electron .",
     "dist": "node build.mjs",
-    "test": "node --test test/"
+    "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
     "@electron/packager": "^18.3.6",

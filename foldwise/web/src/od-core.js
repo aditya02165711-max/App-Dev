@@ -34,3 +34,23 @@ function odCheckData(d){const out=[],need=(o,ks,w)=>ks.forEach(k=>{if(o[k]===und
   if(t.url)https(t.url,`toolkit ${t.id}`)});
  (d.lab||[]).forEach(l=>{need(l,["id","prompt","answers","outA","outB"],"lab");uniq(l.id,"lab")});
  return out}
+/* the repo shelf comes from the weekly feed (the internet), so every entry is checked and capped before use; bad ones are dropped */
+const OD_OPS=["win","you","say","cmd","out","ok","warn","cite","chips","card","click","field","table","bars"],OD_GROUPS={learn:"Learn the ropes",official:"Official tools",build:"Build your own MCP",servers:"MCP servers",power:"Power tools for Claude Code"};
+const odFor4=f=>{f=(Array.isArray(f)?f:[]).filter(x=>["all","pm","student","builder","creator"].includes(x)).slice(0,4);return f.length?f:["builder"]};
+function odCheckRepos(list){const out=[],seen=new Set(),s=(v,n)=>typeof v==="string"&&v.trim()?v.slice(0,n):null,https=u=>typeof u==="string"&&/^https:\/\/[^\s"'<>()]+$/.test(u)&&u.length<500;
+ if(!Array.isArray(list))return out;
+ for(const r of list.slice(0,120)){try{
+  const repo=s(r.repo,100);if(!repo||!/^[\w.-]+\/[\w.-]+$/.test(repo)||seen.has(repo.toLowerCase()))continue;
+  const name=s(r.name,60),pub=s(r.publisher,40),unlocks=s(r.unlocks,160);if(!name||!pub||!unlocks)continue;
+  const kind=r.install&&r.install.kind,value=r.install&&s(r.install.value,220);if(!value||!(kind==="cmd"||kind==="link"&&https(value)))continue;
+  const demo=(Array.isArray(r.demo)?r.demo:[]).slice(0,10).map(op=>{if(!Array.isArray(op)||!OD_OPS.includes(op[0]))return null;const [k,a,b]=op;
+   if(k==="chips")return Array.isArray(a)?[k,a.slice(0,6).map(x=>String(x).slice(0,40))]:null;
+   if(k==="table")return Array.isArray(a)?[k,a.slice(0,6).map(row=>Array.isArray(row)?row.slice(0,4).map(x=>String(x).slice(0,40)):[])]:null;
+   if(k==="bars")return Array.isArray(a)?[k,a.slice(0,6).map(([l,p])=>[String(l).slice(0,30),Math.max(0,Math.min(100,+p||0))])]:null;
+   const A=s(a,400);if(!A)return null;return b===undefined?[k,A]:[k,A,String(b).slice(0,200)]}).filter(Boolean);
+  if(demo.length<3)continue;
+  seen.add(repo.toLowerCase());
+  out.push({repo,name,publisher:pub,group:OD_GROUPS[r.group]?r.group:"power",unlocks,for:odFor4(r.for),
+   install:{kind,value},demo,stars:Number.isFinite(+r.stars)&&+r.stars>0?Math.round(+r.stars):0,pushed:/^\d{4}-\d\d-\d\d/.test(r.pushed||"")?r.pushed.slice(0,10):"",img:https(r.img)?r.img:"",imgAlt:s(r.imgAlt,120)||""})
+ }catch(e){}}
+ return out}

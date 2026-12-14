@@ -30,6 +30,9 @@ function odSetMode(on){odWant=on;
   return Promise.all(openA.map(a=>a.finished))}).then(()=>{if(odFold===f)done()}).catch(()=>{})}
 addEventListener("hashchange",()=>{const v=curView();if(v!=="od"){S.od.last=location.hash.slice(1)||"start";S.od.on=false}else S.od.on=true;save();odSyncToggle()});
 
+/* smooth swaps: the page content cross-fades and slides (View Transitions) instead of jumping; instant under reduced motion */
+let odShown=false;
+function odVT(paint){if(reduce||!document.startViewTransition||!odShown){paint();return}document.startViewTransition(paint)}
 /* routing inside the view: #od, #od-missions, #od-m-<slug>, #od-toolkit, #od-lab, #od-key */
 function odRoute(sub){odStop();odCoachHide();sub=sub||"";
  if(sub.startsWith("m-")&&!OD_M["od-"+sub.slice(2)])return go("od-missions");
@@ -37,10 +40,24 @@ function odRoute(sub){odStop();odCoachHide();sub=sub||"";
  S.od.sub=sub;S.od.on=true;save();odSyncToggle();
  const sec=sub.startsWith("m-")?"missions":sub;
  $$("#odNav a").forEach(a=>a.getAttribute("href")===(sec?"#od-"+sec:"#od")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
- const root=$("#odView");
- if(sub==="")odHome(root);else if(sub==="missions")odMissions(root);else if(sub==="toolkit")odToolkit(root);else if(sub==="lab")odLab(root);else if(sub==="key")odKeyView(root);else odMission(root,"od-"+sub.slice(2));
- root.insertAdjacentHTML("beforeend",odStatus());
- if(!reduce)$$(".od-grid>*",root).forEach((e,i)=>{e.style.setProperty("--i",i);e.parentElement.classList.add("stagger")})}
+ const root=$("#odView"),first=!odShown;
+ odVT(()=>{if(sub==="")odHome(root);else if(sub==="missions")odMissions(root);else if(sub==="toolkit")odToolkit(root);else if(sub==="lab")odLab(root);else if(sub==="key")odKeyView(root);else odMission(root,"od-"+sub.slice(2));
+  root.insertAdjacentHTML("beforeend",odStatus());
+  if(!reduce&&first)$$(".od-grid>*",root).forEach((e,i)=>{e.style.setProperty("--i",Math.min(i,12));e.parentElement.classList.add("stagger")})});
+ odShown=true;odTourSoon(sub)}
+addEventListener("hashchange",()=>{if(curView()!=="od")odShown=false});
+
+/* first-visit tutorial for every Overdrive section (replay any time with the ? button) */
+const odTourKey=(sub=S.od.sub||"")=>"od-"+(sub===""?"home":sub.startsWith("m-")?"mission":sub);
+Object.defineProperty(TOURS,"od",{get:()=>TOURS[odTourKey()]});
+function odTourSoon(sub){const k=odTourKey(sub);if(S.tips[k])return;setTimeout(()=>{if(curView()==="od"&&odTourKey()===k&&!S.tips[k]&&!tourV)startTour(k)},1100)}
+Object.assign(TOURS,{
+ "od-home":[[".odtog","Two modes, one app","Clicked teaches the ideas. Overdrive, this dark side, teaches you to get far more out of your Claude plan. Flip between them here or with ⌘O."],["#odNav","Five sections","Home, Missions, Toolkit, Prompt Lab and Your key. Each one has its own short tour the first time you open it."],["#odView .od-box.hot","Start here","Your next mission. Each takes about 5 minutes: watch it, do it for real, then learn the pro move."],["#odView .od-meter","Your progress","Fills as you finish missions. They also count toward your weekly goal."],["#tourBtn","Replay any tour","This button shows the tour for whatever page you're on."]],
+ "od-missions":[["#odView .od-lvl","Five levels","From better prompts, through research and connected apps, to building with Claude Code and your own key."],["#odView .od-grid .od-box","One mission per card","Ticked cards are done. You can replay any of them."]],
+ "od-mission":[["#odView .od-tabs","Three steps","See it shows the result. Try it sends you to do it in Claude with a coach card. Level up is the pro move."],["#odStage","Watch it happen","A short replay of the real screen. Press replay to watch again."],["#odStep","What to do","Plain instructions for this step, and the Next button."],["#odCheck","Finish with a check","After Level up, one question. Get it right and the mission is done."]],
+ "od-toolkit":[["#odView .od-tabs","Three shelves","Connectors plug Claude into your apps. Repos are 40+ free projects, refreshed every Monday. Skills teach Claude new jobs."],["#odQ","Search or filter","Type what you need (slides, github, database) or pick who it's for."],["#odTools .od-tool","Open any card","See it at work: an example run and the project's own picture, plus the one line that installs it."]],
+ "od-lab":[["#odP","Paste a real prompt","Something you'd normally type, or tap an example above."],["#odAudit","Check it","The Lab finds which of six pieces are missing: role, context, audience, example, format, finish line."],["#odGaps","Fill the gaps","Answer one short question per gap and watch the better prompt build itself."]],
+ "od-key":[["#odView .od-steps","The steps","Each step of getting a key, with a button that opens the right page."],["#odKeyStage","Watch it first","A replay of the Console screens, so nothing surprises you."],["#odKeyBox","Paste it here","Optional. It's encrypted in your Mac's Keychain and only used for live runs in the Lab."]]});
 const odDoneN=()=>OD_MISSIONS.filter(m=>S.od.done[m.id]).length;
 const odNext=()=>OD_MISSIONS.find(m=>!S.od.done[m.id]);
 function odStatus(){return `<div class="od-status" aria-label="Status"><span>mode <b>overdrive</b></span><span>missions <b>${odDoneN()}/${OD_MISSIONS.length}</b></span><span>key <b class="${odKey.hasKey?"on":""}">${odKey.hasKey?"•••• "+esc(odKey.last4||""):window.claude?"claude.ai login":"none (optional)"}</b></span><span>model <b>${OD_PRICE.model}</b></span></div>
@@ -48,7 +65,7 @@ function odStatus(){return `<div class="od-status" aria-label="Status"><span>mod
 
 /* home */
 function odHome(root){const nx=odNext(),n=odDoneN();
- root.innerHTML=`<span class="od-k">foldwise overdrive</span><h1>Get 10x more out of your Claude plan<span class="od-cursor"></span></h1>
+ root.innerHTML=`<span class="od-k">clicked overdrive</span><h1>Get 10x more out of your Claude plan<span class="od-cursor"></span></h1>
  <p class="od-lead">You're paying for Claude. Most people use a tenth of it. 14 short missions take you from average answers to research, connected apps, Claude Code and your own tools, and every mission shows you the result first.</p>
  <div class="od-meter" aria-label="${n} of ${OD_MISSIONS.length} missions done"><i style="width:${Math.max(2,n/OD_MISSIONS.length*100)}%"></i></div>
  <div class="od-grid">
@@ -108,25 +125,32 @@ if(FOLD)FOLD.onCommand(c=>{if(c==="od:toggle")odSetMode(curView()!=="od");else i
 
 /* toolkit */
 let odTab="connectors",odQ="",odFor="",odOpenT="";
-function odToolkit(root){root.innerHTML=`<span class="od-k">toolkit</span><h1>Make your Claude do more</h1><p class="od-lead">Connectors plug Claude into your apps. Repos and skills teach it new tricks. Each card shows what it unlocks and how to add it.</p>
+function odToolkit(root){const upd=(savedFeed()||{}).reposUpdated;root.innerHTML=`<span class="od-k">toolkit</span><h1>Make your Claude do more</h1><p class="od-lead">Connectors plug Claude into your apps. Repos and skills teach it new tricks. Open any card to see it at work and the one line that adds it.</p>
+ ${odTab==="repos"?`<p class="od-fresh">${OD_TOOLKIT.filter(t=>t.tab==="repos").length} repos · refreshed every Monday${upd?` · last refresh ${esc(upd)}`:""}</p>`:""}
  <div class="od-tabs" role="tablist">${Object.entries(OD_TABS).map(([k,v])=>`<button class="od-tab" role="tab" type="button" data-t="${k}" aria-selected="${k===odTab}">${esc(v)} <span class="n">${OD_TOOLKIT.filter(t=>t.tab===k).length}</span></button>`).join("")}</div>
  <div class="od-tools"><input class="od-search" id="odQ" type="search" placeholder="search: drive, github, slides…" aria-label="Search the toolkit" value="${esc(odQ)}">${Object.entries(OD_FOR).map(([k,v])=>`<button class="od-chipbtn" type="button" data-f="${k}" aria-pressed="${odFor===k}">${esc(v)}</button>`).join("")}</div>
  <div class="od-grid" id="odTools"></div>`;
- $$("[data-t]",root).forEach(b=>b.addEventListener("click",()=>{odTab=b.dataset.t;odOpenT="";odToolkit(root);root.insertAdjacentHTML("beforeend",odStatus())}));
+ $$("[data-t]",root).forEach(b=>b.addEventListener("click",()=>{odTab=b.dataset.t;odOpenT="";odVT(()=>{odToolkit(root);root.insertAdjacentHTML("beforeend",odStatus())})}));
  $$("[data-f]",root).forEach(b=>b.addEventListener("click",()=>{odFor=odFor===b.dataset.f?"":b.dataset.f;$$("[data-f]",root).forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.f===odFor)));odTools()}));
  $("#odQ").addEventListener("input",e=>{odQ=e.target.value;odTools()});odTools()}
+const odStars=n=>n>=1000?(n/1000).toFixed(n>=1e4?0:1)+"k":String(n);
+function odToolCard(t){return `<div class="od-box od-tool${odOpenT===t.id?" open":""}" data-id="${esc(t.id)}"><span class="pub">${esc(t.publisher)} · ${esc(t.where.join(", "))}${t.stars?` · ★ ${odStars(t.stars)}`:""}</span><h3>${esc(t.name)}</h3><p>${esc(t.unlocks)}</p><div class="tags">${t.for.map(f=>`<span>${esc(OD_FOR[f])}</span>`).join("")}${t.img?`<span class="pic">▣ picture</span>`:""}</div>${odOpenT===t.id?odToolDetail(t):`<button class="od-btn" type="button" data-open style="margin-top:10px;align-self:flex-start">${t.demo?"See it work":"How to use it"}</button>`}</div>`}
 function odToolMatch(t){const q=odQ.trim().toLowerCase();return t.tab===odTab&&(!odFor||t.for.includes(odFor)||t.for.includes("all"))&&(!q||(t.name+" "+t.unlocks+" "+t.publisher).toLowerCase().includes(q))}
 function odTools(){odStop();const list=OD_TOOLKIT.filter(odToolMatch),g=$("#odTools");
- g.innerHTML=list.length?list.map(t=>`<div class="od-box od-tool${odOpenT===t.id?" open":""}" data-id="${esc(t.id)}"><span class="pub">${esc(t.publisher)} · ${esc(t.where.join(", "))}</span><h3>${esc(t.name)}</h3><p>${esc(t.unlocks)}</p><div class="tags">${t.for.map(f=>`<span>${esc(OD_FOR[f])}</span>`).join("")}</div>${odOpenT===t.id?odToolDetail(t):`<button class="od-btn" type="button" data-open style="margin-top:10px;align-self:flex-start">How to use it</button>`}</div>`).join(""):`<p>Nothing matches. Try another word or clear the filter.</p>`;
- $$("[data-open]",g).forEach(b=>b.addEventListener("click",()=>{odOpenT=b.closest("[data-id]").dataset.id;odTools()}));
+ g.innerHTML=!list.length?`<p>Nothing matches. Try another word or clear the filter.</p>`:odTab==="repos"&&!odQ.trim()?Object.entries(OD_GROUPS).map(([k,v])=>{const l=list.filter(t=>t.group===k);return l.length?`<h2 class="od-grp">${esc(v)} <span>${l.length}</span></h2>`+l.map(odToolCard).join(""):""}).join(""):list.map(odToolCard).join("");
+ $$("[data-open]",g).forEach(b=>b.addEventListener("click",()=>{odOpenT=b.closest("[data-id]").dataset.id;odVT(odTools);setTimeout(()=>$(`[data-id="${CSS.escape(odOpenT)}"]`)?.scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"}),reduce?0:320)}));
  const open=list.find(t=>t.id===odOpenT);if(open){odScene=odPlay($("#odToolStage"),odToolScene(open));
   $("#odCopy")?.addEventListener("click",()=>odCopy(open.install.value));$("#odVisit")?.addEventListener("click",()=>odOpen(open.install.kind==="link"?open.install.value:open.url));
-  $("#odClose").addEventListener("click",()=>{odOpenT="";odTools()})}}
+  $("#odClose").addEventListener("click",()=>{odOpenT="";odVT(odTools)})}}
+/* a new weekly feed brings a fresh repo shelf */
+function odSetRepos(list){const ok=odCheckRepos(list);if(ok.length<20)return;for(let i=OD_TOOLKIT.length-1;i>=0;i--)if(OD_TOOLKIT[i].tab==="repos")OD_TOOLKIT.splice(i,1);OD_TOOLKIT.push(...odRepoItems(ok));if(curView()==="od"&&S.od.sub==="toolkit"&&odTab==="repos")odTools()}
+if(FOLD)FOLD.onFeed(f=>odSetRepos(f&&f.repos));
 function odToolDetail(t){const how=t.tab==="connectors"?["Open the link and click Connect (or Settings › Connectors in Claude)","Sign in and allow access","Ask a question that needs it"]:t.install.kind==="cmd"?[t.install.value.startsWith("/")?"Open Claude Code in your project folder":"Open a terminal (Claude Code installed)","Paste the command below and press Enter","Ask Claude to use it on a real task"]:["Open the repo on GitHub","Read the README top to bottom","Follow its first example"];
  return `<div class="od-detail"><div><ol class="od-try">${how.map((h,j)=>`<li style="--i:${j}">${esc(h)}</li>`).join("")}</ol>
  ${t.install.kind==="cmd"?`<div class="od-code"><code>${esc(t.install.value)}</code><button class="od-btn" type="button" id="odCopy">Copy</button></div>`:""}
  <div class="od-row"><button class="od-btn hot" type="button" id="odVisit">Open ${esc(odHost(t.install.kind==="link"?t.install.value:t.url))} ↗</button><button class="od-btn" type="button" id="odClose">Close</button></div>
- <p class="od-safety">${esc(t.safety)}</p></div><div class="od-stage" id="odToolStage"></div></div>`}
+ <p class="od-safety">${esc(t.safety)}</p></div><div><div class="od-stage" id="odToolStage"></div>${t.demo?`<p class="od-note" style="margin:6px 0 0">Example run, acted out from the project's README.</p>`:""}
+ ${t.img?`<figure class="od-shot"><img src="${esc(t.img)}" alt="${esc(t.imgAlt||"Screenshot from "+t.name+"'s README")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>From ${esc(t.name)}'s README on GitHub${t.pushed?` · updated ${esc(t.pushed)}`:""}</figcaption></figure>`:""}</div></div>`}
 function odCopy(text){const done=()=>toast("Copied. Paste it in your terminal.");
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,()=>odCopyOld(text,done));else odCopyOld(text,done)}
 function odCopyOld(text,done){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(e){toast("Couldn't copy. Select the text and copy it yourself.")}t.remove()}

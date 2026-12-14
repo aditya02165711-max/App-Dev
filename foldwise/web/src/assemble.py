@@ -33,7 +33,7 @@ $("#askCtx").addEventListener("input",e=>{S.ctx=e.target.value;save()});
 '''+lines(748,886)+'''
 /* boot */
 syncSetup();buildHero();
-'''+r('foldwise.js')+r('od-core.js')+r('overdrive-data.js')+r('od-scenes.js')+r('overdrive.js')+'''
+'''+r('foldwise.js')+r('od-core.js')+'const OD_REPOS0='+__import__('json').dumps(__import__('json').load(open('../feed/concepts.json')).get('repos',[]),ensure_ascii=False).replace('</','<\\/')+';\n'+r('overdrive-data.js')+r('od-scenes.js')+r('overdrive.js')+'''
 route();
 }
 </script>

@@ -166,3 +166,26 @@ button.od-box{font:inherit;text-align:left;cursor:pointer}
 
 @media (prefers-reduced-motion:reduce){.od-l,.od-chip,.od-try li,.od-coachp{animation:none;opacity:1}.od-cursor{animation:none}.od-bars i,.od-meter i,.od-click::after{animation:none}}
 @media (max-width:1600px){#jumpBtn span,#jumpBtn kbd{display:none}.odtog button{padding:6px 9px}}
+/* repo shelf: groups, freshness, README pictures */
+body.od .od-grp{grid-column:1/-1;margin:22px 0 2px;font-size:20px;display:flex;align-items:baseline;gap:10px}
+body.od .od-grp span,body.od .od-fresh{font:12px var(--od-mono);color:var(--od-mut)}
+body.od .od-fresh{margin:-6px 0 0}
+body.od .od-tool .tags .pic{color:var(--od-ok);border-color:#2bb39a55}
+body.od .od-shot{margin:14px 0 0;border:1px solid var(--od-line);border-radius:12px;overflow:hidden;background:#0b0d11}
+body.od .od-shot img{display:block;width:100%;max-height:340px;object-fit:contain;background:#fff}
+body.od .od-shot figcaption{font:11px var(--od-mono);color:var(--od-mut);padding:7px 10px}
+/* smooth flows: content cross-fades and slides between sections, cards and tabs; header stays put */
+body.od #odView{view-transition-name:odview}
+::view-transition-old(odview){animation:odOut .18s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(odview){animation:odIn .32s cubic-bezier(.16,1,.3,1) both}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+@keyframes odOut{to{opacity:0;transform:translateY(-6px)}}
+@keyframes odIn{from{opacity:0;transform:translateY(10px)}}
+body.od #odStep>*,body.od #odCheck>*,body.od #odGaps>*,body.od #odUp>*{animation:odIn .3s cubic-bezier(.16,1,.3,1) both}
+body.od .od-tool.open .od-detail{animation:odIn .35s cubic-bezier(.16,1,.3,1) both}
+html:has(body.od){scroll-behavior:smooth}
+/* tutorials in dark mode */
+body.od .coach{background:var(--od-surface);color:var(--od-text);box-shadow:0 24px 50px -16px #000,0 0 0 1px var(--od-line)}
+body.od .coach p,body.od .coach .skipT{color:var(--od-mut)}
+body.od .tour-on{box-shadow:0 0 0 3px var(--od-acc),0 0 0 9999px #000a!important}
+@media (prefers-reduced-motion:reduce){::view-transition-old(odview),::view-transition-new(odview){animation:none}body.od #odStep>*,body.od #odCheck>*,body.od #odGaps>*,body.od #odUp>*,body.od .od-tool.open .od-detail{animation:none}html:has(body.od){scroll-behavior:auto}}

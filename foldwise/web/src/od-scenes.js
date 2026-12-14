@@ -26,6 +26,7 @@ function odPlay(el,ops,title){let live=true;const fast=reduce;
 
 // one template per toolkit tab, filled from the item
 function odToolScene(t){
+ if(t.demo)return t.demo;
  if(t.tab==="connectors")return [["win","Chat · "+t.name+" connected","chat"],["chips",[t.name+" ✓"]],["you","What's new in my "+t.name+" this week that I should act on?"],["out","Looking in "+t.name+"…"],["say",t.unlocks+". Here are the 3 things that need you."],["ok","Your own data, in the chat"]];
  if(t.install.kind==="cmd")return [["win",t.tab==="skills"?"Claude Code":"~ terminal","term"],["cmd",t.install.value],["out","✓ "+t.name+" ready"],["you","Use "+t.name+" on my project"],["out","● "+t.unlocks],["ok","Installed in one line"]];
  return [["win","github.com","browser"],["click","Open "+t.name],["out",t.unlocks],["click","Star · Read the README"],["ok","Free and public"]]}

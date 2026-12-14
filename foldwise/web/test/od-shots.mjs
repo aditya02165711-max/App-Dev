@@ -7,7 +7,7 @@ const b=await chromium.launch({args:["--use-gl=swiftshader","--enable-unsafe-swi
 const ok=(c,m)=>{if(!c)fails.push(m);console.log((c?"ok   ":"FAIL ")+m)};
 const D=ms=>new Promise(r=>setTimeout(r,ms));
 async function page(w,init){const p=await b.newPage({viewport:{width:w,height:900}});p.on("pageerror",e=>errs.push(e.message));p.on("console",m=>{if(m.type()==="error"&&!/Failed to load resource|net::ERR/.test(m.text()))errs.push(m.text())});
- await p.addInitScript(s=>{localStorage.setItem("plainai.v1",JSON.stringify(s))},init||{tips:{start:1,learn:1,ask:1,play:1,fit:1,insights:1},hints:{start:1},path:"pro"});return p}
+ await p.addInitScript(s=>{localStorage.setItem("plainai.v1",JSON.stringify(s))},init||{tips:{start:1,learn:1,ask:1,play:1,fit:1,insights:1,"od-home":1,"od-missions":1,"od-mission":1,"od-toolkit":1,"od-lab":1,"od-key":1},hints:{start:1},path:"pro"});return p}
 const U="http://127.0.0.1:8791/";
 const p=await page(1440);await p.goto(U+"#start");await D(1200);
 ok(await p.locator("#paths .path").count()===3,"Home shows three path cards");await p.screenshot({path:out+"/1-home.png"});

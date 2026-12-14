@@ -8,15 +8,17 @@ New ideas arrive every Monday, written from that week's tech news.
 - `web/` the learning app itself (one page). Build with `python3 src/assemble.py` from `web/`. Fonts, three.js and pdf.js are in `web/vendor/`, so it works offline.
 - `mac/` the Mac app (Electron). `npm install`, then `npm start` to run it, `npm run dist` to make the downloadable zips in `mac/dist/`.
 - `feed/concepts.json` the weekly ideas. The Mac app downloads this file from GitHub a few times a day and shows new ideas as soon as they land.
-- `updater/` the Monday job: reads Hacker News, Lobsters and arXiv (cs.AI), asks a free GitHub Models model (GPT-4.1, via the Action's own token) to pick up to 3 new ideas and write each one in the app's format (3 steps, QuickCart example, picture plan), checks every field, and updates the feed.
-- `brand/` the mark (`mark.svg`) and the app icon (`icon.svg`, `icon-1024.png`).
+- `updater/` the Monday job (`repos.mjs` refreshes the Overdrive repo shelf, `update.mjs` writes the ideas): reads Hacker News, Lobsters and arXiv (cs.AI), asks a free GitHub Models model (GPT-4.1, via the Action's own token) to pick up to 3 new ideas and write each one in the app's format (3 steps, QuickCart example, picture plan), checks every field, and updates the feed.
+- `brand/` the mark (`mark.svg`) and the app icon (`icon.svg`, `icon-1024.png`): a cream C with an orange piece clicking into its gap.
 
 ## Overdrive (the Claude track)
 Toggle **Clicked | Overdrive** in the top bar (or ⌘O) for a dark, terminal-style track for people who pay for Claude Pro: 14 animated missions, a toolkit of connectors, repos and skills, an animated API-key walkthrough and a Prompt Lab.
 - Everything works without an API key. With a key (Mac app only), Prompt Lab runs both prompts live on Claude Haiku 5.5 and shows the cost.
 - The key is checked with one 1-token request, then encrypted with Electron `safeStorage` (Keychain) in the app's data folder. Only `mac/anthropic.js`, in the main process, ever reads it; the page only learns the last 4 characters.
 - "Try it" opens Claude, GitHub or the Chrome Web Store in the default browser, and a small always-on-top coach card (`mac/coach.html`) walks through the steps.
-- To refresh the toolkit, edit `web/src/overdrive-data.js`; `node --test web/test/*.test.mjs` checks every entry.
+- The Repos shelf (40+ repos, each with an animated example run and, where the README has one, its own screenshot) lives in `feed/concepts.json` under `repos`. Every Monday `updater/repos.mjs` refreshes stars and last push, re-picks each README picture, drops archived or abandoned repos and tops the shelf back up from GitHub search (a free GitHub Models call writes each new card). The app picks the new shelf up with the weekly ideas; the build bakes in a copy for offline use.
+- Every Overdrive section has its own first-visit tour; the ? button replays it.
+- Connectors and skills live in `web/src/overdrive-data.js`; `node --test web/test/*.test.mjs` checks every entry.
 - Mac tests: `npm test` in `mac/` (API module) and `xvfb-run -a node test/electron-smoke.mjs` (drives the real app).
 
 ## Turning on the Monday update
