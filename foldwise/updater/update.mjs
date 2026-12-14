@@ -126,7 +126,7 @@ async function main() {
   const ok = checkFeed({ items: fresh });
   fresh.filter(f => !ok.some(o => o.id === f.id)).forEach(f => console.warn("dropped (did not pass checks):", f.id));
   if (!ok.length) throw new Error("no new idea passed the checks");
-  const next = { version: 1, week: today, generated: new Date().toISOString(), items: [...ok, ...feed.items].slice(0, 60) };
+  const next = { version: 1, week: today, generated: new Date().toISOString(), items: [...ok, ...feed.items].slice(0, 60), ...(feed.repos ? { repos: feed.repos } : {}) }; // keep the repo refresh (repos.mjs)
   if (DRY) return console.log(JSON.stringify(ok, null, 2));
   fs.writeFileSync(FEED, JSON.stringify(next, null, 2) + "\n");
   console.log("added:", ok.map(o => o.n).join(", "));

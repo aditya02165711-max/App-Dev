@@ -67,5 +67,21 @@ ok(await ph.evaluate(()=>document.documentElement.scrollWidth<=390),"no sideways
 // reduced motion: toggle swaps without the fold
 const rm=await b.newPage({viewport:{width:1200,height:800},reducedMotion:"reduce"});rm.on("pageerror",e=>errs.push(e.message));await rm.goto(U+"#start");await D(600);await rm.click(".odtog [data-m='1']");await D(300);
 ok(await rm.evaluate(()=>location.hash==="#od"&&!document.querySelector(".od-fold")),"reduced motion: quick crossfade");
+// repos: 40+ with demos, the weekly refresh merged safely, and a first-run tour per section
+{const feed={version:1,generated:"2099-01-01T00:00:00Z",items:[],repos:{checked:"2099-01-01",stats:{"winfunc/opcode":{archived:true},"anthropics/claude-cookbooks":{stars:31200,pushed:"2026-12-12",archived:false}},
+ extra:[{repo:"new-org/thing",name:"Thing",desc:"<img src=x onerror=window.__xss=1> does useful stuff",stars:1500,pushed:"2026-12-13"},{repo:"bad repo/../x",name:"Bad",desc:"nope"}]}};
+ const p4=await page(1440,{tips:{start:1},hints:{start:1},path:"pro",od:{on:true,done:{}}});await p4.addInitScript(f=>{localStorage.setItem("foldwise.feed",JSON.stringify(f))},feed);
+ await p4.goto(U+"#od-toolkit");await D(1300);ok(await p4.locator("#coach").isVisible(),"first visit to the toolkit starts its tour");await p4.screenshot({path:out+"/12-toolkit-tour.png"});
+ await p4.keyboard.press("Escape");await D(100);await p4.click("[data-t='repos']");await D(500);
+ const n=await p4.locator("#odTools .od-box").count();ok(n>=40,"40+ repo cards ("+n+")");
+ ok(!(await p4.evaluate(()=>[...document.querySelectorAll("#odTools h3")].some(h=>h.textContent==="opcode"))),"archived repo from the feed is hidden");
+ ok(await p4.evaluate(()=>[...document.querySelectorAll("#odTools h3")].some(h=>h.textContent==="Thing")&&!document.querySelector("#odTools img")&&!window.__xss),"new find added as text only");
+ ok(!(await p4.evaluate(()=>[...document.querySelectorAll("#odTools h3")].some(h=>h.textContent==="Bad"))),"malformed repo name rejected");
+ ok((await p4.locator("[data-id='r-claude-cookbooks'] .od-meta").textContent()).includes("★ 31k"),"stars from the feed on the card");
+ await p4.click("[data-id='r-claude-cookbooks'] [data-open]");await D(6500);
+ ok((await p4.locator("#odToolStage .od-cite").textContent()).startsWith("README:"),"repo demo quotes its README");ok(await p4.locator("#odToolStage .od-table").count()===1,"repo demo shows its result");
+ await p4.screenshot({path:out+"/13-repo-demo.png"});
+ for(const [h,k] of [["#od","od"],["#od-missions","od-missions"],["#od-m-prompt","od-m"],["#od-lab","od-lab"],["#od-key","od-key"]]){await p4.goto(U+h);await D(1200);ok(await p4.locator("#coach").isVisible(),"first-run tour on "+h);await p4.keyboard.press("Escape");await D(80)}
+ await p4.goto(U+"#od-lab");await D(1300);ok(!(await p4.locator("#coach").isVisible()),"a tour shows once");}
 ok(errs.length===0,"no page errors"+(errs.length?": "+[...new Set(errs)].join(" | "):""));
 await b.close();srv.close();console.log(fails.length?fails.length+" failed":"all passed");process.exit(fails.length?1:0);

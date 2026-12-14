@@ -240,8 +240,10 @@ function route(){
  if(v==="play")renderGame();if(v==="fit")renderFit();if(v==="insights")renderInsights();
  if(v==="ask")$("#askCtx").value=S.ctx;
  scrollTo(0,0);
- if(!S.tips[v])setTimeout(()=>{if(curView()===v&&!S.tips[v])startTour(v)},900);
+ const tk=tourKey();if(!S.tips[tk])setTimeout(()=>{if(tourKey()===tk&&!S.tips[tk])startTour(tk)},900);
 }
+// each Overdrive section has its own first-run tour: od, od-missions, od-m, od-toolkit, od-lab, od-key
+const tourKey=()=>{const v=curView();if(v!=="od")return v;const s=location.hash.slice(1).split("-")[1]||"";return s?"od-"+s:"od"};
 const curView=()=>{let v=(location.hash.slice(1)||"start").split("-")[0];return VIEWS.includes(v)?v:"start"};
 addEventListener("hashchange",route);
 
@@ -256,9 +258,9 @@ const HINTS={
  insights:["<b>A fresh idea every day,</b> plus the best free places to keep learning.","Show me how"]
 };
 function renderHint(v){const el=$("#hint");if(S.hints[v]){el.hidden=true;return}el.hidden=false;$("#hintText").innerHTML=HINTS[v][0];$("#hintGo").textContent=HINTS[v][1]}
-$("#hintGo").addEventListener("click",()=>startTour(curView()));
+$("#hintGo").addEventListener("click",()=>startTour(tourKey()));
 $("#hintX").addEventListener("click",()=>{S.hints[curView()]=1;save();$("#hint").hidden=true});
-$("#tourBtn").addEventListener("click",()=>{S.hints[curView()]=0;renderHint(curView());startTour(curView())});
+$("#tourBtn").addEventListener("click",()=>{S.hints[curView()]=0;renderHint(curView());startTour(tourKey())});
 
 /* start: paths */
 const PATHS={pro:{tag:"I already work",n:"Lead conversations with your tech team",d:"For managers with no AI or data background. Foundations first, then the ideas you'll hear in every meeting."},learner:{tag:"I'm studying or switching",n:"Go deep for PM and AI roles",d:"For students and career switchers. How products and AI really work, ready for interviews and case rounds."}};

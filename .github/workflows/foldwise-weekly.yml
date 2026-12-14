@@ -1,6 +1,7 @@
 name: Clicked weekly ideas
 
-# Every Monday: read the week's tech news, write up to 3 new ideas, commit them to foldwise/feed/concepts.json.
+# Every Monday: read the week's tech news, write up to 3 new ideas, refresh Overdrive's repo list (stars, dead repos, new finds),
+# and commit both to foldwise/feed/concepts.json.
 # The Mac app downloads that file, so new ideas show up for everyone without a new app version.
 on:
   schedule:
@@ -28,7 +29,14 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           node update.mjs
+      - name: Refresh the Overdrive repo list
+        if: ${{ !cancelled() }} # runs even when no new idea passed, so repos refresh every week
+        working-directory: foldwise/updater
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node repos.mjs
       - name: Commit the new feed
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "foldwise-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

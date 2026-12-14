@@ -33,7 +33,7 @@ $("#askCtx").addEventListener("input",e=>{S.ctx=e.target.value;save()});
 '''+lines(748,886)+'''
 /* boot */
 syncSetup();buildHero();
-'''+r('foldwise.js')+r('od-core.js')+r('overdrive-data.js')+r('od-scenes.js')+r('overdrive.js')+'''
+'''+r('foldwise.js')+r('od-core.js')+'const OD_REPOS='+r('od-repos.json')+';\n'+r('overdrive-data.js')+r('od-scenes.js')+r('overdrive.js')+'''
 route();
 }
 </script>

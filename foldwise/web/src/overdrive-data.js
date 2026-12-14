@@ -134,6 +134,9 @@ const OD_KEY_SCENE=[["win","platform.claude.com","console"],["click","Sign in"],
 const OD_TABS={connectors:"Connectors",repos:"Repos",skills:"Skills & plugins"};
 const OD_FOR={all:"Everyone",pm:"PMs",student:"Students",builder:"Builders",creator:"Creators"};
 const mp=s=>"https://claude.com/marketplace/connectors/"+s,gh=r=>"https://github.com/"+r;
+// repos live in od-repos.json (shared with the weekly refresh in updater/repos.mjs); each has a demo scene from its README
+function odRepoItem(x){return {id:"r-"+x.r.split("/")[1].toLowerCase(),tab:"repos",repo:x.r,name:x.n,publisher:x.p,unlocks:x.u,for:x.f,where:x.k==="cmd"&&x.v.startsWith("claude")||x.v.startsWith("/")?["Claude Code"]:["GitHub"],url:gh(x.r),install:{kind:x.k,value:x.v},demo:x.ask?{q:x.q,ask:x.ask,show:x.show}:null,stars:x.stars,pushed:x.pushed,
+ safety:x.k==="cmd"&&/npx|uvx|pip|npm|brew|uv tool/.test(x.v)?"Runs a program on your computer. Check the publisher and README before adding it.":"Public and free. Read the README and licence before reusing code."}}
 const OD_TOOLKIT=[
  ...[["google-drive","Google Drive","Google","Search, read and summarise your Drive files in any chat",["all"]],
   ["gmail","Gmail","Google","Draft replies, summarise threads and find that one email",["all"]],
@@ -150,19 +153,7 @@ const OD_TOOLKIT=[
   ["vercel","Vercel","Vercel","Check deployments and debug your live site",["builder"]],
   ["pubmed","PubMed","Anthropic","Search biomedical research papers with citations",["student"]]]
  .map(([s,name,pub,unlocks,f])=>({id:"c-"+s,tab:"connectors",name,publisher:pub,unlocks,for:f,where:["Claude app","Claude Code"],url:mp(s),install:{kind:"link",value:mp(s)},safety:"Asks for your permission and only sees what your account can see. Turn it off in chats that don't need it."})),
- ...[["anthropics/claude-cookbooks","Claude Cookbooks","Anthropic","Copy-paste recipes for real tasks: RAG, tool use, extraction, agents",["builder","student"],"cmd","git clone https://github.com/anthropics/claude-cookbooks"],
-  ["anthropics/prompt-eng-interactive-tutorial","Prompt engineering tutorial","Anthropic","A free, hands-on course in writing prompts that work",["all"],"link",gh("anthropics/prompt-eng-interactive-tutorial")],
-  ["anthropics/courses","Anthropic courses","Anthropic","Free courses: API basics, prompting, tool use, evaluations",["student","builder"],"link",gh("anthropics/courses")],
-  ["anthropics/claude-quickstarts","Claude quickstarts","Anthropic","Starter apps you can run and change: support agent, data analyst, computer use",["builder"],"cmd","git clone https://github.com/anthropics/claude-quickstarts"],
-  ["anthropics/claude-code-action","Claude Code GitHub Action","Anthropic","@claude in your pull requests and issues: reviews and fixes on GitHub",["builder"],"cmd","/install-github-app"],
-  ["modelcontextprotocol/servers","MCP reference servers","MCP project","Official example servers: files, git, memory, fetch, and how to build your own",["builder"],"link",gh("modelcontextprotocol/servers")],
-  ["github/github-mcp-server","GitHub MCP server","GitHub","Let Claude Code read issues, PRs and code across your repos",["builder"],"cmd","claude mcp add --transport http github https://api.githubcopilot.com/mcp/"],
-  ["microsoft/playwright-mcp","Playwright MCP","Microsoft","Lets Claude Code drive a real browser to test your site",["builder"],"cmd","claude mcp add playwright npx @playwright/mcp@latest"],
-  ["upstash/context7","Context7","Upstash","Up-to-date library docs for Claude Code, so it stops using old APIs",["builder"],"cmd","claude mcp add --transport http context7 https://mcp.context7.com/mcp"],
-  ["ChromeDevTools/chrome-devtools-mcp","Chrome DevTools MCP","Google Chrome","Claude Code inspects pages, network and performance in Chrome",["builder"],"cmd","claude mcp add chrome-devtools npx chrome-devtools-mcp@latest"],
-  ["hesreallyhim/awesome-claude-code","Awesome Claude Code","Community","A hand-picked index of skills, hooks, commands and tools (read and link only)",["all"],"link",gh("hesreallyhim/awesome-claude-code")],
-  ["anthropics/claude-code","Claude Code","Anthropic","The official repo: changelog, issues and example settings",["builder"],"link",gh("anthropics/claude-code")]]
- .map(([r,name,pub,unlocks,f,k,v])=>({id:"r-"+r.split("/")[1],tab:"repos",name,publisher:pub,unlocks,for:f,where:k==="cmd"&&v.startsWith("claude")?["Claude Code"]:["GitHub"],url:gh(r),install:{kind:k,value:v},safety:k==="cmd"&&v.includes("npx")?"Runs a program on your computer. Check the publisher before adding it.":"Public and free. Read the README and licence before reusing code."})),
+ ...OD_REPOS.map(odRepoItem),
  ...[["anthropics/skills","Anthropic skills: documents","Anthropic","Word, PDF, PowerPoint and Excel skills behind Claude's file features",["all"],"/plugin marketplace add anthropics/skills"],
   ["anthropics/skills#frontend-design","Frontend design skill","Anthropic","Makes Claude's web pages look designed, not generic",["builder","creator"],"/plugin install example-skills@anthropic-agent-skills"],
   ["anthropics/skills#skill-creator","Skill creator","Anthropic","Helps you write your own skill from a workflow you repeat",["all"],"/plugin install example-skills@anthropic-agent-skills"],

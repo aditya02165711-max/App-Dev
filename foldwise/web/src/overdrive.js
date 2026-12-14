@@ -1,6 +1,14 @@
 /* ---------- Clicked Overdrive: the Claude power-user track (view "od", dark mode) ---------- */
-S.od=Object.assign({on:false,last:"start",done:{},spend:0},S.od||{});S.tips.od=1;S.hints.od=1;
+S.od=Object.assign({on:false,last:"start",done:{},spend:0},S.od||{});S.hints.od=1;
 HINTS.od=["",""];
+TOURS.od=[[".od-box.hot","Your next mission","Start here. Each mission shows you the result first, then you do it for real."],["#odView .od-box[href='#od-toolkit']","The toolkit","Connectors, 40+ repos and skills, each with a live demo and the one line that installs it."],["#odView .od-box[href='#od-lab']","Prompt Lab","Paste a prompt you'd normally write and see what it's missing."],["#odNav","Move around","Missions, toolkit, Lab and your key are always up here."],[".odtog","Switch back any time","This toggle (or ⌘O in the Mac app) folds you back to the rest of Clicked. Your place is kept on both sides."]];
+TOURS["od-missions"]=[[".od-lvl","Five levels","From better answers to building your own tools. Go in order, or jump to what you need."],["#odView .od-grid .od-box","A mission","About ten minutes each. Done ones turn green and count toward your weekly goal."]];
+TOURS["od-m"]=[[".od-tabs","Three steps","See it, Try it, Level up. Each step has its own animation on the right."],["#odStage","Watch it play","This is what a good result looks like. Press replay to see it again."],["#odNextS","Then try it","Step 2 opens the real app with a coach card beside it. Step 3 ends with a quick check."]];
+TOURS["od-toolkit"]=[[".od-tabs","Three kinds","Connectors plug Claude into your apps. Repos and skills teach it new tricks."],["#odQ","Search or filter","Type what you use (drive, github, slides) or pick who you are."],[".od-tool","Open any card","See a demo built from its README, what it unlocks, and copy the one line that installs it. Repos refresh every Monday."]];
+TOURS["od-lab"]=[[".od-lab .od-row","Start from an example","Each one is a common prompt with something missing."],["#odP","Or paste your own","Whatever you'd normally type into Claude."],["#odAudit","Check it","The Lab finds the missing pieces, asks one question for each, then builds the better prompt. Run both to compare."]];
+TOURS["od-key"]=[[".od-steps","Seven steps","Exactly what you'll click in the Claude Console, in order. Each step can open the real page."],["#odKeyStage","Watch it first","The animation walks the same steps, so nothing on the real page surprises you."],["#odKeyBox","Optional","You only need a key for live Prompt Lab runs. Everything else works without one."]];
+const odIn=(el,d=0)=>{if(reduce||!el)return;el.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:280,delay:d,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"})};
+const odVT=fn=>reduce||!document.startViewTransition?fn():document.startViewTransition(fn);
 const OD_M=Object.fromEntries(OD_MISSIONS.map(m=>[m.id,m]));
 const odSlug=id=>id.replace(/^od-/,"");
 let odScene=null,odKey={hasKey:false},odSessionSpend=0,odSpendOk=false;
@@ -39,7 +47,7 @@ function odRoute(sub){odStop();odCoachHide();sub=sub||"";
  $$("#odNav a").forEach(a=>a.getAttribute("href")===(sec?"#od-"+sec:"#od")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  const root=$("#odView");
  if(sub==="")odHome(root);else if(sub==="missions")odMissions(root);else if(sub==="toolkit")odToolkit(root);else if(sub==="lab")odLab(root);else if(sub==="key")odKeyView(root);else odMission(root,"od-"+sub.slice(2));
- root.insertAdjacentHTML("beforeend",odStatus());
+ root.insertAdjacentHTML("beforeend",odStatus());odIn(root);
  if(!reduce)$$(".od-grid>*",root).forEach((e,i)=>{e.style.setProperty("--i",i);e.parentElement.classList.add("stagger")})}
 const odDoneN=()=>OD_MISSIONS.filter(m=>S.od.done[m.id]).length;
 const odNext=()=>OD_MISSIONS.find(m=>!S.od.done[m.id]);
@@ -76,7 +84,7 @@ function odMission(root,id){const m=OD_M[id],i=OD_MISSIONS.indexOf(m),nx=OD_MISS
   let html=`<h3>${esc(s.h)}</h3><p>${esc(s.p)}</p>`;
   if(k===1)html+=`<ol class="od-try">${m.try.map((t,j)=>`<li style="--i:${j}">${esc(t)}</li>`).join("")}</ol><div class="od-row"><button class="od-btn hot" type="button" id="odGo">Open ${esc(odHost(m.link))} ↗</button><span class="od-note" style="margin:0">A coach card walks you through it.</span></div>`;
   html+=`<div class="od-row">${k<2?`<button class="od-btn" type="button" id="odNextS">Next: ${esc(m.steps[k+1].h)} →</button>`:""}</div>`;
-  $("#odStep").innerHTML=html;
+  $("#odStep").innerHTML=html;odIn($("#odStep"));odIn($("#odStage"),60);
   const ops=k===2?m.up:k===1?[["win","Your turn","term"],...m.try.map((t,j)=>["out",(j+1)+". "+t]),["ok","Open it and follow the coach"]]:(m.see==="keywalk"?OD_KEY_SCENE:m.see);
   odScene=odPlay($("#odStage"),ops);
   $("#odNextS")?.addEventListener("click",()=>show(k+1));
@@ -106,22 +114,38 @@ function odCoachAct(a){if(!odCo)return;const n=odCo.m.try.length;
 function odCoachHide(){$("#odCoachP")?.remove();if(FOLD&&FOLD.coach)FOLD.coach.hide();odCo=null}
 if(FOLD)FOLD.onCommand(c=>{if(c==="od:toggle")odSetMode(curView()!=="od");else if(c.startsWith("coach:"))odCoachAct(c.slice(6))});
 
+/* weekly repo refresh: the feed brings stars, last push, dead repos and new finds (written by updater/repos.mjs) */
+function odApplyRepos(feed){const rp=feed&&feed.repos;if(!rp||typeof rp!=="object")return;
+ const st=rp.stats&&typeof rp.stats==="object"?rp.stats:{};
+ for(let i=OD_TOOLKIT.length-1;i>=0;i--){const t=OD_TOOLKIT[i],s=t.tab==="repos"&&st[t.repo];if(!s||typeof s!=="object")continue;
+  if(s.gone||s.archived){OD_TOOLKIT.splice(i,1);continue}
+  if(Number.isFinite(s.stars))t.stars=s.stars;if(typeof s.pushed==="string")t.pushed=s.pushed.slice(0,10)}
+ const have=new Set(OD_TOOLKIT.map(t=>t.repo).filter(Boolean));
+ (Array.isArray(rp.extra)?rp.extra:[]).slice(0,20).forEach(x=>{ // feed text is untrusted: checked shapes only, link-only cards, everything escaped when drawn
+  if(!x||typeof x.repo!=="string"||!/^[\w.-]{1,40}\/[\w.-]{1,100}$/.test(x.repo)||have.has(x.repo))return;
+  const desc=String(x.desc||"").slice(0,200),u="https://github.com/"+x.repo;if(!desc)return;have.add(x.repo);
+  OD_TOOLKIT.push({id:"r-x-"+x.repo.replace(/[^a-z0-9]+/gi,"-").toLowerCase(),tab:"repos",repo:x.repo,name:String(x.name||x.repo.split("/")[1]).slice(0,60),publisher:x.repo.split("/")[0],unlocks:desc,for:["builder"],where:["GitHub"],url:u,install:{kind:"link",value:u},demo:null,
+   stars:Number.isFinite(x.stars)?x.stars:undefined,pushed:typeof x.pushed==="string"?x.pushed.slice(0,10):undefined,fresh:true,safety:"Found automatically this week by stars and activity, not reviewed by a person. Read the README before installing anything."})})}
+odApplyRepos(savedFeed());
+const odK=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":String(n);
+const odMeta=t=>t.tab!=="repos"?"":`<span class="od-meta">${Number.isFinite(t.stars)?`★ ${odK(t.stars)}`:""}${t.pushed?` · updated ${esc(t.pushed)}`:""}${t.fresh?` <b>new this week</b>`:""}</span>`;
+
 /* toolkit */
 let odTab="connectors",odQ="",odFor="",odOpenT="";
 function odToolkit(root){root.innerHTML=`<span class="od-k">toolkit</span><h1>Make your Claude do more</h1><p class="od-lead">Connectors plug Claude into your apps. Repos and skills teach it new tricks. Each card shows what it unlocks and how to add it.</p>
  <div class="od-tabs" role="tablist">${Object.entries(OD_TABS).map(([k,v])=>`<button class="od-tab" role="tab" type="button" data-t="${k}" aria-selected="${k===odTab}">${esc(v)} <span class="n">${OD_TOOLKIT.filter(t=>t.tab===k).length}</span></button>`).join("")}</div>
  <div class="od-tools"><input class="od-search" id="odQ" type="search" placeholder="search: drive, github, slides…" aria-label="Search the toolkit" value="${esc(odQ)}">${Object.entries(OD_FOR).map(([k,v])=>`<button class="od-chipbtn" type="button" data-f="${k}" aria-pressed="${odFor===k}">${esc(v)}</button>`).join("")}</div>
  <div class="od-grid" id="odTools"></div>`;
- $$("[data-t]",root).forEach(b=>b.addEventListener("click",()=>{odTab=b.dataset.t;odOpenT="";odToolkit(root);root.insertAdjacentHTML("beforeend",odStatus())}));
+ $$("[data-t]",root).forEach(b=>b.addEventListener("click",()=>odVT(()=>{odTab=b.dataset.t;odOpenT="";odToolkit(root);root.insertAdjacentHTML("beforeend",odStatus())})));
  $$("[data-f]",root).forEach(b=>b.addEventListener("click",()=>{odFor=odFor===b.dataset.f?"":b.dataset.f;$$("[data-f]",root).forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.f===odFor)));odTools()}));
  $("#odQ").addEventListener("input",e=>{odQ=e.target.value;odTools()});odTools()}
 function odToolMatch(t){const q=odQ.trim().toLowerCase();return t.tab===odTab&&(!odFor||t.for.includes(odFor)||t.for.includes("all"))&&(!q||(t.name+" "+t.unlocks+" "+t.publisher).toLowerCase().includes(q))}
 function odTools(){odStop();const list=OD_TOOLKIT.filter(odToolMatch),g=$("#odTools");
- g.innerHTML=list.length?list.map(t=>`<div class="od-box od-tool${odOpenT===t.id?" open":""}" data-id="${esc(t.id)}"><span class="pub">${esc(t.publisher)} · ${esc(t.where.join(", "))}</span><h3>${esc(t.name)}</h3><p>${esc(t.unlocks)}</p><div class="tags">${t.for.map(f=>`<span>${esc(OD_FOR[f])}</span>`).join("")}</div>${odOpenT===t.id?odToolDetail(t):`<button class="od-btn" type="button" data-open style="margin-top:10px;align-self:flex-start">How to use it</button>`}</div>`).join(""):`<p>Nothing matches. Try another word or clear the filter.</p>`;
- $$("[data-open]",g).forEach(b=>b.addEventListener("click",()=>{odOpenT=b.closest("[data-id]").dataset.id;odTools()}));
+ g.innerHTML=list.length?list.map(t=>`<div class="od-box od-tool${odOpenT===t.id?" open":""}" data-id="${esc(t.id)}"><span class="pub">${esc(t.publisher)} · ${esc(t.where.join(", "))}</span><h3>${esc(t.name)}</h3>${odMeta(t)}<p>${esc(t.unlocks)}</p><div class="tags">${t.for.map(f=>`<span>${esc(OD_FOR[f])}</span>`).join("")}</div>${odOpenT===t.id?odToolDetail(t):`<button class="od-btn" type="button" data-open style="margin-top:10px;align-self:flex-start">How to use it</button>`}</div>`).join(""):`<p>Nothing matches. Try another word or clear the filter.</p>`;
+ $$("[data-open]",g).forEach(b=>b.addEventListener("click",()=>odVT(()=>{odOpenT=b.closest("[data-id]").dataset.id;odTools()})));
  const open=list.find(t=>t.id===odOpenT);if(open){odScene=odPlay($("#odToolStage"),odToolScene(open));
   $("#odCopy")?.addEventListener("click",()=>odCopy(open.install.value));$("#odVisit")?.addEventListener("click",()=>odOpen(open.install.kind==="link"?open.install.value:open.url));
-  $("#odClose").addEventListener("click",()=>{odOpenT="";odTools()})}}
+  $("#odClose").addEventListener("click",()=>odVT(()=>{odOpenT="";odTools()}))}}
 function odToolDetail(t){const how=t.tab==="connectors"?["Open the link and click Connect (or Settings › Connectors in Claude)","Sign in and allow access","Ask a question that needs it"]:t.install.kind==="cmd"?[t.install.value.startsWith("/")?"Open Claude Code in your project folder":"Open a terminal (Claude Code installed)","Paste the command below and press Enter","Ask Claude to use it on a real task"]:["Open the repo on GitHub","Read the README top to bottom","Follow its first example"];
  return `<div class="od-detail"><div><ol class="od-try">${how.map((h,j)=>`<li style="--i:${j}">${esc(h)}</li>`).join("")}</ol>
  ${t.install.kind==="cmd"?`<div class="od-code"><code>${esc(t.install.value)}</code><button class="od-btn" type="button" id="odCopy">Copy</button></div>`:""}
@@ -145,6 +169,7 @@ function odLab(root){root.innerHTML=`<span class="od-k">prompt lab</span><h1>Fix
  if(odLabState.prompt)odGapsRender()}
 function odGapsRender(){const gaps=odAudit(odLabState.prompt);
  $("#odGaps").innerHTML=gaps.length?`<h2 style="margin-top:22px">${gaps.length} missing ${gaps.length===1?"piece":"pieces"}</h2>`+gaps.map(g=>`<div class="od-gap"><b>${esc(g.ask)}</b><p>${esc(g.why)}</p><input data-g="${g.gap}" aria-label="${esc(g.ask)}" placeholder="e.g. ${esc(g.eg)}" value="${esc(odLabState.answers[g.gap]||"")}"></div>`).join(""):`<p class="od-ok" style="margin-top:18px">Nothing missing. This prompt has a role, context, audience, an example, a format and a finish line.</p>`;
+ odIn($("#odGaps"));odIn($("#odUp"),80);
  $$("[data-g]").forEach(i=>i.addEventListener("input",()=>{odLabState.answers[i.dataset.g]=i.value;odLabState.ex=null;odUpRender()}));odUpRender()}
 function odUpRender(){const u=odUpgrade(odLabState.prompt,odLabState.answers);let html=esc(u.text);
  u.parts.forEach(p=>{html=html.replace(esc(p.text),`<mark title="${p.gap}">${esc(p.text)}</mark>`)});
@@ -153,7 +178,7 @@ function odUpRender(){const u=odUpgrade(odLabState.prompt,odLabState.answers);le
  <div class="od-row">${mode!=="replay"||ex?`<button class="od-btn hot" type="button" id="odRunB">${mode==="replay"?"Play the recorded run":"Run both"}</button>`:`<a class="od-btn" href="#od-key">Add a key to run it here</a>`}<button class="od-btn" type="button" id="odCopyUp">Copy</button><button class="od-btn" type="button" id="odInClaude">Open Claude ↗</button></div>`;
  $("#odCopyUp").addEventListener("click",()=>odCopy(u.text));$("#odInClaude").addEventListener("click",()=>{odCopy(u.text);odOpen("https://claude.ai/new")});
  $("#odRunB")?.addEventListener("click",()=>odLabRun(odLabState.prompt,u.text,ex))}
-function odPanes(){$("#odRun").innerHTML=`<div class="od-panes"><div class="od-pane"><div class="od-wbar"><i></i><i></i><i></i><span>your prompt</span></div><div class="od-wbody" id="odA"></div></div><div class="od-pane b"><div class="od-wbar"><i></i><i></i><i></i><span>upgraded</span></div><div class="od-wbody" id="odB"></div></div></div><p class="od-cost" id="odCost"></p>`}
+function odPanes(){$("#odRun").innerHTML=`<div class="od-panes"><div class="od-pane"><div class="od-wbar"><i></i><i></i><i></i><span>your prompt</span></div><div class="od-wbody" id="odA"></div></div><div class="od-pane b"><div class="od-wbar"><i></i><i></i><i></i><span>upgraded</span></div><div class="od-wbody" id="odB"></div></div></div><p class="od-cost" id="odCost"></p>`;$$(".od-pane").forEach((p,i)=>odIn(p,i*90))}
 async function odTypeInto(el,text){if(reduce){el.textContent=text;return}for(let i=0;i<=text.length;i+=3){el.textContent=text.slice(0,i);await odSleep(12)}el.textContent=text}
 const OD_SYS="Answer the request. Keep it under 250 words.";
 function odLabRun(a,b,ex){const mode=odLabMode();
